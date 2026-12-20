@@ -5236,6 +5236,122 @@
         .qcp-status { overflow-wrap: anywhere; word-break: break-word; line-height: 1.35; }
 
     </style>
+
+<style id="clover-fix-pack-20261220">
+/* Consolidated repair overrides: crisp banners, profile contrast, and mobile settings */
+.qcp-banner,.cl-npstrip,.mem-row.cl-np{filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+.qcp-banner{background-size:100% 100%;background-position:center;background-repeat:no-repeat;}
+.qcp-card{color:var(--profile-text,#f4f7f4);}
+.qcp-card button,.qcp-card .qcp-pill,.qcp-card .qcp-sec{color:inherit;}
+@media(max-width:700px){#modalBox .settings-panels{min-width:0;width:100%;}#modalBox .settings-panel{max-width:100%;overflow-x:hidden;}#modalBox .cl-grid{grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;}#modalBox .cl-tile{min-width:0;}#modalBox .settings-panel .perm-row{flex-wrap:wrap;gap:10px;}#modalBox .settings-panel .perm-row>div{min-width:0;flex:1 1 160px;}}
+@media(prefers-reduced-motion:reduce){.cl-p,.cl-neonring,*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}}
+</style>
+<style id="clover-fix-pack-followup-20261220">
+/* Keep profile content readable and compact on themed cards and small screens. */
+.qcp-card{color:var(--profile-text,#f5fff7)!important;overflow-wrap:anywhere;}
+.qcp-card .qcp-name,.qcp-card .qcp-handle,.qcp-card .qcp-body,.qcp-card .qcp-sec,.qcp-card .qcp-lbl,.qcp-card .qcp-joined,.qcp-card .qcp-pill,.qcp-card button,.qcp-card a{color:var(--profile-text,#f5fff7)!important;}
+.qcp-card .qcp-sec{background:rgba(0,0,0,.10)!important;border-color:rgba(128,180,145,.22)!important;}
+.qcp-card .qcp-lbl{color:var(--profile-accent,#86efac)!important;}
+@media(max-width:600px){.qcp-card{width:min(100%,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;box-sizing:border-box!important;padding:14px!important;}.qcp-card .qcp-body{min-width:0!important;}.qcp-card .qcp-sec{padding:10px!important;}.cl-grid{grid-template-columns:repeat(auto-fit,minmax(82px,1fr))!important;}#modalBox{max-width:calc(100vw - 16px)!important;box-sizing:border-box!important;}}
+</style>
+<style id="clover-final-accessibility-layout-fixes">
+/* Profile color contrast, compact spacing and responsive controls */
+.qcp-card{box-sizing:border-box;max-width:100%;overflow:hidden;isolation:isolate}
+.qcp-card .qcp-body,.qcp-card .qcp-sec,.qcp-card .qcp-name,.qcp-card .qcp-handle,.qcp-card .qcp-joined,.qcp-card .qcp-pill{color:var(--profile-text,#f5fff7)!important;overflow-wrap:anywhere;word-break:normal}
+.qcp-card .qcp-sec{background:color-mix(in srgb,var(--profile-cardbg,#102018) 78%,transparent)!important;border-color:var(--profile-accent,#86efac)!important}
+.qcp-card .qcp-lbl,.qcp-card .qcp-muted{color:var(--profile-muted,#c0d5c5)!important}
+.qcp-card button,.qcp-card a{color:var(--profile-text,#f5fff7)!important;max-width:100%;}
+.qcp-card .qcp-banner{filter:none!important;transform:none!important;background-size:cover;background-position:center}
+.qcp-equipped-namebanner{box-sizing:border-box;text-shadow:0 1px 2px #000,0 0 4px #000;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cl-pv{box-sizing:border-box;width:100%;max-width:100%}
+.cl-pv-body{min-width:0;overflow-wrap:anywhere}
+.cl-pv-name,.cl-pv-handle{max-width:100%;overflow-wrap:anywhere}
+.cl-tile{min-width:0;overflow-wrap:anywhere}
+.cl-tile span{max-width:100%;text-align:center;overflow-wrap:anywhere}
+.cl-sec,.cl-row,.cl-grid{box-sizing:border-box;max-width:100%}
+@media(max-width:680px){
+ .cl-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+ .cl-tile{padding:7px 4px;min-height:84px}
+ .cl-sec{padding:10px!important;margin-top:12px!important}
+ .cl-row{align-items:stretch}
+ .cl-row>*{max-width:100%;min-width:0}
+ .cl-modes button{flex:1 1 auto;min-width:0;padding:7px 9px}
+ .cl-pv{min-height:250px!important}
+ .cl-pv-body{padding-left:12px!important;padding-right:12px!important}
+ .qcp-card{width:100%;max-width:calc(100vw - 24px)}
+ .qcp-card .qcp-body{padding-left:12px;padding-right:12px}
+ .qcp-card .qcp-sec{margin:8px 0;padding:10px}
+}
+@media(max-width:380px){.cl-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.cl-pv-name{font-size:17px!important}}
+@media(prefers-reduced-motion:reduce){.cl-p,.cl-neonring{animation:none!important;transition:none!important}}
+</style>
+<style id="clover-theme-accent-consistency">
+:root{--cl-accent:var(--cyan,#22c55e);--cl-accent-secondary:var(--pink,#4ade80);--cl-accent-tertiary:var(--purple,#16a34a)}
+.btn-cta,.btn-primary,.btn-sub,.stab.on,.tab-btn.on,.nav-item.on,.theme-btn.on,.switch input:checked+.slider,.toggle input:checked+.toggle-slider{border-color:var(--cl-accent)!important}
+.btn-cta,.btn-primary,.stab.on,.tab-btn.on,.nav-item.on,.switch input:checked+.slider,.toggle input:checked+.toggle-slider{background-color:var(--cl-accent)!important}
+.btn-sub:hover,.btn-ghost:hover,.stab:hover,.tab-btn:hover,.nav-item:hover{border-color:var(--cl-accent)!important}
+a,.link,.mention,.msg-txt .mention,.qcp-card .qcp-lbl{color:var(--cl-accent)!important}
+.focus-ring:focus,.input-box:focus,.modal-inp:focus,.search-inp:focus{border-color:var(--cl-accent)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--cl-accent) 22%,transparent)!important}
+@media(max-width:680px){.modal-box,.fullscreen{max-width:100vw!important;box-sizing:border-box!important}.settings-grid,.settings-row,.perm-row{flex-wrap:wrap;min-width:0}.settings-grid>* ,.settings-row>*{min-width:0;max-width:100%}}
+</style>
+<style id="clover-profile-layout-repair">
+/* Profile dialog repair: keep the established DOM intact; correct sizing/layers only. */
+#modalBox.profile .qcp-card, #modalBox .qcp-card {
+  position:relative; box-sizing:border-box; width:100%; max-width:100%;
+  overflow:hidden; border-radius:16px;
+}
+#modalBox.profile .qcp-banner, #modalBox .qcp-banner {
+  position:relative; display:block; flex:0 0 auto; width:100%;
+  min-height:150px; height:clamp(150px,28vw,205px);
+  background-position:center; background-size:cover; background-repeat:no-repeat;
+  border:0; box-shadow:none;
+}
+#modalBox.profile .qcp-body, #modalBox .qcp-body { position:relative; z-index:1; min-width:0; border-top:0; }
+#modalBox.profile .qcp-avwrap, #modalBox .qcp-avwrap {
+  position:relative; z-index:4; width:104px; height:104px; flex:0 0 104px;
+  margin-top:-52px; margin-bottom:12px; overflow:visible;
+}
+#modalBox.profile .qcp-av, #modalBox .qcp-av {
+  position:relative; z-index:2; width:104px; height:104px; aspect-ratio:1/1;
+  border-radius:50%; overflow:visible; box-sizing:border-box;
+}
+#modalBox.profile .qcp-av img, #modalBox .qcp-av img {
+  display:block; position:relative; z-index:2; width:100%; height:100%;
+  aspect-ratio:1/1; object-fit:cover; object-position:center; border-radius:50%;
+}
+/* The effect is decorative and must not cover text or intercept input. */
+#modalBox .qcp-card .qcp-profile-effect, #modalBox .qcp-card .cl-animhost {
+  position:absolute!important; inset:0!important; z-index:0!important;
+  overflow:hidden!important; pointer-events:none!important; border-radius:inherit;
+}
+#modalBox .qcp-card .qcp-banner, #modalBox .qcp-card .qcp-body,
+#modalBox .qcp-card .qcp-head, #modalBox .qcp-card .qcp-avwrap { position:relative; z-index:1; }
+#modalBox .qcp-card .qcp-avwrap { z-index:5; }
+/* Wearable decoration overlay sits on top of avatar and animated effects. */
+#modalBox .qcp-card .qcp-av .cl-deco,
+#modalBox .qcp-card .qcp-avwrap .cl-deco,
+#modalBox .qcp-card .cl-deco {
+  position:absolute!important; inset:-12%!important; width:124%!important; height:124%!important;
+  z-index:20!important; pointer-events:none!important; overflow:visible!important;
+}
+#modalBox .qcp-card .cl-deco img { width:100%!important; height:100%!important; object-fit:contain!important; max-width:none!important; max-height:none!important; }
+#modalBox .qcp-card .qcp-equipped-namebanner {
+  display:block; width:100%; max-width:100%; min-width:0; box-sizing:border-box;
+  height:36px; line-height:36px; overflow:hidden; background-position:center;
+  background-size:100% 100%; background-repeat:no-repeat; filter:none!important;
+}
+#modalBox .qcp-card .qcp-name, #modalBox .qcp-card .qcp-handle,
+#modalBox .qcp-card .qcp-body, #modalBox .qcp-card .qcp-sec { min-width:0; overflow-wrap:anywhere; }
+#modalBox .qcp-card .qcp-banner::before, #modalBox .qcp-card .qcp-banner::after { box-shadow:none; }
+@media(max-width:600px){
+  #modalBox.profile .qcp-card, #modalBox .qcp-card { width:100%; max-width:calc(100vw - 24px); }
+  #modalBox.profile .qcp-banner, #modalBox .qcp-banner { height:clamp(125px,34vw,175px); min-height:125px; }
+  #modalBox.profile .qcp-avwrap, #modalBox .qcp-avwrap { width:88px; height:88px; flex-basis:88px; margin-top:-44px; }
+  #modalBox.profile .qcp-av, #modalBox .qcp-av { width:88px; height:88px; }
+  #modalBox .qcp-card .qcp-body { padding-left:12px; padding-right:12px; }
+  #modalBox .qcp-card .qcp-sec { max-width:100%; }
+}
+</style>
 </head>
 
 <body>
@@ -12046,6 +12162,8 @@ function applyTheme(name){
   const sc=document.querySelector('.scanlines');
   if(sc)sc.style.display=(name==='noir'||isSynth)?'':'none';
   document.body.style.background=t['--bg'];
+  document.documentElement.dataset.cloverTheme=name;
+  document.body.dataset.cloverTheme=name;
   if(me)me.theme=name;
 }
 
@@ -18645,11 +18763,19 @@ auth.onAuthStateChanged(async user=>{
   /* ----- decorations / name plates on live DOM (messages, members, user zone) ----- */
   const _eqFetched = {};
   function _fetchEquip(u) {
-    if (!u || u === (me && me.username) || _eqFetched[u]) return;
+    if (!u || _eqFetched[u]) return;
     _eqFetched[u] = true;
-    db.ref('users/' + u + '/equip').once('value').then(s => {
-      const v = s.val(); EQ[u] = v || {};
-      if (v && (v.decoration || v.nameBanner)) { clearTimeout(scanT); scanT = setTimeout(() => { try { scanAvatars(); } catch (e) {} }, 120); }
+    // Cosmetics for other users must come from their PUBLIC profile mirror.
+    // Private users/<name>/equip may be permission-denied and should not be
+    // the dependency for rendering cosmetics in chat/member lists.
+    db.ref('publicProfiles/' + u).once('value').then(s => {
+      const p = s.val() || {}, old = p.equip || {};
+      EQ[u] = {
+        decoration: p.avatarDecoration && p.avatarDecoration !== 'none' ? p.avatarDecoration : (old.decoration || ''),
+        nameBanner: p.nameBanner && p.nameBanner !== 'none' ? p.nameBanner : (old.nameBanner || ''),
+        animation: p.profileEffect && p.profileEffect !== 'none' ? p.profileEffect : (old.animation || '')
+      };
+      clearTimeout(scanT); scanT = setTimeout(() => { try { scanAvatars(); } catch (e) {} }, 120);
     }).catch(() => { EQ[u] = EQ[u] || {}; });
   }
   async function scanAvatars() {
@@ -18686,12 +18812,9 @@ auth.onAuthStateChanged(async user=>{
   async function decorate(card, u) {
     const [ud, bg, bn, uPriv] = await Promise.all([get('publicProfiles/' + u), get('userMedia/' + u + '/profileBg'), get('userMedia/' + u + '/banner'), get('users/' + u + '/avatarUrl').catch(() => null)]);
     const udata = ud || {}; let sp = {}, spBn = null;
-    // Fetch equip as a fallback for older public profile records. Public
-    // profile mirrors remain preferred; private equip is never displayed as
-    // profile content beyond the user's own selected cosmetics.
-    let privateEquip = {};
-    try { privateEquip = (await get('users/' + u + '/equip')) || {}; } catch (e) {}
-    udata.equip = Object.assign({}, privateEquip, udata.equip || {});
+    // Cosmetics must be readable to other users via publicProfiles. Do not
+    // rely on the private users/<name>/equip node for rendering their profile.
+    udata.equip = udata.equip || {};
     // Private-node avatar: if the public profile copy is missing/denied, the
     // avatar may still exist on users/<u> — use it as a fallback source.
     udata.avatarUrl = udata.avatarUrl || (typeof uPriv === 'string' ? uPriv : '');
@@ -18701,6 +18824,9 @@ auth.onAuthStateChanged(async user=>{
     }
     if (!card.isConnected) return;
     const eq = udata.equip || {};
+    if (udata.avatarDecoration && udata.avatarDecoration !== 'none') eq.decoration = udata.avatarDecoration;
+    if (udata.nameBanner && udata.nameBanner !== 'none') eq.nameBanner = udata.nameBanner;
+    if (udata.profileEffect && udata.profileEffect !== 'none') eq.animation = udata.profileEffect;
     const bnEl = card.querySelector('.qcp-banner');
     const bnSafe = _safeImgUrl(spBn || '') || _safeImgUrl(bn || '') || _safeImgUrl(bg || '');
     if (bnEl && bnSafe) {
@@ -18712,10 +18838,11 @@ auth.onAuthStateChanged(async user=>{
     // Public profile mirrors store cosmetics/theme as flat fields; older profiles
     // only have them in equip. Support both shapes without changing the schema.
     const decoId = udata.avatarDecoration || eq.decoration || '';
-    const avHost = card.querySelector('.qcp-av');
+    const avHost = card.querySelector('.qcp-avwrap');
     if (avHost) {
       avHost.style.overflow = 'visible';
       avHost.style.position = 'relative';
+      avHost.style.isolation = 'isolate';
       paintDecoId(avHost, decoId, 58).catch(() => {});
     }
     const theme = udata.profileTheme || {};
@@ -18738,7 +18865,10 @@ auth.onAuthStateChanged(async user=>{
     const light = lum(hexRgb(themeColor)) > .48; const fg = light ? '#17221a' : '#f5fff7';
     card.style.setProperty('--profile-text', fg); card.style.setProperty('--profile-muted', light ? '#3d5142' : '#c0d5c5');
     card.style.setProperty('--profile-accent', light ? '#14532d' : '#86efac'); card.style.color = fg;
-    card.querySelectorAll('.qcp-name,.qcp-handle,.qcp-body,.qcp-sec,.qcp-lbl,.qcp-joined,.qcp-pill,button,a').forEach(el=>{ el.style.color = fg; });
+    // Apply the selected profile theme to the whole profile shell (not only the inner card).
+    const shell = card.closest('.modal-box.profile') || card.closest('#modalBox.profile') || card.parentElement;
+    if (shell) { shell.style.setProperty('--profile-text', fg); shell.style.setProperty('--profile-muted', light ? '#3d5142' : '#c0d5c5'); shell.style.setProperty('--profile-accent', light ? '#14532d' : '#86efac'); shell.style.background = theme.mode === 'gradient' ? card.style.background : (theme.mode === 'solid' ? themeColor : ''); shell.style.color = fg; }
+    card.querySelectorAll('.qcp-name,.qcp-handle,.qcp-body,.qcp-sec,.qcp-lbl,.qcp-joined,.qcp-pill,.qcp-about,.qcp-bio').forEach(el=>{ el.style.color = fg; });
     // Render the equipped name banner on profile cards as well as member rows.
     const nameBannerId = udata.nameBanner || eq.nameBanner || '';
     const nameNode = card.querySelector('.qcp-name');
@@ -18768,9 +18898,10 @@ auth.onAuthStateChanged(async user=>{
       const av = card.querySelector('.qcp-av');
       if (av) {
         av.innerHTML = `<img src="${esc(sa)}" style="width:100%;height:100%;object-fit:cover"/>`;
-        av.style.overflow = 'visible';
+        av.style.overflow = 'hidden';
         av.style.position = 'relative';
-        paintDecoId(av, udata.avatarDecoration || eq.decoration || '', 58).catch(() => {});
+        const wrap = card.querySelector('.qcp-avwrap');
+        if (wrap) { wrap.style.overflow = 'visible'; wrap.style.position = 'relative'; wrap.style.isolation = 'isolate'; paintDecoId(wrap, udata.avatarDecoration || eq.decoration || '', 58).catch(() => {}); }
       }
     }
     if (handleEl && sp.nick) { const t = document.createElement('span'); t.className = 'cl-srv-tag'; t.style.cssText = 'font-size:9px;color:#88c4a0;font-family:var(--mono);opacity:.85'; t.textContent = ' · Server profile'; handleEl.appendChild(t); }
@@ -19904,7 +20035,9 @@ auth.onAuthStateChanged(async user=>{
     <script>
         /* ============ Clover add-on v3.0 (drawn cosmetics, cropper, glow theme, Discord sizing) ============ */
 /* ======================================================================
-   Clover add-on v3.0  —  append as a NEW <script> block before </body>.
+   Clover add-on v3.0  —  append as a NEW <script> block before 
+
+
    Part 1: QC_ART — the built-in artwork pack. Every decoration, name banner
    and profile-animation sprite is now an actual DRAWING (inline SVG), not an
    emoji. Name banners are drawn at exactly 600×120.
@@ -24242,66 +24375,81 @@ select.qc6-in{cursor:pointer}
 #meDot,#dmMeDot{display:none!important}
 </style>
 
+
+<style id="clover-profile-theme-and-avatar-final-fix">
+/* Profile modal: make the avatar prominent, without changing tiny list avatars. */
+.modal-box.profile .qcp-avwrap{width:86px!important;height:86px!important;margin-top:-43px!important;margin-bottom:12px!important}
+.modal-box.profile .qcp-av{width:86px!important;height:86px!important}
+.modal-box.profile .qcp-av img,.modal-box.profile .qcp-av>div{width:86px!important;height:86px!important}
+.modal-box.profile .qcp-dot{width:16px!important;height:16px!important}
+/* Remove the thin dark seam at the banner/body boundary. */
+.qcp-card .qcp-banner{border:0!important;border-bottom:0!important;box-shadow:none!important;outline:0!important}
+.qcp-card .qcp-banner::before,.qcp-card .qcp-banner::after{content:none!important;display:none!important}
+.qcp-card .qcp-body{border-top:0!important;box-shadow:none!important}
+/* Equipped name banners should stay crisp and visible on profile cards. */
+.qcp-equipped-namebanner{display:flex!important;align-items:center!important;justify-content:flex-start!important;overflow:hidden!important;border-radius:8px!important;background-color:transparent!important;background-size:cover!important;image-rendering:auto!important;position:relative!important;z-index:3!important;padding:0 10px!important;font-weight:800!important;text-shadow:0 1px 3px rgba(0,0,0,.5)!important}
+/* Effects are decorative overlays, should animate continuously and never block interaction. */
+.qcp-profile-effect{position:absolute!important;inset:0!important;pointer-events:none!important;z-index:4!important;overflow:hidden!important;border-radius:inherit!important}
+.qcp-profile-effect .cl-p{animation-iteration-count:infinite!important;animation-timing-function:linear!important;will-change:transform,opacity!important}
+/* Remove legacy green accent bleed in monochrome Noir theme. */
+:root[data-clover-theme="noir"],body[data-clover-theme="noir"]{
+ --cyan:#fff!important;--pink:#bdbdbd!important;--purple:#777!important;
+ --muted:#999!important;--muted2:#555!important;--accent:#fff!important;
+}
+body[data-clover-theme="noir"] .btn-primary,
+body[data-clover-theme="noir"] button.btn-primary,
+body[data-clover-theme="noir"] .active,
+body[data-clover-theme="noir"] .selected,
+body[data-clover-theme="noir"] .nav-item.on,
+body[data-clover-theme="noir"] .tab-btn.on{
+ background:#fff!important;color:#000!important;border-color:#fff!important;
+}
+body[data-clover-theme="noir"] .btn-ghost,
+body[data-clover-theme="noir"] button,
+body[data-clover-theme="noir"] .nav-item,
+body[data-clover-theme="noir"] .tab-btn{
+ border-color:#555!important;
+}
+body[data-clover-theme="noir"] .badge,
+body[data-clover-theme="noir"] .pill,
+body[data-clover-theme="noir"] .status-dot,
+body[data-clover-theme="noir"] .unread-dot{background-color:#aaa!important;color:#000!important}
+@media(max-width:520px){
+ .modal-box.profile .qcp-avwrap{width:76px!important;height:76px!important;margin-top:-38px!important}
+ .modal-box.profile .qcp-av,.modal-box.profile .qcp-av img,.modal-box.profile .qcp-av>div{width:76px!important;height:76px!important}
+}
+</style>
+<style id="clover-profile-layer-layout-repair">
+/* Keep accessory art outside the circular avatar clipping, while anchoring it to the avatar footprint. */
+#modalBox .qcp-avwrap{position:relative!important;overflow:visible!important;isolation:isolate!important;z-index:8!important}
+#modalBox .qcp-avwrap>.qcp-av{position:relative!important;z-index:1!important;overflow:hidden!important;border-radius:50%!important}
+#modalBox .qcp-avwrap>.cl-deco{position:absolute!important;left:-20%!important;top:-20%!important;width:140%!important;height:140%!important;overflow:visible!important;z-index:12!important;pointer-events:none!important}
+#modalBox .qcp-avwrap>.cl-deco img{object-fit:contain!important;max-width:none!important;max-height:none!important}
+#modalBox .qcp-card{box-sizing:border-box!important;overflow:hidden!important}
+#modalBox .qcp-card .qcp-banner{display:block!important;position:relative!important;flex:0 0 auto!important;border:0!important;margin:0!important;box-shadow:none!important;outline:0!important}
+#modalBox .qcp-card .qcp-body{position:relative!important;margin-top:0!important;border-top:0!important;box-shadow:none!important}
+#modalBox .qcp-card .qcp-name{line-height:1.25!important;overflow-wrap:anywhere!important}
+#modalBox .qcp-equipped-namebanner{filter:none!important;box-shadow:none!important;border:0!important;max-width:100%!important;box-sizing:border-box!important}
+#modalBox .qcp-profile-effect{z-index:0!important;pointer-events:none!important}
+#modalBox .qcp-card .qcp-body,#modalBox .qcp-card .qcp-head,#modalBox .qcp-card .qcp-banner,#modalBox .qcp-card .qcp-avwrap{z-index:1;position:relative}
+#modalBox .qcp-card .qcp-avwrap{z-index:8!important}
+@media(max-width:520px){#modalBox.profile .qcp-card{width:100%!important;max-width:calc(100vw - 24px)!important}#modalBox.profile .qcp-body{padding-left:12px!important;padding-right:12px!important}#modalBox.profile .qcp-sec{min-width:0!important;overflow-wrap:anywhere!important}}
+</style>
+
+<style id="cl-profile-shell-theme-and-cosmetic-visibility">
+/* Keep the profile's outer footer/shell in sync with its chosen theme without
+   recoloring unrelated app buttons. */
+#modalBox.profile .qcp-card, #modalBox.profile .qcp-card .qcp-body,
+#modalBox.profile .qcp-card .qcp-sec, #modalBox.profile .qcp-card .qcp-about,
+#modalBox.profile .qcp-card .qcp-bio { color:var(--profile-text,inherit)!important; }
+#modalBox.profile .qcp-card .qcp-lbl { color:var(--profile-muted,inherit)!important; }
+#modalBox.profile .qcp-card .qcp-avwrap { overflow:visible!important; contain:none!important; }
+#modalBox.profile .qcp-card .qcp-av { overflow:hidden!important; border-radius:50%!important; }
+#modalBox.profile .qcp-card .qcp-avwrap>.cl-deco { position:absolute!important; inset:-10px!important; width:calc(100% + 20px)!important; height:calc(100% + 20px)!important; overflow:visible!important; pointer-events:none!important; z-index:12!important; }
+#modalBox.profile .qcp-profile-effect { z-index:0!important; pointer-events:none!important; }
+#modalBox.profile .qcp-equipped-namebanner { display:flex!important; width:100%!important; max-width:100%!important; box-sizing:border-box!important; }
+@media(max-width:520px){#modalBox.profile .qcp-card{max-width:calc(100vw - 20px)!important}#modalBox.profile .qcp-card .qcp-banner{height:150px!important}#modalBox.profile .qcp-card .qcp-body{min-width:0!important}}
+</style>
 </body>
 
 </html>
-
-<style id="clover-fix-pack-20261220">
-/* Consolidated repair overrides: crisp banners, profile contrast, and mobile settings */
-.qcp-banner,.cl-npstrip,.mem-row.cl-np{filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
-.qcp-banner{background-size:100% 100%;background-position:center;background-repeat:no-repeat;}
-.qcp-card{color:var(--profile-text,#f4f7f4);}
-.qcp-card button,.qcp-card .qcp-pill,.qcp-card .qcp-sec{color:inherit;}
-@media(max-width:700px){#modalBox .settings-panels{min-width:0;width:100%;}#modalBox .settings-panel{max-width:100%;overflow-x:hidden;}#modalBox .cl-grid{grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;}#modalBox .cl-tile{min-width:0;}#modalBox .settings-panel .perm-row{flex-wrap:wrap;gap:10px;}#modalBox .settings-panel .perm-row>div{min-width:0;flex:1 1 160px;}}
-@media(prefers-reduced-motion:reduce){.cl-p,.cl-neonring,*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}}
-</style>
-
-<style id="clover-fix-pack-followup-20261220">
-/* Keep profile content readable and compact on themed cards and small screens. */
-.qcp-card{color:var(--profile-text,#f5fff7)!important;overflow-wrap:anywhere;}
-.qcp-card .qcp-name,.qcp-card .qcp-handle,.qcp-card .qcp-body,.qcp-card .qcp-sec,.qcp-card .qcp-lbl,.qcp-card .qcp-joined,.qcp-card .qcp-pill,.qcp-card button,.qcp-card a{color:var(--profile-text,#f5fff7)!important;}
-.qcp-card .qcp-sec{background:rgba(0,0,0,.10)!important;border-color:rgba(128,180,145,.22)!important;}
-.qcp-card .qcp-lbl{color:var(--profile-accent,#86efac)!important;}
-@media(max-width:600px){.qcp-card{width:min(100%,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;box-sizing:border-box!important;padding:14px!important;}.qcp-card .qcp-body{min-width:0!important;}.qcp-card .qcp-sec{padding:10px!important;}.cl-grid{grid-template-columns:repeat(auto-fit,minmax(82px,1fr))!important;}#modalBox{max-width:calc(100vw - 16px)!important;box-sizing:border-box!important;}}
-</style>
-\n<style id="clover-final-accessibility-layout-fixes">
-/* Profile color contrast, compact spacing and responsive controls */
-.qcp-card{box-sizing:border-box;max-width:100%;overflow:hidden;isolation:isolate}
-.qcp-card .qcp-body,.qcp-card .qcp-sec,.qcp-card .qcp-name,.qcp-card .qcp-handle,.qcp-card .qcp-joined,.qcp-card .qcp-pill{color:var(--profile-text,#f5fff7)!important;overflow-wrap:anywhere;word-break:normal}
-.qcp-card .qcp-sec{background:color-mix(in srgb,var(--profile-cardbg,#102018) 78%,transparent)!important;border-color:var(--profile-accent,#86efac)!important}
-.qcp-card .qcp-lbl,.qcp-card .qcp-muted{color:var(--profile-muted,#c0d5c5)!important}
-.qcp-card button,.qcp-card a{color:var(--profile-text,#f5fff7)!important;max-width:100%;}
-.qcp-card .qcp-banner{filter:none!important;transform:none!important;background-size:cover;background-position:center}
-.qcp-equipped-namebanner{box-sizing:border-box;text-shadow:0 1px 2px #000,0 0 4px #000;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.cl-pv{box-sizing:border-box;width:100%;max-width:100%}
-.cl-pv-body{min-width:0;overflow-wrap:anywhere}
-.cl-pv-name,.cl-pv-handle{max-width:100%;overflow-wrap:anywhere}
-.cl-tile{min-width:0;overflow-wrap:anywhere}
-.cl-tile span{max-width:100%;text-align:center;overflow-wrap:anywhere}
-.cl-sec,.cl-row,.cl-grid{box-sizing:border-box;max-width:100%}
-@media(max-width:680px){
- .cl-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
- .cl-tile{padding:7px 4px;min-height:84px}
- .cl-sec{padding:10px!important;margin-top:12px!important}
- .cl-row{align-items:stretch}
- .cl-row>*{max-width:100%;min-width:0}
- .cl-modes button{flex:1 1 auto;min-width:0;padding:7px 9px}
- .cl-pv{min-height:250px!important}
- .cl-pv-body{padding-left:12px!important;padding-right:12px!important}
- .qcp-card{width:100%;max-width:calc(100vw - 24px)}
- .qcp-card .qcp-body{padding-left:12px;padding-right:12px}
- .qcp-card .qcp-sec{margin:8px 0;padding:10px}
-}
-@media(max-width:380px){.cl-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.cl-pv-name{font-size:17px!important}}
-@media(prefers-reduced-motion:reduce){.cl-p,.cl-neonring{animation:none!important;transition:none!important}}
-</style>
-
-<style id="clover-theme-accent-consistency">
-:root{--cl-accent:var(--cyan,#22c55e);--cl-accent-secondary:var(--pink,#4ade80);--cl-accent-tertiary:var(--purple,#16a34a)}
-.btn-cta,.btn-primary,.btn-sub,.stab.on,.tab-btn.on,.nav-item.on,.theme-btn.on,.switch input:checked+.slider,.toggle input:checked+.toggle-slider{border-color:var(--cl-accent)!important}
-.btn-cta,.btn-primary,.stab.on,.tab-btn.on,.nav-item.on,.switch input:checked+.slider,.toggle input:checked+.toggle-slider{background-color:var(--cl-accent)!important}
-.btn-sub:hover,.btn-ghost:hover,.stab:hover,.tab-btn:hover,.nav-item:hover{border-color:var(--cl-accent)!important}
-a,.link,.mention,.msg-txt .mention,.qcp-card .qcp-lbl{color:var(--cl-accent)!important}
-.focus-ring:focus,.input-box:focus,.modal-inp:focus,.search-inp:focus{border-color:var(--cl-accent)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--cl-accent) 22%,transparent)!important}
-@media(max-width:680px){.modal-box,.fullscreen{max-width:100vw!important;box-sizing:border-box!important}.settings-grid,.settings-row,.perm-row{flex-wrap:wrap;min-width:0}.settings-grid>* ,.settings-row>*{min-width:0;max-width:100%}}
-</style>
