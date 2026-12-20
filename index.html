@@ -18651,8 +18651,9 @@ auth.onAuthStateChanged(async user=>{
     return COS[k];
   }
   function decoHtml(id, sz, cust) {
-    const pad = Math.round(sz * .2), full = sz + pad * 2;
-    const box = `position:absolute;left:${-pad}px;top:${-pad}px;width:${full}px;height:${full}px;pointer-events:none;z-index:8;overflow:visible;box-sizing:border-box`;
+    const pad = Math.round(sz * .1), full = sz + pad * 2;
+    /* Relative 120% overlay: host is the avatar box, decoration remains centered and scales at every avatar size. */
+    const box = `position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:120%;height:120%;pointer-events:none;z-index:30;overflow:visible;box-sizing:border-box`;
     const b = B_DECO[id];
     if (b && b.ring) return `<div class="cl-deco" style="${box}"><div class="cl-neonring"></div></div>`;
     if (b) {
@@ -18843,7 +18844,7 @@ auth.onAuthStateChanged(async user=>{
       avHost.style.overflow = 'visible';
       avHost.style.position = 'relative';
       avHost.style.isolation = 'isolate';
-      paintDecoId(avHost, decoId, 58).catch(() => {});
+      paintDecoId(avHost, decoId, 104).catch(() => {});
     }
     const theme = udata.profileTheme || {};
     let themeColor = '#102018';
@@ -20474,7 +20475,10 @@ auth.onAuthStateChanged(async user=>{
     <script>
         /* ============ Clover add-on v4.0 (Discord-style settings, upload-only images, banner fit) ============ */
 /* ======================================================================
-   Clover add-on v4.0  —  append as a NEW <script> block before </body>.
+   Clover add-on v4.0  —  append as a NEW <script> block before 
+
+
+</body>.
    • User Settings rebuilt to Discord's modern layout: bigger box, compact
      icon nav with a search box and grouped sections, dense content, custom
      glow scroller, and a live PREVIEW panel beside the profile-style tab.
@@ -20612,8 +20616,10 @@ auth.onAuthStateChanged(async user=>{
   .acc-danger b{color:#ff8a8a;font-size:12.5px}
   /* ── My Account v2 — exact mockup match ── */
   .acc-title{font-family:var(--grotesk);font-size:24px;font-weight:800;color:#fff;margin:0 0 14px;letter-spacing:.2px}
-  .acc-pink{background:#ee8ab8!important;color:#fff!important;border:none!important;border-radius:9px!important;font-weight:700;box-shadow:0 4px 14px rgba(238,138,184,.28)!important}
-  .acc-pink:hover{background:#f29bc3!important}
+  .acc-pink{background:var(--cl-btn-primary,var(--cyan,#22c55e))!important;color:var(--cl-btn-primary-text,#04120a)!important;border:1px solid var(--cl-btn-primary-border,var(--cyan,#22c55e))!important;border-radius:9px!important;font-weight:700;box-shadow:0 4px 14px var(--cl-btn-primary-shadow,rgba(34,197,94,.22))!important}
+  .acc-pink:hover{background:var(--cl-btn-primary-hover,#4ade80)!important}
+  .acc-pink:active{background:var(--cl-btn-primary-active,#16a34a)!important;transform:translateY(1px)}
+  .acc-pink:disabled,.acc-pink[aria-disabled="true"]{opacity:.5!important;cursor:not-allowed!important;box-shadow:none!important;transform:none!important}
   .acc-btn-dark{background:#38333a!important;color:#fff!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:8px!important;font-weight:600;cursor:pointer;flex:none}
   .acc-btn-dark:hover{background:#454049!important}
   .acc-field{background:#1a241c!important}
@@ -24449,6 +24455,22 @@ body[data-clover-theme="noir"] .unread-dot{background-color:#aaa!important;color
 #modalBox.profile .qcp-profile-effect { z-index:0!important; pointer-events:none!important; }
 #modalBox.profile .qcp-equipped-namebanner { display:flex!important; width:100%!important; max-width:100%!important; box-sizing:border-box!important; }
 @media(max-width:520px){#modalBox.profile .qcp-card{max-width:calc(100vw - 20px)!important}#modalBox.profile .qcp-card .qcp-banner{height:150px!important}#modalBox.profile .qcp-card .qcp-body{min-width:0!important}}
+</style>
+<style id="clover-avatar-and-green-control-repair-20261220">
+/* Avatar decoration overlays: shared positioning contract for all rendered hosts. */
+span[class^="av-dec-"]{position:relative;display:inline-block;line-height:0;isolation:isolate;flex:none}
+span[class^="av-dec-"] .cl-deco,.qcp-avwrap>.cl-deco,.qcp-av>.cl-deco,.msg-av>.cl-deco,.mem-av-inner>.cl-deco,#meAv>.cl-deco,#dmMeAv>.cl-deco{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:120%!important;height:120%!important;inset:auto!important;pointer-events:none!important;overflow:visible!important;z-index:30!important;box-sizing:border-box!important}
+.cl-deco img{width:100%!important;height:100%!important;object-fit:contain!important;max-width:none!important;max-height:none!important;pointer-events:none!important}
+/* Theme tokens for primary/secondary/danger actions and accessible toggles. */
+:root{--cl-btn-primary:var(--cyan,#22c55e);--cl-btn-primary-hover:#4ade80;--cl-btn-primary-active:#16a34a;--cl-btn-primary-text:#04120a;--cl-btn-primary-border:var(--cyan,#22c55e);--cl-btn-primary-shadow:rgba(34,197,94,.22);--cl-btn-secondary:var(--panel2,#102018);--cl-btn-secondary-hover:rgba(34,197,94,.14);--cl-btn-danger:var(--rose,#ef4444);--cl-toggle-off:#344238;--cl-toggle-on:var(--cyan,#22c55e);--cl-toggle-knob:#f4fff7}
+.btn-sub,.btn-cta,.btn-primary,.btn-accent-solid,.acc-pink{transition:background-color .16s,border-color .16s,color .16s,box-shadow .16s,transform .12s}
+.btn-sub:focus-visible,.btn-cta:focus-visible,.btn-primary:focus-visible,.btn-accent-solid:focus-visible,.acc-pink:focus-visible,.toggle input:focus-visible+.toggle-slider{outline:2px solid var(--cl-btn-primary-hover);outline-offset:2px}
+.toggle-slider{background:var(--cl-toggle-off)!important;border-color:rgba(255,255,255,.16)!important}
+.toggle-slider::before{background:var(--cl-toggle-knob)!important}
+.toggle input:checked+.toggle-slider{background:var(--cl-toggle-on)!important;border-color:var(--cl-toggle-on)!important}
+.toggle input:checked+.toggle-slider::before{background:var(--cl-toggle-knob)!important}
+.toggle input:disabled+.toggle-slider{opacity:.45;cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){.cl-deco,.toggle-slider,.toggle-slider::before,.btn-sub,.btn-cta,.btn-primary,.btn-accent-solid{transition:none!important}}
 </style>
 </body>
 
