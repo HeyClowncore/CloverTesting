@@ -8002,7 +8002,7 @@ window.qcTosHtml=function(){return qcLegalShell('Terms of Service',`
   <p>Questions about these Terms, moderation appeals, or account issues? Reach out to the server owner directly via DM, or ask in the support channels. We aim to respond to serious reports as quickly as possible.</p>
 `);};
 window.qcPrivacyHtml=function(){return qcLegalShell('Privacy Policy',`
-  <p style="background:rgba(34, 197, 94,.07);border:1px solid rgba(34, 197, 94,.2);border-radius:8px;padding:10px 14px"><strong style="color:#fff">Summary:</strong> we collect the minimum needed to run a chat, we never sell data, we run no trackers, and staff cannot read your DMs. This policy is part of the legally binding Terms you accepted.</p>
+  <p style="background:rgba(34, 197, 94,.07);border:1px solid rgba(34, 197, 94,.2);border-radius:8px;padding:10px 14px"><strong style="color:#fff">Summary:</strong> Clover stores account, profile, message, moderation and preference data to provide the service. The app is built on third-party services, and visibility depends on app behavior and database permissions. This policy supplements the Terms of Service.</p>
   <h3 style="color:#fff;margin-top:18px;font-family:var(--grotesk)">1. What We Collect</h3>
   <ul style="padding-left:22px">
     <li><strong>Account info:</strong> username, display name, email (via Firebase Auth)</li>
@@ -8017,28 +8017,28 @@ window.qcPrivacyHtml=function(){return qcLegalShell('Privacy Policy',`
   <h3 style="color:#fff;margin-top:18px;font-family:var(--grotesk)">2. What We DON'T Collect</h3>
   <ul style="padding-left:22px">
     <li>Your real name (unless you put it as display name)</li>
-    <li>Your IP address (Firebase handles this — we don't expose it to staff)</li>
-    <li>Your location, contacts, or device data</li>
-    <li>Any third-party tracker / advertiser data</li>
+    <li>IP and connection information may be processed by Firebase and hosting providers as part of operating and securing the service. Clover’s interface does not provide staff with a routine IP lookup tool.</li>
+    <li>Location and contacts are not requested by the app. Hosting and browser services may process technical device/connection information.</li>
+    <li>The app does not intentionally run advertising trackers; embedded third-party content and hosting services may collect their own technical data.</li>
   </ul>
   <h3 style="color:#fff;margin-top:18px;font-family:var(--grotesk)">3. Legal Basis &amp; How We Use Data</h3>
   <p>We process your data to perform the contract you accepted (delivering messages, rendering profiles, enforcing these Terms), based on our legitimate interest in keeping the community safe (moderation, audit logs, automated image checks), and with your consent where the law requires it (consent record). We use it only to run the chat: deliver messages, render your profile, moderate abuse, and keep the community safe. No ads, no selling data, no analytics handoffs, no profiling for advertising.</p>
   <h3 style="color:#fff;margin-top:18px;font-family:var(--grotesk)">4. Third-Party Processors</h3>
-  <p>Clover runs on Google Firebase: Firebase Auth handles sign-in and passwords, the Realtime Database stores chat and profile data, and Firebase Storage hosts uploaded files and media. Google processes this data under Google's own terms and privacy policy as our processor. Clover staff cannot see or export your password, and your IP address is never shown to staff. Fonts are loaded from Google Fonts; YouTube embeds (when you expand one) load from YouTube under their own terms.</p>
+  <p>Clover runs on Google Firebase: Firebase Auth handles sign-in and passwords, the Realtime Database stores chat and profile data, and Firebase Storage hosts uploaded files and media. Google services process data under their own terms and privacy documentation. Firebase Authentication handles password credentials; the app does not display passwords to Clover staff. Technical connection information may be handled by Google and the hosting provider. Fonts are loaded from Google Fonts; YouTube embeds (when you expand one) load from YouTube under their own terms.</p>
   <h3 style="color:#fff;margin-top:18px;font-family:var(--grotesk)">5. Local Storage</h3>
-  <p>Your browser's local storage keeps non-sensitive preferences: your session reference, theme and sound settings, badge order, and a queue for unsent bug reports if you go offline. These never leave your device, contain no trackers, and are deleted if you clear site data.</p>
+  <p>Your browser's local storage keeps non-sensitive preferences: your session reference, theme and sound settings, badge order, and a queue for unsent bug reports if you go offline. Some preferences and session-related values are stored locally in your browser; whether a value is transmitted depends on the feature using it. Clearing browser site data may remove local preferences and session state.</p>
   <h3 style="color:#fff;margin-top:18px;font-family:var(--grotesk)">6. Who Can See What</h3>
   <ul style="padding-left:22px">
     <li><strong>Public:</strong> your username, avatar, displayed status, server messages you post, badges and roles you hold</li>
-    <li><strong>DMs:</strong> only the participants in that DM (and Firebase, technically)</li>
-    <li><strong>Staff:</strong> can see audit logs, reports, and flagged media, but cannot read DMs</li>
+    <li><strong>DMs:</strong> intended for the participants. Database administrators or people with sufficient Firebase access may technically be able to access stored records; the app does not provide end-to-end encryption.</li>
+    <li><strong>Staff:</strong> may access moderation records and user content available through staff tools or database permissions. Do not treat DMs as confidential from service operators.</li>
   </ul>
   <h3 style="color:#fff;margin-top:18px;font-family:var(--grotesk)">7. Data Retention</h3>
-  <p>Messages persist until deleted by you or a moderator. Deleted accounts have their profile removed; messages anonymize to "deleted user". Your consent record is kept so we do not have to re-ask after every visit. Moderation records (bans, audit entries, report outcomes) are retained as long as needed to protect the community.</p>
+  <p>Messages and records may remain in the database until deleted by a user, moderator, or service operator. Account deletion may not immediately remove every message, moderation record, backup, or copy. Retention periods depend on feature behavior, operational needs, and applicable law; contact the operator for a deletion or access request.</p>
   <h3 style="color:#fff;margin-top:18px;font-family:var(--grotesk)">8. International Transfers</h3>
-  <p>Firebase infrastructure is distributed globally, so your data may be processed in countries other than your own. Google Firebase maintains compliance programs (including GDPR safeguards such as Standard Contractual Clauses) for international transfers; by using Clover you acknowledge this transfer takes place.</p>
+  <p>Firebase and hosting providers may process or store information in regions outside your country. Their documentation describes their transfer safeguards; the precise location and legal mechanism can depend on the project configuration and provider.</p>
   <h3 style="color:#fff;margin-top:18px;font-family:var(--grotesk)">9. Automated Processing &amp; Image Moderation</h3>
-  <p>Message text passes through automated checks (profanity, threats, spam) before posting, and hits are logged to the automod records staff can see. Uploaded images (profile pictures, banners, decorations, attachments) pass through an automated on-device check that scores basic image characteristics (such as skin-tone ratio); images flagged by the heuristic are queued for staff review and extreme scores are rejected at upload. This processing happens on your device before upload; the score and verdict are stored with the upload so staff can review. Automated decisions that affect you can always be appealed to staff.</p>
+  <p>Some message and upload features use automated checks or filters. These checks may be imperfect, may not cover every type of content, and can produce false positives or false negatives. Depending on the feature, related moderation information may be stored or shown to moderators. If you believe a moderation action was mistaken, contact the moderators or service operator.</p>
   <h3 style="color:#fff;margin-top:18px;font-family:var(--grotesk)">10. Your Rights</h3>
   <ul style="padding-left:22px">
     <li>Access and correct your data (edit your profile anytime)</li>
@@ -8049,7 +8049,7 @@ window.qcPrivacyHtml=function(){return qcLegalShell('Privacy Policy',`
     <li>Object to or appeal automated moderation decisions via staff</li>
   </ul>
   <h3 style="color:#fff;margin-top:18px;font-family:var(--grotesk)">11. Children</h3>
-  <p>Service is not for kids under 13. If we find an underage account we'll remove it, along with any associated personal data.</p>
+  <p>The service is not intended for children under 13. If you believe an account was created by a child under the applicable minimum age, contact the operator. Deletion and handling of related information will depend on the circumstances and applicable law.</p>
   <h3 style="color:#fff;margin-top:18px;font-family:var(--grotesk)">12. Security</h3>
   <p>Firebase Auth handles password security. Avatars &amp; files use signed Storage URLs. All traffic runs over HTTPS/WSS. Automod scans messages for hate speech, threats, and illegal content before they post, and uploaded images pass automated checks before going live. The app ships with a Content-Security-Policy, no-referrer policy, and nosniff protections; server-level headers (HSTS, X-Frame-Options) should additionally be enabled by the host.</p>
   <h3 style="color:#fff;margin-top:18px;font-family:var(--grotesk)">13. Changes to This Policy</h3>
@@ -12674,7 +12674,6 @@ function doSettings(){
           <div style="display:flex;flex-direction:column;gap:10px">
             <div class="perm-row"><div><div class="perm-lbl"><i class="fa-solid fa-file-contract" style="color:var(--cyan)"></i> Terms of Service</div><div class="perm-desc">The rules for using Clover.</div></div><button class="btn-sub" id="openTosBtn">Open</button></div>
             <div class="perm-row"><div><div class="perm-lbl"><i class="fa-solid fa-user-shield" style="color:var(--cyan)"></i> Privacy Policy</div><div class="perm-desc">What Clover stores and how it's used.</div></div><button class="btn-sub" id="openPrivacyBtn">Open</button></div>
-            <div class="perm-row"><div><div class="perm-lbl"><i class="fa-solid fa-globe" style="color:var(--cyan)"></i> View TOS and Privacy Policy</div><div class="perm-desc">Opens the full legal site (legal.html) in a new tab.</div></div><button class="btn-sub" id="openLegalSiteBtn">Open Site</button></div>
           </div>
         </div>
         <div class="settings-panel" id="s-support-bugs">
@@ -12839,7 +12838,6 @@ function doSettings(){
   // ── Support panels: TOS/Privacy open in-app pages; Bug Reports modal ──
   document.getElementById('openTosBtn')?.addEventListener('click',()=>{try{closeModal();showDMScreen();document.querySelectorAll('.dmtab').forEach(x=>x.classList.remove('on'));renderDmHome('tos');}catch(e){console.warn('[tos open]',e);}});
   document.getElementById('openPrivacyBtn')?.addEventListener('click',()=>{try{closeModal();showDMScreen();document.querySelectorAll('.dmtab').forEach(x=>x.classList.remove('on'));renderDmHome('privacy');}catch(e){console.warn('[privacy open]',e);}});
-  document.getElementById('openLegalSiteBtn')?.addEventListener('click',()=>{try{window.open('legal.html','_blank','noopener');}catch(e){console.warn('[legal site open]',e);}});
   document.getElementById('bugReportOpenBtn')?.addEventListener('click',()=>{try{window.qcOpenBugReport();}catch(e){console.warn('[bug report open]',e);}});
   // ── Backup & Restore wiring (owner only — buttons don't exist for others) ──
   document.getElementById('bkpDownloadBtn')?.addEventListener('click',bkpDownload);
@@ -16609,25 +16607,26 @@ function watchNotifs(){
             _fetchProfile(d.from,()=>{try{renderDmList();renderDmNotif();buildRail();}catch(e){}});
           }
         }catch(e){}
-        // Show the top-right notif popup only (counts are bumped by the DM listener)
-        if(!viewing){
+        // Respect the user's saved DM notification mode. Unread counters still
+        // update independently, so 'none' suppresses popups/toasts but not badges.
+        const dmNotifyMode = ['all','mentions','none'].includes(me.dmNotifs) ? me.dmNotifs : 'all';
+        const shouldNotify = dmNotifyMode === 'all' || (dmNotifyMode === 'mentions' && isPing);
+        if(shouldNotify && !viewing){
           renderDmNotif({username:d.from,text:d.text,ts:d.ts},d.dmId);
         }
-        if(isPing){
-          // Big ping popup — adapt the server ping popup for DMs by injecting a pseudo-channel label
+        if(isPing && shouldNotify){
           showPingPopup({
             from:d.from,fromAvatar:d.fromAvatar||'',
             server:d.isGroup?(d.dmName||'Group DM'):'Direct Message',
             channel:d.isGroup?(d.dmName||'group'):(d.fromDisplay||d.from),
-            text:d.text||'',
-            ts:d.ts,
-            pingType:d.pingType||'user',
-            isDM:true,
-            dmId:d.dmId
+            text:d.text||'', ts:d.ts, pingType:d.pingType||'user', isDM:true, dmId:d.dmId
           });
           toast('🔔 '+(d.fromDisplay||d.from||'?')+' pinged you in DM','info');
-        }else{
+        }else if(!isPing && shouldNotify){
           toast('💬 '+(d.fromDisplay||d.from||'?')+': '+(d.text||'').slice(0,40),'info');
+        }
+        if(shouldNotify && document.hidden && SND && SND.desktop){
+          try{if(window.qcDesktopNotify)window.qcDesktopNotify(isPing?'DM mention':'Direct message',d.text||'');}catch(e){}
         }
       }
       snap.ref.remove();return;
@@ -18228,7 +18227,7 @@ auth.onAuthStateChanged(async user=>{
   /* ---------- profile layers ---------- */
   .cl-abs{position:absolute;pointer-events:none}
   .cl-banner{top:0;left:0;right:0;height:92px;background-size:cover;background-position:center;z-index:0}
-  .cl-banner::after{content:'';position:absolute;inset:auto 0 0 0;height:36px;background:linear-gradient(to bottom,transparent,rgba(6,18,10,.55))}
+  .cl-banner::after{content:none!important;display:none!important}
   .cl-profbg{inset:0;z-index:0;transform:scale(1.06)}
   .cl-animhost{inset:0;z-index:2;overflow:hidden}
   .profile-card>*:not(.cl-abs){position:relative;z-index:1}
@@ -18583,7 +18582,7 @@ auth.onAuthStateChanged(async user=>{
       return B_NP[id] || null;
     }
     const c = await getCosmetic('nameBanner', id); const u = c && _safeImgUrl(c.media); if (!u) return null;
-    return { name: c.name, emoji: '', css: 'linear-gradient(90deg,rgba(0,0,0,.4),rgba(0,0,0,.05)),' + cssUrl(u) };
+    return { name: c.name, emoji: '', css: cssUrl(u) };
   }
   const npStripHtml = (def, name) => {
     // Missing/removed equipped cosmetics must never crash profile rendering.
@@ -18687,6 +18686,12 @@ auth.onAuthStateChanged(async user=>{
   async function decorate(card, u) {
     const [ud, bg, bn, uPriv] = await Promise.all([get('publicProfiles/' + u), get('userMedia/' + u + '/profileBg'), get('userMedia/' + u + '/banner'), get('users/' + u + '/avatarUrl').catch(() => null)]);
     const udata = ud || {}; let sp = {}, spBn = null;
+    // Fetch equip as a fallback for older public profile records. Public
+    // profile mirrors remain preferred; private equip is never displayed as
+    // profile content beyond the user's own selected cosmetics.
+    let privateEquip = {};
+    try { privateEquip = (await get('users/' + u + '/equip')) || {}; } catch (e) {}
+    udata.equip = Object.assign({}, privateEquip, udata.equip || {});
     // Private-node avatar: if the public profile copy is missing/denied, the
     // avatar may still exist on users/<u> — use it as a fallback source.
     udata.avatarUrl = udata.avatarUrl || (typeof uPriv === 'string' ? uPriv : '');
@@ -18714,15 +18719,48 @@ auth.onAuthStateChanged(async user=>{
       paintDecoId(avHost, decoId, 58).catch(() => {});
     }
     const theme = udata.profileTheme || {};
+    let themeColor = '#102018';
     if (theme.mode === 'solid' && HEX.test(theme.color || '')) {
-      card.style.background = theme.color;
+      themeColor = theme.color; card.style.background = theme.color;
       card.style.setProperty('--profile-cardbg', theme.color);
     } else if (theme.mode === 'gradient' && (HEX.test(theme.g1 || '') || HEX.test(theme.g2 || ''))) {
-      card.style.background = `linear-gradient(${clamp(theme.angle == null ? 135 : theme.angle, 0, 360)}deg,${HEX.test(theme.g1 || '') ? theme.g1 : '#14532d'},${HEX.test(theme.g2 || '') ? theme.g2 : '#166534'})`;
-      card.style.setProperty('--profile-cardbg', HEX.test(theme.g1 || '') ? theme.g1 : '#14532d');
+      const g1 = HEX.test(theme.g1 || '') ? theme.g1 : '#14532d', g2 = HEX.test(theme.g2 || '') ? theme.g2 : '#166534';
+      themeColor = g1; card.style.background = `linear-gradient(${clamp(theme.angle == null ? 135 : theme.angle, 0, 360)}deg,${g1},${g2})`;
+      card.style.setProperty('--profile-cardbg', g1);
+    } else if (theme.mode === 'image' && _safeImgUrl(bg || '')) {
+      card.style.backgroundImage = `url(\"${_safeImgUrl(bg)}\")`; card.style.backgroundSize = 'cover'; card.style.backgroundPosition = 'center'; card.style.backgroundRepeat = 'no-repeat';
+      card.style.setProperty('--profile-cardbg', '#102018');
     }
-    // Name banners intentionally do NOT render on the profile card — they are
-    // a member-list name plate only (600×120 art).
+    // Derive readable foreground colors from the chosen theme, rather than
+    // leaving dark text on dark profile colors (or white text on pale ones).
+    const hexRgb = h => { const m = String(h||'').match(/^#([0-9a-f]{6})$/i); if(!m)return [16,32,24]; return [0,2,4].map(i=>parseInt(m[1].slice(i,i+2),16)); };
+    const lum = rgb => { const c=rgb.map(v=>v/255).map(v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2)); return .2126*c[0]+.7152*c[1]+.0722*c[2]; };
+    const light = lum(hexRgb(themeColor)) > .48; const fg = light ? '#17221a' : '#f5fff7';
+    card.style.setProperty('--profile-text', fg); card.style.setProperty('--profile-muted', light ? '#3d5142' : '#c0d5c5');
+    card.style.setProperty('--profile-accent', light ? '#14532d' : '#86efac'); card.style.color = fg;
+    card.querySelectorAll('.qcp-name,.qcp-handle,.qcp-body,.qcp-sec,.qcp-lbl,.qcp-joined,.qcp-pill,button,a').forEach(el=>{ el.style.color = fg; });
+    // Render the equipped name banner on profile cards as well as member rows.
+    const nameBannerId = udata.nameBanner || eq.nameBanner || '';
+    const nameNode = card.querySelector('.qcp-name');
+    if (nameNode && nameBannerId && nameBannerId !== 'none' && !card.querySelector('.qcp-equipped-namebanner')) {
+      try {
+        const def = await npDef(nameBannerId);
+        if (def && card.isConnected) {
+          const strip = document.createElement('div'); strip.className = 'cl-npstrip qcp-equipped-namebanner';
+          strip.style.margin = '8px 0 10px'; strip.style.height = '36px'; strip.style.maxWidth = '100%';
+          if (def.img) strip.style.backgroundImage = `url("${def.img}")`;
+          else if (def.css) strip.style.background = def.css;
+          strip.style.backgroundSize = '100% 100%'; strip.style.backgroundPosition = 'center'; strip.style.backgroundRepeat = 'no-repeat';
+          strip.textContent = nameNode.textContent || '';
+          nameNode.insertAdjacentElement('afterend', strip);
+        }
+      } catch (e) {}
+    }
+    // Profile effects are rendered in a clipped overlay on the profile card.
+    const effectId = udata.profileEffect || eq.animation || '';
+    if (effectId && effectId !== 'none' && !card.querySelector('.qcp-profile-effect')) {
+      try { const effect = await animDef(effectId); if (effect && card.isConnected) { const host = document.createElement('div'); host.className = 'cl-abs cl-animhost qcp-profile-effect'; host.style.cssText = 'inset:0;z-index:2;overflow:hidden;pointer-events:none'; card.appendChild(host); buildAnim(host,effect); } } catch(e) {}
+    }
     const nameEl = card.querySelector('.qcp-name'), handleEl = card.querySelector('.qcp-handle'), bodyEl = card.querySelector('.qcp-body'), joinedEl = card.querySelector('.qcp-joined');
     if (sp.nick && nameEl) nameEl.textContent = sp.nick;
     const sa = _safeImgUrl(sp.avatarUrl || '') || _safeImgUrl(udata.avatarUrl || '');
@@ -18762,10 +18800,10 @@ auth.onAuthStateChanged(async user=>{
     const t0 = Date.now();
     const iv = setInterval(() => {
       const card = document.querySelector('#modalBox.profile .qcp-card'), h = card && card.querySelector('.qcp-handle');
-      if (card && !card.dataset.qcBanner && h && h.textContent.includes('@' + u)) {
-        card.dataset.qcBanner = '1'; clearInterval(iv); decorate(card, u).catch(e => console.warn('profile decorate', e));
-      } else if (Date.now() - t0 > 4000) clearInterval(iv);
-    }, 80);
+      if (card && h && h.textContent.includes('@' + u) && card.dataset.qcDecoratedFor !== u) {
+        card.dataset.qcDecoratedFor = u; decorate(card, u).catch(e => console.warn('profile decorate', e));
+      } else if (Date.now() - t0 > 10000) clearInterval(iv);
+    }, 100);
   };
 
   /* ===================== GIF avatars ===================== */
@@ -19080,11 +19118,15 @@ auth.onAuthStateChanged(async user=>{
   }
 
   /* ---------- Profile Style (cosmetics) ---------- */
+  const _previewRenderSeq = new WeakMap();
   async function renderPreview(box) {
     if (!box) return;
+    const seq = (_previewRenderSeq.get(box) || 0) + 1; _previewRenderSeq.set(box, seq);
     const eq = EQ[me.username] || {}, cfg = me.profileBgCfg || { blur: 0, bright: 100 };
     box.innerHTML = '';
+    await Promise.resolve(); if (!box.isConnected || _previewRenderSeq.get(box) !== seq) return;
     await layers(box, { bg: ME_MEDIA.profileBg, bgCfg: cfg, banner: ME_MEDIA.banner, grad: [HEX.test(me.profileBanner || '') ? me.profileBanner : '#16a34a', HEX.test(me.profileAccent || '') ? me.profileAccent : hue(me.username)], anim: eq.animation, theme: me.profileTheme });
+    if (!box.isConnected || _previewRenderSeq.get(box) !== seq) return;
     const body = document.createElement('div'); body.className = 'cl-pv-body';
     body.innerHTML = `<div class="cl-pv-av" data-pvav>${avHtml(me.username, me.avatarUrl, 84)}</div><div class="cl-pv-name">${esc(me.displayName || me.username)}</div><div class="cl-pv-handle">@${esc(me.username)}</div>`;
     box.appendChild(body);
@@ -19113,7 +19155,7 @@ auth.onAuthStateChanged(async user=>{
         const art = (window.QC_ART && window.QC_ART.np[it.id]) || null;
         if (art) bg = `url(&quot;${art}&quot;) center/100% 100% no-repeat`;
         else if (it.b) { bg = `${it.b.css};background-size:cover;background-position:center`; inner = it.b.emoji || ''; }
-        else if (it.thumb) { bg = `linear-gradient(90deg,rgba(0,0,0,.4),rgba(0,0,0,.05)),url(&quot;${it.thumb}&quot;) center/cover no-repeat`; }
+        else if (it.thumb) { bg = `url(&quot;${it.thumb}&quot;) center/100% 100% no-repeat`; }
       }
       pv = `<div style="width:100%;height:30px;border-radius:6px;margin:8px 0 4px;background:${bg};display:flex;align-items:center;justify-content:flex-end;padding-right:6px;font-size:14px">${inner}</div>`;
     } else {
@@ -19135,6 +19177,12 @@ auth.onAuthStateChanged(async user=>{
         const id = t.dataset.eq;
         try { await db.ref('users/' + me.username + '/equip/' + type).set(id === 'none' ? null : id); } catch (e) { toast('Save failed: ' + (e.message || e.code), 'error'); return; }
         EQ[me.username] = Object.assign({}, EQ[me.username], { [type]: id === 'none' ? '' : id });
+        // Mirror the equipped selection to the public profile immediately. The
+        // background mirror watcher may lag or be blocked by stricter DB rules;
+        // profile cards and other users' views need the same canonical value.
+        const equipped = id === 'none' ? 'none' : id;
+        const publicKey = type === 'decoration' ? 'avatarDecoration' : type === 'animation' ? 'profileEffect' : 'nameBanner';
+        try { await db.ref('publicProfiles/' + me.username + '/' + publicKey).set(equipped); } catch (mirrorErr) { console.warn('[cosmetic mirror]', mirrorErr); }
         box.querySelectorAll('.cl-tile').forEach(x => x.classList.toggle('on', x === t));
         renderPreview(p.querySelector('.cl-pv')); scanAvatars(); toast('Equipped', 'success');
       });
@@ -19239,7 +19287,7 @@ auth.onAuthStateChanged(async user=>{
     const paint = () => {
       const box = $('qcCsPrev'); if (!dataPrev) return; box.innerHTML = '';
       if (type === 'decoration') box.innerHTML = `<div style="position:relative;width:84px;height:84px"><div class="cl-adm-avbase"></div>${decoHtml('custom', 84, { media: dataPrev })}</div>`;
-      else if (type === 'nameBanner') box.innerHTML = npStripHtml({ css: 'linear-gradient(90deg,rgba(0,0,0,.4),rgba(0,0,0,.05)),' + cssUrl(dataPrev), emoji: '' }, me.displayName || me.username).replace('width:100%', '');
+      else if (type === 'nameBanner') box.innerHTML = npStripHtml({ css: cssUrl(dataPrev), emoji: '' }, me.displayName || me.username).replace('width:100%', '');
       else { const p = params(); const h = document.createElement('div'); h.className = 'cl-abs cl-animhost'; box.appendChild(h); buildAnim(h, { img: dataPrev, motion: p.motion, count: p.count, dur: [p.speed * .7, p.speed * 1.3], size: [p.size * .7, p.size * 1.2] }); }
     };
     $('qcCsFile').onchange = async e => {
@@ -19296,7 +19344,7 @@ auth.onAuthStateChanged(async user=>{
     const box = document.createElement('div'); box.className = 'cl-adm-prev';
     if (!media) { box.textContent = 'No media'; return box; }
     if (s.type === 'decoration') box.innerHTML = `<div style="position:relative;width:84px;height:84px"><div class="cl-adm-avbase"></div>${decoHtml('custom', 84, { media })}</div>`;
-    else if (s.type === 'nameBanner') box.innerHTML = `<div class="cl-npstrip" style="background:linear-gradient(90deg,rgba(0,0,0,.4),rgba(0,0,0,.05)),${cssUrl(media)};background-size:cover;margin:0 8px">${esc(s.byDisplay || s.by)}</div>`;
+    else if (s.type === 'nameBanner') box.innerHTML = `<div class="cl-npstrip" style="background:${cssUrl(media)};background-size:100% 100%;background-position:center;background-repeat:no-repeat;margin:0 8px">${esc(s.byDisplay || s.by)}</div>`;
     else { const p = s.params || {}, sp = clamp(p.speed || 8, 3, 16), sz = clamp(p.size || 20, 10, 48); const h = document.createElement('div'); h.className = 'cl-abs cl-animhost'; box.appendChild(h); buildAnim(h, { img: media, motion: p.motion || 'fall', count: clamp(p.count || 12, 3, 28), dur: [sp * .7, sp * 1.3], size: [sz * .7, sz * 1.2] }); }
     return box;
   }
@@ -21414,7 +21462,7 @@ auth.onAuthStateChanged(async user=>{
         });
       });
     };
-    p.querySelectorAll('#qThemeSeg button').forEach(b => b.onclick = async () => { TH.mode = b.dataset.tm; me.profileTheme = Object.assign({}, TH); try { await db.ref('users/' + me.username + '/profileTheme').set(Object.assign({}, TH)); } catch(e) { toast('Profile theme save failed: ' + (e.message || e.code || 'error'), 'error'); } drawThemeCfg(); window.qcSyncProfileCard&&window.qcSyncProfileCard(); });
+    p.querySelectorAll('#qThemeSeg button').forEach(b => b.onclick = async () => { TH.mode = b.dataset.tm; me.profileTheme = Object.assign({}, TH); try { await db.ref('users/' + me.username + '/profileTheme').set(Object.assign({}, TH)); await db.ref('publicProfiles/' + me.username + '/profileTheme').set(Object.assign({}, TH)).catch(()=>{}); } catch(e) { toast('Profile theme save failed: ' + (e.message || e.code || 'error'), 'error'); } drawThemeCfg(); window.qcSyncProfileCard&&window.qcSyncProfileCard(); });
     drawThemeCfg();
     /* 6 + 7 — tags and badges */
     fillTags(); fillBadges();
@@ -23494,7 +23542,7 @@ select.qc6-in{cursor:pointer}
 
   /* ── 9. Persistence mirrors: users → publicProfiles (+ equip → legacy fields) ── */
   const MIRROR_KEYS = ['displayName', 'avatarUrl', 'aboutMe', 'customStatus', 'pronouns', 'profileAccent', 'profileBanner', 'avatarBlur', 'bannerBlur',
-    'avatarDecoration', 'profileEffect', 'profileTags', 'profileCardBg', 'profileCardText', 'profileTagColor',
+    'avatarDecoration', 'profileEffect', 'nameBanner', 'profileTags', 'profileCardBg', 'profileCardText', 'profileTagColor',
     'profileRing', 'profileTheme', 'serverTag', 'nameStyle', 'nameGradientFrom', 'nameGradientTo',
     // badge data mirrors too: users/$username is self-readable only, so profile cards
     // must read badges from publicProfiles (kept in sync in real time by this watcher;
@@ -23511,6 +23559,8 @@ select.qc6-in{cursor:pointer}
       const eq = ud.equip || {};
       upd.avatarDecoration = (ud.avatarDecoration && ud.avatarDecoration !== 'none') ? ud.avatarDecoration : (eq.decoration || 'none');
       upd.profileEffect = (ud.profileEffect && ud.profileEffect !== 'none') ? ud.profileEffect : (eq.animation || 'none');
+      upd.nameBanner = (ud.nameBanner && ud.nameBanner !== 'none') ? ud.nameBanner : (eq.nameBanner || 'none');
+      if (ud.profileTheme) upd.profileTheme = ud.profileTheme;
       if (first) { first = false; }
       db.ref('publicProfiles/' + me.username).update(upd).catch(() => {});
     }, () => {});
@@ -24195,3 +24245,63 @@ select.qc6-in{cursor:pointer}
 </body>
 
 </html>
+
+<style id="clover-fix-pack-20261220">
+/* Consolidated repair overrides: crisp banners, profile contrast, and mobile settings */
+.qcp-banner,.cl-npstrip,.mem-row.cl-np{filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+.qcp-banner{background-size:100% 100%;background-position:center;background-repeat:no-repeat;}
+.qcp-card{color:var(--profile-text,#f4f7f4);}
+.qcp-card button,.qcp-card .qcp-pill,.qcp-card .qcp-sec{color:inherit;}
+@media(max-width:700px){#modalBox .settings-panels{min-width:0;width:100%;}#modalBox .settings-panel{max-width:100%;overflow-x:hidden;}#modalBox .cl-grid{grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;}#modalBox .cl-tile{min-width:0;}#modalBox .settings-panel .perm-row{flex-wrap:wrap;gap:10px;}#modalBox .settings-panel .perm-row>div{min-width:0;flex:1 1 160px;}}
+@media(prefers-reduced-motion:reduce){.cl-p,.cl-neonring,*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}}
+</style>
+
+<style id="clover-fix-pack-followup-20261220">
+/* Keep profile content readable and compact on themed cards and small screens. */
+.qcp-card{color:var(--profile-text,#f5fff7)!important;overflow-wrap:anywhere;}
+.qcp-card .qcp-name,.qcp-card .qcp-handle,.qcp-card .qcp-body,.qcp-card .qcp-sec,.qcp-card .qcp-lbl,.qcp-card .qcp-joined,.qcp-card .qcp-pill,.qcp-card button,.qcp-card a{color:var(--profile-text,#f5fff7)!important;}
+.qcp-card .qcp-sec{background:rgba(0,0,0,.10)!important;border-color:rgba(128,180,145,.22)!important;}
+.qcp-card .qcp-lbl{color:var(--profile-accent,#86efac)!important;}
+@media(max-width:600px){.qcp-card{width:min(100%,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;box-sizing:border-box!important;padding:14px!important;}.qcp-card .qcp-body{min-width:0!important;}.qcp-card .qcp-sec{padding:10px!important;}.cl-grid{grid-template-columns:repeat(auto-fit,minmax(82px,1fr))!important;}#modalBox{max-width:calc(100vw - 16px)!important;box-sizing:border-box!important;}}
+</style>
+\n<style id="clover-final-accessibility-layout-fixes">
+/* Profile color contrast, compact spacing and responsive controls */
+.qcp-card{box-sizing:border-box;max-width:100%;overflow:hidden;isolation:isolate}
+.qcp-card .qcp-body,.qcp-card .qcp-sec,.qcp-card .qcp-name,.qcp-card .qcp-handle,.qcp-card .qcp-joined,.qcp-card .qcp-pill{color:var(--profile-text,#f5fff7)!important;overflow-wrap:anywhere;word-break:normal}
+.qcp-card .qcp-sec{background:color-mix(in srgb,var(--profile-cardbg,#102018) 78%,transparent)!important;border-color:var(--profile-accent,#86efac)!important}
+.qcp-card .qcp-lbl,.qcp-card .qcp-muted{color:var(--profile-muted,#c0d5c5)!important}
+.qcp-card button,.qcp-card a{color:var(--profile-text,#f5fff7)!important;max-width:100%;}
+.qcp-card .qcp-banner{filter:none!important;transform:none!important;background-size:cover;background-position:center}
+.qcp-equipped-namebanner{box-sizing:border-box;text-shadow:0 1px 2px #000,0 0 4px #000;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cl-pv{box-sizing:border-box;width:100%;max-width:100%}
+.cl-pv-body{min-width:0;overflow-wrap:anywhere}
+.cl-pv-name,.cl-pv-handle{max-width:100%;overflow-wrap:anywhere}
+.cl-tile{min-width:0;overflow-wrap:anywhere}
+.cl-tile span{max-width:100%;text-align:center;overflow-wrap:anywhere}
+.cl-sec,.cl-row,.cl-grid{box-sizing:border-box;max-width:100%}
+@media(max-width:680px){
+ .cl-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+ .cl-tile{padding:7px 4px;min-height:84px}
+ .cl-sec{padding:10px!important;margin-top:12px!important}
+ .cl-row{align-items:stretch}
+ .cl-row>*{max-width:100%;min-width:0}
+ .cl-modes button{flex:1 1 auto;min-width:0;padding:7px 9px}
+ .cl-pv{min-height:250px!important}
+ .cl-pv-body{padding-left:12px!important;padding-right:12px!important}
+ .qcp-card{width:100%;max-width:calc(100vw - 24px)}
+ .qcp-card .qcp-body{padding-left:12px;padding-right:12px}
+ .qcp-card .qcp-sec{margin:8px 0;padding:10px}
+}
+@media(max-width:380px){.cl-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.cl-pv-name{font-size:17px!important}}
+@media(prefers-reduced-motion:reduce){.cl-p,.cl-neonring{animation:none!important;transition:none!important}}
+</style>
+
+<style id="clover-theme-accent-consistency">
+:root{--cl-accent:var(--cyan,#22c55e);--cl-accent-secondary:var(--pink,#4ade80);--cl-accent-tertiary:var(--purple,#16a34a)}
+.btn-cta,.btn-primary,.btn-sub,.stab.on,.tab-btn.on,.nav-item.on,.theme-btn.on,.switch input:checked+.slider,.toggle input:checked+.toggle-slider{border-color:var(--cl-accent)!important}
+.btn-cta,.btn-primary,.stab.on,.tab-btn.on,.nav-item.on,.switch input:checked+.slider,.toggle input:checked+.toggle-slider{background-color:var(--cl-accent)!important}
+.btn-sub:hover,.btn-ghost:hover,.stab:hover,.tab-btn:hover,.nav-item:hover{border-color:var(--cl-accent)!important}
+a,.link,.mention,.msg-txt .mention,.qcp-card .qcp-lbl{color:var(--cl-accent)!important}
+.focus-ring:focus,.input-box:focus,.modal-inp:focus,.search-inp:focus{border-color:var(--cl-accent)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--cl-accent) 22%,transparent)!important}
+@media(max-width:680px){.modal-box,.fullscreen{max-width:100vw!important;box-sizing:border-box!important}.settings-grid,.settings-row,.perm-row{flex-wrap:wrap;min-width:0}.settings-grid>* ,.settings-row>*{min-width:0;max-width:100%}}
+</style>
