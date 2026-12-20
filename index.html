@@ -17999,13 +17999,6 @@ auth.onAuthStateChanged(async user=>{
 
     </script>
 
-    <script>
-        /* ======================================================================
-   Clover add-on v2.0   (REPLACES v1: delete the v1 <script> block)
-   PASTE AS A NEW <script> BLOCK right before 
-
-
-
 <style id="clover-status-dot-outside-avatar">
 /* Keep presence as a small badge OUTSIDE the profile photo.
    Earlier broad avatar-child rules could stretch it over the image. */
@@ -18094,8 +18087,8 @@ auth.onAuthStateChanged(async user=>{
 })();
 </script>
 
-</body>, after the main script.
-
+<script>
+/*
    Adds: Discord-style UI layer, mentions (highlight + inbox), notification
    sounds, GIF avatars/banners, custom backgrounds (solid / gradient /
    presets / image-GIF with blur+brightness), profile backgrounds, avatar
@@ -18724,7 +18717,7 @@ auth.onAuthStateChanged(async user=>{
     if (theme.mode === 'solid' && HEX.test(theme.color || '')) {
       card.style.background = theme.color;
       card.style.setProperty('--profile-cardbg', theme.color);
-    } else if (theme.mode === 'gradient' && (HEX.test(theme.g1 || '') || HEX.test(theme.g2 || '')) {
+    } else if (theme.mode === 'gradient' && (HEX.test(theme.g1 || '') || HEX.test(theme.g2 || ''))) {
       card.style.background = `linear-gradient(${clamp(theme.angle == null ? 135 : theme.angle, 0, 360)}deg,${HEX.test(theme.g1 || '') ? theme.g1 : '#14532d'},${HEX.test(theme.g2 || '') ? theme.g2 : '#166534'})`;
       card.style.setProperty('--profile-cardbg', HEX.test(theme.g1 || '') ? theme.g1 : '#14532d');
     }
@@ -23152,8 +23145,12 @@ select.qc6-in{cursor:pointer}
   .cl-fileprev{margin:4px 0 6px;border:1px solid rgba(255,255,255,.12);border-radius:8px;background:rgba(0,0,0,.35);overflow:hidden}
   .cl-fileprev pre{margin:0;padding:8px 10px;font-family:var(--mono);font-size:11.5px;line-height:1.45;color:#d6eeda;white-space:pre-wrap;word-break:break-word;max-height:200px;overflow-y:auto}
   .cl-fileprev-bar{display:flex;align-items:center;gap:6px;padding:4px 9px;font-size:10px;color:var(--muted);font-family:var(--mono);background:rgba(255,255,255,.05);cursor:pointer;user-select:none}
+  .cl-link-card{display:flex;align-items:center;gap:9px;flex-wrap:wrap;max-width:min(100%,520px);padding:10px 12px;border:1px solid rgba(148,163,184,.18);border-radius:9px;background:rgba(255,255,255,.045);color:var(--text);text-decoration:none}
+  .cl-link-card>span{font-size:12px;font-weight:700}
+  .cl-link-card>small{flex-basis:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:10px}
+  .cl-link-card:hover{background:rgba(255,255,255,.08);border-color:rgba(34,197,94,.35)}
   .cl-round{border-radius:50%!important}
-  .cl-round::after{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 999px rgba(0,0,0,.0);pointer-events:none;border:1.5px dashed rgba(34, 197, 94,.35)}
+  .cl-round::after{content:none!important;display:none!important}
   .cl-badge-mgr-row{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:8px;background:rgba(255,255,255,.04);margin-bottom:6px}
   .cl-badge-mgr-row img{width:18px;height:18px;object-fit:contain}
   .cl-badge-mgr-row .bnm-name{flex:1;font-weight:700;font-size:12.5px}
@@ -23373,7 +23370,7 @@ select.qc6-in{cursor:pointer}
   async function paintMemBadges() {
     const pane = document.getElementById('members');
     if (!pane) return;
-    const rows = pane.querySelectorAll('.mem-row[data-memname]');
+    const rows = pane.querySelectorAll('.mem-row[data-memname]:not([data-qc-bdg])');
     for (const row of rows) {
       if (row.dataset.qcBdg === '1') continue;
       const u = row.dataset.memname;
@@ -23396,7 +23393,6 @@ select.qc6-in{cursor:pointer}
     new MutationObserver(() => { clearTimeout(t); t = setTimeout(paintMemBadges, 60); }).observe(memPane, { childList: true, subtree: true });
   }
   setTimeout(paintMemBadges, 1200);
-  setInterval(paintMemBadges, 4000);
 
   /* ── 7. Profile card: badges row respects order/hide ── */
   function applyProfileBadgePrefs() {
@@ -23733,23 +23729,63 @@ select.qc6-in{cursor:pointer}
   function linkEmbed(row) {
     if (row.querySelector('.cl-embed')) return;
     const txtEl = row.querySelector('.msg-txt');
-    if (!txtEl || txtEl.querySelector('a.cl-link') === null && !/https?:\/\//i.test(txtEl.textContent)) return;
-    const links = [...txtEl.querySelectorAll('a.cl-link')].map(a => a.href).filter(h => /^https?:/i.test(h));
-    if (!links.length) return;
-    const url = links[0];
-    let inner = '', tag = '';
-    const yid = ytId(url);
-    if (yid) {
-      inner = `<iframe src="https://www.youtube-nocookie.com/embed/${escHtml(yid)}?rel=0" loading="lazy" allowfullscreen title="YouTube embed"></iframe>`;
-      tag = 'YouTube';
-    } else if (/\.(gif|png|jpe?g|webp)(\?|$)/i.test(url) || /media\.giphy\.com|\.tenor\.com\//i.test(url)) {
-      inner = `<img src="${escHtml(url)}" alt="link media" loading="lazy"/>`; tag = 'Image';
-    } else if (/\.(mp4|webm|mov)(\?|$)/i.test(url)) {
-      inner = `<video src="${escHtml(url)}" controls preload="metadata"></video>`; tag = 'Video';
-    } else return;
+    if (!txtEl) return;
+
+    // Prefer an actual HTTP(S) anchor, but also recognise a URL pasted as plain text.
+    let url = [...txtEl.querySelectorAll('a[href]')]
+      .map(a => a.href)
+      .find(h => /^https?:\/\//i.test(h));
+    if (!url) {
+      const match = String(txtEl.textContent || '').match(/https?:\/\/[^\s<>"']+/i);
+      if (match) url = match[0].replace(/[),.!?;:]+$/, '');
+    }
+    if (!url) return;
+
+    let parsed;
+    try { parsed = new URL(url, window.location.href); } catch (_) { return; }
+    if (!/^https?:$/.test(parsed.protocol)) return;
+    url = parsed.href;
+
     const box = document.createElement('div');
     box.className = 'cl-embed';
-    box.innerHTML = inner + `<div class="cl-embed-tag"><i class="fa-solid fa-link"></i> ${escHtml(tag)} embed · ${escHtml(String(url).slice(0, 60))}</div>`;
+    const yid = ytId(url);
+    let tag = 'Link';
+    if (yid) {
+      const frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(yid) + '?rel=0';
+      frame.loading = 'lazy';
+      frame.allowFullscreen = true;
+      frame.title = 'YouTube embed';
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      box.appendChild(frame);
+      tag = 'YouTube';
+    } else if (/\.(gif|png|jpe?g|webp)(\?|$)/i.test(url) || /media\.giphy\.com|\.tenor\.com\//i.test(url)) {
+      const img = document.createElement('img');
+      img.src = url; img.alt = 'Link preview'; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
+      box.appendChild(img);
+      tag = 'Image';
+    } else if (/\.(mp4|webm|mov)(\?|$)/i.test(url)) {
+      const video = document.createElement('video');
+      video.src = url; video.controls = true; video.preload = 'metadata';
+      box.appendChild(video);
+      tag = 'Video';
+    } else {
+      // Generic sites cannot be safely scraped client-side under the site's CSP/CORS rules.
+      // Show a useful clickable card instead of silently ignoring the pasted URL.
+      const card = document.createElement('a');
+      card.className = 'cl-link-card';
+      card.href = url; card.target = '_blank'; card.rel = 'noopener noreferrer';
+      const icon = document.createElement('i'); icon.className = 'fa-solid fa-arrow-up-right-from-square';
+      const title = document.createElement('span'); title.textContent = parsed.hostname;
+      const address = document.createElement('small'); address.textContent = url;
+      card.append(icon, title, address);
+      box.appendChild(card);
+    }
+    const label = document.createElement('div');
+    label.className = 'cl-embed-tag';
+    const labelIcon = document.createElement('i'); labelIcon.className = 'fa-solid fa-link';
+    label.append(labelIcon, document.createTextNode(' ' + tag + ' preview · ' + url.slice(0, 100)));
+    box.appendChild(label);
     txtEl.parentNode.insertBefore(box, txtEl.nextSibling);
   }
   function enhanceRow(row) {
@@ -24147,6 +24183,13 @@ select.qc6-in{cursor:pointer}
 }
 /* Prevent generic avatar-child rules from turning the status dot into a full-size layer. */
 #meAvWrap>.me-dot{width:10px!important;height:10px!important}
+/* Mirror the same small, non-glowing status badge in the DM user bar. */
+#dmMeAvWrap{position:relative!important;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;flex:0 0 32px!important;overflow:visible!important}
+#dmMeAvWrap>#dmMeAv{position:relative!important;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;max-width:32px!important;max-height:32px!important;flex:0 0 32px!important;overflow:hidden!important;border-radius:50%!important;z-index:1!important}
+#dmMeAvWrap>#dmMeAv>img,#dmMeAvWrap>#dmMeAv>div{display:block!important;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;max-width:32px!important;max-height:32px!important;object-fit:cover!important;border:0!important;outline:0!important;box-shadow:none!important;border-radius:50%!important}
+#dmMeAvWrap>#dmMeDot{position:absolute!important;right:-1px!important;bottom:-1px!important;left:auto!important;top:auto!important;width:8px!important;height:8px!important;min-width:8px!important;min-height:8px!important;max-width:8px!important;max-height:8px!important;flex:0 0 8px!important;margin:0!important;padding:0!important;box-sizing:border-box!important;border:2px solid var(--sidebar,#06120a)!important;border-radius:50%!important;z-index:4!important;pointer-events:none!important;box-shadow:none!important}
+/* Hide the unwanted green presence circles on the two self-account avatars. */
+#meDot,#dmMeDot{display:none!important}
 </style>
 
 </body>
