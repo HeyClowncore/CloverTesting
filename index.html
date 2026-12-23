@@ -3507,13 +3507,13 @@
         }
 
         /* No internal scrolling: the box sizes itself to its content. */
-        .modal-box.profile .profile-card {
+        :is(.modal-box.profile,.cl-pvcard) .profile-card {
             flex: none !important;
             overflow: visible !important;
             min-height: 0 !important;
         }
 
-        .modal-box.profile .modal-footer {
+        :is(.modal-box.profile,.cl-pvcard) .modal-footer {
             flex-shrink: 0 !important;
             flex-grow: 0 !important;
         }
@@ -3569,12 +3569,12 @@
         }
 
         /* ── FOOTER BUTTONS (solid, outline, neutral) ── */
-        .modal-box.profile .modal-footer {
+        :is(.modal-box.profile,.cl-pvcard) .modal-footer {
             background: rgba(0, 0, 0, .35);
             backdrop-filter: blur(6px);
         }
 
-        .modal-box.profile .modal-footer .btn-accent {
+        :is(.modal-box.profile,.cl-pvcard) .modal-footer .btn-accent {
             padding: 9px 16px;
             border: 1px solid var(--profile-accent, #22c55e);
             border-radius: 10px;
@@ -3588,14 +3588,14 @@
             letter-spacing: .3px;
         }
 
-        .modal-box.profile .modal-footer .btn-accent:hover {
+        :is(.modal-box.profile,.cl-pvcard) .modal-footer .btn-accent:hover {
             background: var(--profile-accent, #22c55e);
             color: #04120a;
             box-shadow: 0 0 18px var(--profile-accent-soft, rgba(34, 197, 94, .5));
             transform: translateY(-1px);
         }
 
-        .modal-box.profile .modal-footer .btn-accent-solid {
+        :is(.modal-box.profile,.cl-pvcard) .modal-footer .btn-accent-solid {
             padding: 9px 18px;
             border: none;
             border-radius: 10px;
@@ -3610,7 +3610,7 @@
             box-shadow: 0 0 18px var(--profile-accent-glow, rgba(34, 197, 94, .4));
         }
 
-        .modal-box.profile .modal-footer .btn-accent-solid:hover {
+        :is(.modal-box.profile,.cl-pvcard) .modal-footer .btn-accent-solid:hover {
             transform: translateY(-2px);
             box-shadow: 0 4px 28px var(--profile-accent, #22c55e);
             filter: brightness(1.1);
@@ -3618,14 +3618,14 @@
 
         /* Close button stays neutral so it never reads as "danger" when the
            profile accent is red — that confused us earlier. */
-        .modal-box.profile .modal-footer .btn-ghost {
+        :is(.modal-box.profile,.cl-pvcard) .modal-footer .btn-ghost {
             border: 1px solid rgba(255, 255, 255, .14);
             color: rgba(255, 255, 255, .78);
             background: transparent;
             border-radius: 10px;
         }
 
-        .modal-box.profile .modal-footer .btn-ghost:hover {
+        :is(.modal-box.profile,.cl-pvcard) .modal-footer .btn-ghost:hover {
             background: rgba(255, 255, 255, .06);
             border-color: rgba(255, 255, 255, .3);
             color: #fff;
@@ -4227,7 +4227,7 @@
         }
 
         /* Profile footer — sticks at bottom of card with full-width buttons */
-        .modal-box.profile .modal-footer {
+        :is(.modal-box.profile,.cl-pvcard) .modal-footer {
             display: flex;
             flex-wrap: wrap;
             gap: 6px;
@@ -4237,7 +4237,7 @@
             background: rgba(0, 0, 0, .25);
         }
 
-        .modal-box.profile .modal-footer button {
+        :is(.modal-box.profile,.cl-pvcard) .modal-footer button {
             flex: 1 1 calc(50% - 6px);
             min-width: 110px;
             padding: 9px 12px;
@@ -5297,26 +5297,26 @@ a,.link,.mention,.msg-txt .mention,.qcp-card .qcp-lbl{color:var(--cl-accent)!imp
 </style>
 <style id="clover-profile-layout-repair">
 /* Profile dialog repair: keep the established DOM intact; correct sizing/layers only. */
-#modalBox.profile .qcp-card, #modalBox .qcp-card {
+:is(#modalBox.profile,#qcLiveCard) .qcp-card, #modalBox .qcp-card {
   position:relative; box-sizing:border-box; width:100%; max-width:100%;
   overflow:hidden; border-radius:16px;
 }
-#modalBox.profile .qcp-banner, #modalBox .qcp-banner {
+:is(#modalBox.profile,#qcLiveCard) .qcp-banner, #modalBox .qcp-banner {
   position:relative; display:block; flex:0 0 auto; width:100%;
   min-height:150px; height:clamp(150px,28vw,205px);
   background-position:center; background-size:cover; background-repeat:no-repeat;
   border:0; box-shadow:none;
 }
-#modalBox.profile .qcp-body, #modalBox .qcp-body { position:relative; z-index:1; min-width:0; border-top:0; }
-#modalBox.profile .qcp-avwrap, #modalBox .qcp-avwrap {
+:is(#modalBox.profile,#qcLiveCard) .qcp-body, #modalBox .qcp-body { position:relative; z-index:1; min-width:0; border-top:0; }
+:is(#modalBox.profile,#qcLiveCard) .qcp-avwrap, #modalBox .qcp-avwrap {
   position:relative; z-index:4; width:104px; height:104px; flex:0 0 104px;
   margin-top:-52px; margin-bottom:12px; overflow:visible;
 }
-#modalBox.profile .qcp-av, #modalBox .qcp-av {
+:is(#modalBox.profile,#qcLiveCard) .qcp-av, #modalBox .qcp-av {
   position:relative; z-index:2; width:104px; height:104px; aspect-ratio:1/1;
   border-radius:50%; overflow:visible; box-sizing:border-box;
 }
-#modalBox.profile .qcp-av img, #modalBox .qcp-av img {
+:is(#modalBox.profile,#qcLiveCard) .qcp-av img, #modalBox .qcp-av img {
   display:block; position:relative; z-index:2; width:100%; height:100%;
   aspect-ratio:1/1; object-fit:cover; object-position:center; border-radius:50%;
 }
@@ -5340,10 +5340,10 @@ a,.link,.mention,.msg-txt .mention,.qcp-card .qcp-lbl{color:var(--cl-accent)!imp
 #modalBox .qcp-card .qcp-body, #modalBox .qcp-card .qcp-sec { min-width:0; overflow-wrap:anywhere; }
 #modalBox .qcp-card .qcp-banner::before, #modalBox .qcp-card .qcp-banner::after { box-shadow:none; }
 @media(max-width:600px){
-  #modalBox.profile .qcp-card, #modalBox .qcp-card { width:100%; max-width:calc(100vw - 24px); }
-  #modalBox.profile .qcp-banner, #modalBox .qcp-banner { height:clamp(125px,34vw,175px); min-height:125px; }
-  #modalBox.profile .qcp-avwrap, #modalBox .qcp-avwrap { width:88px; height:88px; flex-basis:88px; margin-top:-44px; }
-  #modalBox.profile .qcp-av, #modalBox .qcp-av { width:88px; height:88px; }
+  :is(#modalBox.profile,#qcLiveCard) .qcp-card, #modalBox .qcp-card { width:100%; max-width:calc(100vw - 24px); }
+  :is(#modalBox.profile,#qcLiveCard) .qcp-banner, #modalBox .qcp-banner { height:clamp(125px,34vw,175px); min-height:125px; }
+  :is(#modalBox.profile,#qcLiveCard) .qcp-avwrap, #modalBox .qcp-avwrap { width:88px; height:88px; flex-basis:88px; margin-top:-44px; }
+  :is(#modalBox.profile,#qcLiveCard) .qcp-av, #modalBox .qcp-av { width:88px; height:88px; }
   #modalBox .qcp-card .qcp-body { padding-left:12px; padding-right:12px; }
   #modalBox .qcp-card .qcp-sec { max-width:100%; }
 }
@@ -5351,26 +5351,26 @@ a,.link,.mention,.msg-txt .mention,.qcp-card .qcp-lbl{color:var(--cl-accent)!imp
 
 <style id="clover-profile-decoration-badge-final-repair-20261222">
 /* Profile banner seam: remove every edge/outline and close fractional-pixel gaps. */
-html body #modalBox.profile .qcp-card{background-clip:padding-box!important;border:0!important;}
-html body #modalBox.profile .qcp-banner{display:block!important;box-sizing:border-box!important;border:0!important;outline:0!important;box-shadow:none!important;background-clip:padding-box!important;margin:0!important;transform:none!important;filter:none!important;}
-html body #modalBox.profile .qcp-body{border:0!important;outline:0!important;box-shadow:none!important;margin-top:-1px!important;background-clip:padding-box!important;}
-html body #modalBox.profile .qcp-card>.qcp-banner+*{border-top:0!important;}
-html body #modalBox.profile .qcp-card:before,html body #modalBox.profile .qcp-card:after{border:0!important;box-shadow:none!important;}
+html body :is(#modalBox.profile,#qcLiveCard) .qcp-card{background-clip:padding-box!important;border:0!important;}
+html body :is(#modalBox.profile,#qcLiveCard) .qcp-banner{display:block!important;box-sizing:border-box!important;border:0!important;outline:0!important;box-shadow:none!important;background-clip:padding-box!important;margin:0!important;transform:none!important;filter:none!important;}
+html body :is(#modalBox.profile,#qcLiveCard) .qcp-body{border:0!important;outline:0!important;box-shadow:none!important;margin-top:-1px!important;background-clip:padding-box!important;}
+html body :is(#modalBox.profile,#qcLiveCard) .qcp-card>.qcp-banner+*{border-top:0!important;}
+html body :is(#modalBox.profile,#qcLiveCard) .qcp-card:before,html body :is(#modalBox.profile,#qcLiveCard) .qcp-card:after{border:0!important;box-shadow:none!important;}
 /* Avatar hosts must stay the size of the actual picture; the decoration itself
    is a centered 112% transparent overlay, not an enlarged avatar wrapper. */
-html body #modalBox.profile .qcp-avwrap{width:92px!important;height:92px!important;flex:0 0 92px!important;overflow:visible!important;}
-html body #modalBox.profile .qcp-av{width:92px!important;height:92px!important;overflow:hidden!important;border-radius:50%!important;}
+html body :is(#modalBox.profile,#qcLiveCard) .qcp-avwrap{width:92px!important;height:92px!important;flex:0 0 92px!important;overflow:visible!important;}
+html body :is(#modalBox.profile,#qcLiveCard) .qcp-av{width:92px!important;height:92px!important;overflow:hidden!important;border-radius:50%!important;}
 
 
 
 
 /* Profile badges: always visible, wrap on narrow cards, and don't inherit the
    profile's forced text color over their icon/image. */
-html body #modalBox.profile .qcp-badge-row{display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:4!important;flex-wrap:wrap!important;gap:6px!important;margin:10px 0 0!important;min-height:20px!important;overflow:visible!important;}
-html body #modalBox.profile .qcp-badge-row .cl-bpill{display:inline-flex!important;align-items:center!important;gap:5px!important;max-width:100%!important;visibility:visible!important;opacity:1!important;font-size:11px!important;line-height:1.35!important;padding:4px 8px!important;border-radius:9px!important;white-space:normal!important;overflow-wrap:anywhere!important;}
-html body #modalBox.profile .qcp-badge-row .cl-bpill img{display:inline-block!important;width:14px!important;height:14px!important;object-fit:contain!important;flex:0 0 14px!important;}
-html body #modalBox.profile .qcp-badge-row .cl-bpill-unknown{color:var(--profile-text,#fff)!important;background:var(--profile-tint,rgba(255,255,255,.1))!important;border:1px solid var(--profile-line,rgba(255,255,255,.3))!important;}
-@media(max-width:600px){html body #modalBox.profile .qcp-avwrap{width:84px!important;height:84px!important;flex-basis:84px!important;}html body #modalBox.profile .qcp-av{width:84px!important;height:84px!important;}}
+html body :is(#modalBox.profile,#qcLiveCard) .qcp-badge-row{display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:4!important;flex-wrap:wrap!important;gap:6px!important;margin:10px 0 0!important;min-height:20px!important;overflow:visible!important;}
+html body :is(#modalBox.profile,#qcLiveCard) .qcp-badge-row .cl-bpill{display:inline-flex!important;align-items:center!important;gap:5px!important;max-width:100%!important;visibility:visible!important;opacity:1!important;font-size:11px!important;line-height:1.35!important;padding:4px 8px!important;border-radius:9px!important;white-space:normal!important;overflow-wrap:anywhere!important;}
+html body :is(#modalBox.profile,#qcLiveCard) .qcp-badge-row .cl-bpill img{display:inline-block!important;width:14px!important;height:14px!important;object-fit:contain!important;flex:0 0 14px!important;}
+html body :is(#modalBox.profile,#qcLiveCard) .qcp-badge-row .cl-bpill-unknown{color:var(--profile-text,#fff)!important;background:var(--profile-tint,rgba(255,255,255,.1))!important;border:1px solid var(--profile-line,rgba(255,255,255,.3))!important;}
+@media(max-width:600px){html body :is(#modalBox.profile,#qcLiveCard) .qcp-avwrap{width:84px!important;height:84px!important;flex-basis:84px!important;}html body :is(#modalBox.profile,#qcLiveCard) .qcp-av{width:84px!important;height:84px!important;}}
 </style>
 
 </head>
@@ -7240,6 +7240,11 @@ function applySrvData(d){
   // Anti-spam engine config (null → engine defaults are used)
   srvData.antiSpam=(d.antiSpam&&typeof d.antiSpam==='object')?d.antiSpam:null;
   srvData.minAgeMin=d.minAgeMin||0;
+  srvData.requireApplication=!!d.requireApplication;
+  srvData.appQuestions=d.appQuestions?Object.values(d.appQuestions).filter(Boolean):[];
+  srvData.discoveryTags=d.discoveryTags?Object.values(d.discoveryTags).filter(Boolean):[];
+  srvData.official=!!d.official;
+  srvData.everyonePerms=d.everyonePerms||{};
   srvData.members=d.members||{};
   srvData.owner=d.owner||'';
   // Preserve custom roles for permission lookups
@@ -7278,27 +7283,32 @@ function applySrvData(d){
 }
 
 let srvListenerRef=null;
+const _qcSrvCache=new Map(),_qcMsgCache=new Map();
 async function loadSrvData(){
   if(srvListener&&srvListenerRef){srvListenerRef.off('value',srvListener);srvListener=null;srvListenerRef=null;}
   const ref=db.ref('servers/'+G.srvId);
+  const sid=G.srvId;
   srvListenerRef=ref;
-  const snap=await ref.once('value');
-  applySrvData(snap.val()||{});
-  // Sync my role + custom-role IDs for this server
-  const mem=snap.val()?.members?.[me.username];
-  if(mem){me.role=(mem.role||'member');me._customRoleIds=Array.isArray(mem.customRoles)?mem.customRoles:[];
+  const syncMine=v=>{
+    const mem=v?.members?.[me.username];
+    if(!mem)return;
+    me.role=(mem.role||'member');me._customRoleIds=Object.values(mem.customRoles||[]);
     // Owner rank in a server only for the server's actual owner.
     if(me.role==='owner'&&String(me.username||'')!==String(OWNER)&&String(srvData.owner||'')!==String(me.username||''))me.role='member';
-  }
-  // Persistent listener: fires whenever ANYTHING under this server changes,
-  // so a name/icon edit, channel add/remove, slowmode change, role swap or
-  // member kick on Device B propagates instantly to Device A.
+  };
+  // Draw from the copy we already have; the listener below brings it up to date.
+  const cached=_qcSrvCache.get(sid);
+  let ready=null,waiting=null;
+  if(cached){applySrvData(cached);syncMine(cached);}
+  else waiting=new Promise(res=>{ready=res;});
   let srvDeb=null;
   srvListener=ref.on('value',s=>{
     const v=s.val()||{};
+    _qcSrvCache.set(sid,v);
+    if(G.srvId!==sid){if(ready){ready();ready=null;}return;}
     applySrvData(v);
-    const mm=v.members?.[me.username];
-    if(mm){me.role=(mm.role||'member');me._customRoleIds=Array.isArray(mm.customRoles)?mm.customRoles:[];}
+    syncMine(v);
+    if(ready){ready();ready=null;return;}
     // Debounce DOM rebuilds so big remote bursts (e.g. mass member updates)
     // don't thrash. 60ms is fast enough to feel real-time.
     clearTimeout(srvDeb);
@@ -7317,9 +7327,11 @@ async function loadSrvData(){
         }
         // Always rebuild the rail too — server icon/name might have changed
         buildRail();
+        window.qcRefreshComposer&&window.qcRefreshComposer();
       }catch(e){}
     },60);
-  });
+  },e=>{console.warn('[server] load failed',e);toast('Could not load this server: '+(e.code||e.message),'error');if(ready){ready();ready=null;}});
+  if(waiting)await waiting;
 }
 
 async function loadMyServers(){
@@ -7335,6 +7347,7 @@ async function loadMyServers(){
   const entries=await Promise.all([...ids].map(async id=>{
     try{
       const snap=await db.ref('servers/'+id).once('value');
+      if(snap.val())_qcSrvCache.set(id,snap.val());
       return [id,snap.val()];
     }catch(e){
       console.warn('[servers] could not load indexed server',id,e.message);
@@ -7819,6 +7832,7 @@ function buildRail(){
       }
       if(srv.id!==QS_ID){
         items.push({sep:true});
+        items.push({label:'Report Server',icon:'fa-flag',fn:()=>window.qcReportServer(srv.id,srv.name)});
         items.push({label:'Leave Server',icon:'fa-right-from-bracket',danger:true,fn:async()=>{
           // Fall back to "this server" if the name is missing — covers the
           // half-deleted ghost-server case where srv.name comes back undefined.
@@ -10048,6 +10062,7 @@ function showSrvMenu(e){
   }
   if(!isQS()){
     items.push({sep:true});
+    items.push({label:'Report Server',icon:'fa-flag',fn:()=>window.qcReportServer(G.srvId,srvData.name)});
     items.push({label:'Leave Server',icon:'fa-right-from-bracket',danger:true,fn:confirmLeave});
   }
   showCtxAt(document.getElementById('srvHd'),items);
@@ -10205,13 +10220,27 @@ function joinCh(id){
   // Load messages from per-server scoped path
   const msgRef=db.ref(mpath(id));
   const typingRef=db.ref('typing/'+G.srvId+'/'+id);
+  const _ck=G.srvId+'/'+id,_plain=!['reaction-roles','role-suggest'].includes(ch.type);
+  const _sig=a=>JSON.stringify(a.map(m=>[m.key,m.text,!!m.edited,!!m.pinned,m.reactions||0]));
+  const _old=_plain?_qcMsgCache.get(_ck):null,_base=feed.children.length;
+  let _shown='';
+  if(_old&&_old.length){
+    _shown=_sig(_old);
+    _old.forEach(m=>{allMsgs.push(m);try{pushMsg(m,false);}catch(e){}});
+    scrollDown();
+  }
   msgRef.limitToLast(100).once('value').then(snap=>{
     if(G.channel!==id)return;
     try{
       const arr=[];
       snap.forEach(c=>{const raw=c.val()||{};arr.push({key:c.key,...raw,ts:Number(raw.ts)||Date.now(),text:String(raw.text||'')});});
-      arr.forEach(m=>{allMsgs.push(m);try{pushMsg(m,false);}catch(err){console.error('[channel] render failed',m.key,err);}});
-      scrollDown();
+      if(_sig(arr)!==_shown){
+        while(feed.children.length>_base)feed.lastElementChild.remove();
+        allMsgs=[];lastMsg={uid:'',ts:0};_lastDayStr='';
+        arr.forEach(m=>{allMsgs.push(m);try{pushMsg(m,false);}catch(err){console.error('[channel] render failed',m.key,err);}});
+        scrollDown();
+      }else allMsgs=arr.slice();
+      if(_plain){_qcMsgCache.delete(_ck);_qcMsgCache.set(_ck,allMsgs);if(_qcMsgCache.size>30)_qcMsgCache.delete(_qcMsgCache.keys().next().value);}
       const seen=new Set(arr.map(m=>m.key));
     // Firebase v8 RTDB doesn't support startAfter — use startAt(cutoff+1).
     // Listen to the latest 100 channel messages. The seen set prevents
@@ -10910,27 +10939,30 @@ function _resolveChPerm(ch,act){
   if(!ch)return 'neutral';
   const ow=ch.permOverwrites||{};
   let result='neutral';
-  const ord={member:0,moderator:1,officer:2,admin:3};
-  let best=-1;
-  Object.keys(ow).forEach(k=>{
-    const p=k.indexOf(':'),who=k.slice(0,p),id=k.slice(p+1);
-    if(who!=='role')return;
-    let rank=ord[id];
-    if(rank===undefined&&_myCustomRoleIds().includes(id))rank=0;
-    if(rank!==undefined&&rank>=best&&ow[k]&&ow[k][act]!==undefined){best=rank;result=ow[k][act]?'allow':'deny';}
-  });
-  Object.keys(ow).forEach(k=>{
-    const p=k.indexOf(':'),who=k.slice(0,p),id=k.slice(p+1);
-    if(who==='user'&&id===me.username&&ow[k]&&ow[k][act]!==undefined)result=ow[k][act]?'allow':'deny';
-  });
+  const has=(k)=>ow[k]&&ow[k][act]!==undefined;
+  // @everyone, then the roles I actually hold (an allow beats a deny), then me by name
+  if(has('role:member'))result=ow['role:member'][act]?'allow':'deny';
+  const mine=_myCustomRoleIds().concat(_effRole()==='member'?[]:[_effRole()]).map(id=>'role:'+id).filter(has);
+  if(mine.length)result=mine.some(k=>ow[k][act])?'allow':'deny';
+  if(has('user:'+me.username))result=ow['user:'+me.username][act]?'allow':'deny';
   return result;
 }
-// Effective permission check. Admins bypass everything; an explicit deny
-// blocks, an explicit allow passes, neutral falls through to default policy.
+const PERM_DEFAULT_KEYS={view:'viewChannels',send:'sendMessages',react:'addReactions',attach:'attachFiles'};
+// Server-wide default for @everyone; a custom role can grant it back.
+function _serverDefault(act){
+  const key=PERM_DEFAULT_KEYS[act];
+  if((srvData.everyonePerms||{})[key]!==false)return true;
+  const ids=_myCustomRoleIds();
+  return (srvData.customRoles||[]).some(r=>ids.includes(r.id)&&r.perms&&(r.perms[key]||r.perms.all));
+}
+// Effective permission: admins bypass; channel setting, else category setting, else server default.
 function chPermAllows(ch,act){
   if(!ch)return true;
   if(_chAdmin())return true;
-  return _resolveChPerm(ch,act)!=='deny';
+  let r=_resolveChPerm(ch,act);
+  if(r==='neutral'&&ch.categoryId)r=_resolveChPerm((srvData.categories||[]).find(c=>c.id===ch.categoryId),act);
+  if(r!=='neutral')return r==='allow';
+  return _serverDefault(act);
 }
 function chViewAllowed(ch){return chPermAllows(ch,'view');}
 function canReactInCh(ch){if(!ch)return true;return chPermAllows(ch,'react');}
@@ -11030,6 +11062,7 @@ async function sendMsg(){
   let txt=inp.value.trim();
   if(!txt&&!pendingFile)return;
   if(!G.channel||!hasPerm('sendMessages')){toast('Cannot send messages','error');return;}
+  if(G.srvId){const vErr=await window.qcVerifySend();if(vErr){toast(vErr,'error');return;}}
   // ── TIMEOUT CHECK ── Always re-check the DB on every send so a timeout
   // applied while a user is connected actually takes effect immediately.
   if(G.srvId){
@@ -11065,6 +11098,7 @@ async function sendMsg(){
   // Channel permission check — read-only flags, announcement-channel announcer
   // lists and Discord-style per-role/per-user overwrites all resolve here.
   const _post=canPostInCh(_curCh);
+  if(pendingFile&&G.srvId&&_curCh&&!chPermAllows(_curCh,'attach')){toast('You don\'t have permission to attach files here','error');return;}
   if(_curCh&&!_post.ok){toast(_post.reason,'error');return;}
   // Slash commands — intercept BEFORE sending
   if(txt.startsWith('/')){
@@ -13903,6 +13937,7 @@ function showServerSettings(){
         <button class="stab" data-stab="ss-channels"><i class="fa-solid fa-hashtag" style="margin-right:8px;width:14px"></i>Channels</button>
         <button class="stab" data-stab="ss-categories"><i class="fa-solid fa-folder" style="margin-right:8px;width:14px"></i>Categories</button>
         <button class="stab" data-stab="ss-roles"><i class="fa-solid fa-shield-halved" style="margin-right:8px;width:14px"></i>Roles</button>
+        <button class="stab" data-stab="ss-members"><i class="fa-solid fa-users" style="margin-right:8px;width:14px"></i>Members</button>
         <button class="stab" data-stab="ss-mod"><i class="fa-solid fa-gavel" style="margin-right:8px;width:14px"></i>Moderation</button>
         <button class="stab" data-stab="ss-automod"><i class="fa-solid fa-robot" style="margin-right:8px;width:14px"></i>Automod</button>
         <button class="stab" data-stab="ss-strikes"><i class="fa-solid fa-triangle-exclamation" style="margin-right:8px;width:14px"></i>Strikes</button>
@@ -13926,9 +13961,9 @@ function showServerSettings(){
           <label class="modal-label">Verification Level</label>
           <select class="modal-sel" id="srvVerif">
             <option value="none" ${verification==='none'?'selected':''}>None — anyone can join</option>
-            <option value="low" ${verification==='low'?'selected':''}>Low — must have verified email</option>
+            <option value="low" ${verification==='low'?'selected':''}>Low — must have an email on file</option>
             <option value="medium" ${verification==='medium'?'selected':''}>Medium — must have account 5+ min</option>
-            <option value="high" ${verification==='high'?'selected':''}>High — must be friend of a member</option>
+            <option value="high" ${verification==='high'?'selected':''}>High — must have account 24+ hours</option>
           </select>
         </div>
         <div class="settings-panel" id="ss-channels">
@@ -14479,7 +14514,7 @@ function showRoleAssigner(role){
   const col=/^#[0-9a-f]{6}$/i.test(role.color||'')?role.color:'#22c55e';
   openModal({html:`
     <div class="modal-title">Give Role — ${esc(role.name)}</div>
-    <div class="modal-sub">Assign this custom role to members of ${esc(srvData.name||'this server')}. Members see it as a name chip — it grants no moderation powers.</div>
+    <div class="modal-sub">Assign this custom role to members of ${esc(srvData.name||'this server')}. Members get whatever permissions this role has.</div>
     <label class="modal-label">Member</label>
     <input class="modal-inp" id="roleAssignUser" list="roleAssignUsers" placeholder="username"/>
     <datalist id="roleAssignUsers">${Object.keys(srvData.members||{}).sort().map(u=>`<option value="${esc(u)}"></option>`).join('')}</datalist>
@@ -14494,8 +14529,9 @@ function showRoleAssigner(role){
     footer:[{label:'Done',cls:'btn-ghost',fn:closeModal}]
   });
   const apply=async give=>{
-    const u=(document.getElementById('roleAssignUser').value||'').trim().replace(/^@/,'');
+    let u=(document.getElementById('roleAssignUser').value||'').trim().replace(/^@/,'');
     if(!u){toast('Type a username first','error');return;}
+    u=Object.keys(srvData.members||{}).find(k=>k.toLowerCase()===u.toLowerCase())||u;
     if(!srvData.members[u]){toast('@'+u+' is not a member of this server','error');return;}
     const ref=db.ref('servers/'+G.srvId+'/members/'+u+'/customRoles');
     let cur=[];
@@ -14530,7 +14566,11 @@ function showRoleEditor(existing){
     {k:'kickMembers',l:'Kick Members',d:'Remove members from the server'},
     {k:'banMembers',l:'Ban Members',d:'Permanently ban members'},
     {k:'timeoutMembers',l:'Timeout Members',d:'Mute members temporarily'},
-    {k:'mentionEveryone',l:'Mention @everyone / @here',d:'Notify every member at once'}
+    {k:'mentionEveryone',l:'Mention @everyone / @here',d:'Notify every member at once'},
+    {k:'viewChannels',l:'View Channels',d:'Only matters if @everyone has this switched off'},
+    {k:'sendMessages',l:'Send Messages',d:'Only matters if @everyone has this switched off'},
+    {k:'addReactions',l:'Add Reactions',d:'Only matters if @everyone has this switched off'},
+    {k:'attachFiles',l:'Attach Files',d:'Only matters if @everyone has this switched off'}
   ];
   const curPerms=r.perms||{};
   const _back=()=>{closeModal();showServerSettings();_setSettingsTab('ss-roles');};
@@ -14648,7 +14688,11 @@ function showCustomRoleEditor(existing){
     {k:'kickMembers',l:'Kick Members',d:'Remove members from the server'},
     {k:'banMembers',l:'Ban Members',d:'Permanently ban members'},
     {k:'timeoutMembers',l:'Timeout Members',d:'Mute members temporarily'},
-    {k:'mentionEveryone',l:'Mention @everyone / @here',d:'Notify every member at once'}
+    {k:'mentionEveryone',l:'Mention @everyone / @here',d:'Notify every member at once'},
+    {k:'viewChannels',l:'View Channels',d:'Only matters if @everyone has this switched off'},
+    {k:'sendMessages',l:'Send Messages',d:'Only matters if @everyone has this switched off'},
+    {k:'addReactions',l:'Add Reactions',d:'Only matters if @everyone has this switched off'},
+    {k:'attachFiles',l:'Attach Files',d:'Only matters if @everyone has this switched off'}
   ];
   const curPerms=r.perms||{};
   // Returning to server-settings after save/cancel — flag so closeModal won't blow it away.
@@ -14786,12 +14830,15 @@ function loadMemList(q){
 // Unified per-member role picker: pick the base rank (Member / Moderator /
 // Officer / Admin / Owner) AND toggle every custom role in one modal.
 function showMemberRolePicker(username,q){
+  if(!hasPerm('manageRoles')&&!hasPerm('manageServer')){toast('You need the Manage Roles permission','error');return;}
   const mem=(srvData.members||{})[username]||{};
-  const customRoles=srvData.customRoles||[];
-  const assigned=new Set(mem.customRoles||[]);
+  const assigned=new Set(Object.values(mem.customRoles||[]));
   const curRole=mem.role||'member';
-  const myLvl=(ROLES[me.role]||ROLES.member).level;
-  const iAmOwner=me.role==='owner';
+  const iAmOwner=_effRole()==='owner'||srvData.owner===me.username||isPlatformOwner();
+  const myLvl=(ROLES[_effRole()]||ROLES.member).level;
+  // you can only hand out custom roles that sit below your own highest one
+  const myTop=Math.max(myLvl,...(srvData.customRoles||[]).filter(r=>_myCustomRoleIds().includes(r.id)).map(r=>r.level||30));
+  const customRoles=(srvData.customRoles||[]).filter(r=>iAmOwner||(r.level||30)<myTop);
   const tLvl=(ROLES[curRole]||ROLES.member).level;
   const isMe=username===me.username;
   // Which built-in ranks can this user assign?
@@ -14837,7 +14884,8 @@ function showMemberRolePicker(username,q){
         // Custom roles
         const newList=[];
         document.querySelectorAll('[data-crole-toggle]').forEach(cb=>{if(cb.checked)newList.push(cb.dataset.croleToggle);});
-        const oldList=mem.customRoles||[];
+        const oldList=Object.values(mem.customRoles||[]);
+        oldList.forEach(id=>{if(!customRoles.some(r=>r.id===id))newList.push(id);});
         const changed=newList.length!==oldList.length||newList.some(x=>!oldList.includes(x));
         if(changed)updates['servers/'+G.srvId+'/members/'+username+'/customRoles']=newList;
         if(!Object.keys(updates).length){closeModal();return;}
@@ -14991,7 +15039,7 @@ async function saveSrvSettings(){
     const ra=document.getElementById('srvReqApp');
     if(ra&&ra.checked!==!!srvData.requireApplication)patch.requireApplication=ra.checked;
     const qInputs=Array.from(document.querySelectorAll('.srv-app-q'));
-    if(qInputs.length){
+    if(document.getElementById('srvAppQList')){
       const newQs=qInputs.map(i=>(i.value||'').trim()).filter(Boolean).slice(0,5);
       const oldQs=Array.isArray(srvData.appQuestions)?srvData.appQuestions:[];
       if(newQs.length!==oldQs.length||newQs.some((q,i)=>q!==oldQs[i]))patch.appQuestions=newQs;
@@ -15337,7 +15385,7 @@ async function _seedRulesAndWelcome(srvId,tpl){
 
 function showJoinServer(){
   openModal({html:`<div class="modal-title">Join a Server</div>
-    <div class="modal-sub">Enter the invite code. Enter an invite code to join the server immediately.</div>
+    <div class="modal-sub">Enter the invite code. Some servers ask you to apply first.</div>
     <label class="modal-label">Invite Code</label>
     <input class="modal-inp" id="joinCodeInp" placeholder="8-character code" autocomplete="off"/>
     <label class="modal-label">Optional Note <span style="color:var(--muted);font-weight:400;font-size:10px">(why you want to join — owner sees this)</span></label>
@@ -15384,7 +15432,9 @@ function showJoinServer(){
       // Auto-join unless the server has explicitly opted IN to applications.
       // CloverServer is hardcoded auto-join for backwards compat. Every
       // other server defaults to `requireApplication:false` (auto-join).
-      const requiresApp=false; // Joining a server is immediate; no application or approval step.
+      const vErr=await window.qcVerifyJoin(found,foundData);
+      if(vErr){toast(vErr,'error');return;}
+      const requiresApp=!!foundData.requireApplication&&found!==QS_ID;
       if(!requiresApp){
         await db.ref().update({
           ['servers/'+found+'/members/'+me.username]:{role:'member',joinedAt:Date.now()},
@@ -15404,7 +15454,7 @@ function showJoinServer(){
       }
       // Application required — collect answers to the server's custom
       // questions (if any) on top of the note field.
-      const questions=Array.isArray(foundData.appQuestions)?foundData.appQuestions:[];
+      const questions=foundData.appQuestions?Object.values(foundData.appQuestions).filter(Boolean):[];
       const answers={};
       if(questions.length){
         // Re-open the modal with question fields. The user has already
@@ -15796,7 +15846,7 @@ function showCreateCat(){
 }
 
 // ─── PROFILE ───
-function showProfile(username){
+function showProfile(username,pv){
   const col=hue(username);const isSelf=username===me.username;
   // A denied/offline read used to kill the whole card silently ("View Profile
   // does nothing" bug) — both lookups now fall back to null and the modal
@@ -15807,7 +15857,7 @@ function showProfile(username){
   spGet(db.ref('presence/'+username)).then(presSnap=>{
     const st=presSnap?.val()?.status||'offline';
     Promise.all([pProf, pBadge]).then(([uSnap,bSnap])=>{
-      const ud={...(uSnap?.val()||{}), badges:(bSnap&&bSnap.val())||{}};
+      const ud={...(uSnap?.val()||{}), ...((pv&&pv.data)||{}), badges:window.qcCoreBadges(username,bSnap&&bSnap.val())};
       const dn=ud.displayName||username;
       // Only look up server role when we're actually in a server
       const roleRef=pRole;
@@ -15858,7 +15908,7 @@ function showProfile(username){
         const bannerCol=(ud.profileBanner&&/^#[0-9a-f]{6}$/i.test(ud.profileBanner))?ud.profileBanner:'#16a34a';
         const pron=ud.pronouns||'';
         const badgeRecs=(ud.badges&&typeof ud.badges==='object')?Object.keys(ud.badges):[];
-        openModal({profile:true,accent,html:`
+        (pv?pv.render:openModal)({profile:true,accent,html:`
           <div class="qcp-card${profEff}" style="${cardStyle}">
             <div class="qcp-banner" style="background:linear-gradient(135deg,${bannerCol} 0%,${accent} 100%);filter:blur(${Math.max(0,Math.min(20,Number(ud.bannerBlur)||0))}px);transform:scale(1.03)"></div>
             <div id="qcpActBar" data-qcp-user="${eattr(username)}" style="display:flex;justify-content:flex-end;align-items:center;gap:6px;padding:6px 10px 0;position:relative;flex:none">
@@ -15912,6 +15962,8 @@ function showProfile(username){
     });
   });
 }
+
+window.qcRenderProfileCard=showProfile;
 
 function confirmKick(u){openModal({html:`<div class="modal-title">Kick ${esc(u)}?</div><div class="modal-sub">Removed but can rejoin.</div>`,footer:[{label:'Kick',cls:'btn-danger',fn:()=>kickMember(u)},{label:'Cancel',cls:'btn-ghost',fn:closeModal}]});}
 function showBanModal(u){openModal({html:`<div class="modal-title">Ban ${esc(u)}</div><label class="modal-label">Reason</label><input class="modal-inp" id="banReasonInp" placeholder="Reason"/>`,footer:[{label:'Ban',cls:'btn-danger',fn:()=>banMember(u,document.getElementById('banReasonInp').value.trim())},{label:'Cancel',cls:'btn-ghost',fn:closeModal}]});}
@@ -16573,6 +16625,7 @@ function moveChToCat(ch){
 function showCatCtx(e,cat){
   showCtxItems(e.clientX,e.clientY,[
     {label:'Add Channel',icon:'fa-plus',fn:()=>showCreateCh(cat.id)},
+    {label:'Permissions',icon:'fa-shield-halved',fn:()=>window.qcCategoryPerms(cat.id)},
     {label:'Rename',icon:'fa-pen',fn:()=>{openModal({html:`<div class="modal-title">Rename Category</div><input class="modal-inp" id="catRenameInp" value="${esc(cat.name)}" maxlength="32"/>`,footer:[{label:'Save',cls:'btn-sub',fn:async()=>{const n=document.getElementById('catRenameInp').value.trim();if(n)await db.ref('servers/'+G.srvId+'/categories/'+cat.id+'/name').set(n);toast('Renamed','success');closeModal();}},{label:'Cancel',cls:'btn-ghost',fn:closeModal}]});setTimeout(()=>document.getElementById('catRenameInp')?.focus(),80);}},
     {label:'Delete',icon:'fa-trash-can',danger:true,fn:async()=>{if(!(await uiConfirm('Delete category "'+cat.name+'"? Channels inside it will be moved to the top level — they will NOT be deleted.',{title:'Delete Category',okLabel:'Delete',danger:true})))return;for(const ch of srvData.channels.filter(c=>c.categoryId===cat.id))await db.ref('servers/'+G.srvId+'/channels/'+ch.id+'/categoryId').remove();await db.ref('servers/'+G.srvId+'/categories/'+cat.id).remove();await logAudit('category_delete',{target:cat.name});toast('Deleted','success');}},
   ]);
@@ -18833,9 +18886,9 @@ auth.onAuthStateChanged(async user=>{
   // uploaded banner paints the .qcp-banner strip, decorations go on .qcp-av,
   // pronouns/badges/server-tag attach to the new rows, and per-server
   // nicknames/avatars/bios still override the global profile.
-  async function decorate(card, u) {
+  async function decorate(card, u, override) {
     const [ud, bg, bn, uPriv] = await Promise.all([get('publicProfiles/' + u), get('userMedia/' + u + '/profileBg'), get('userMedia/' + u + '/banner'), get('users/' + u + '/avatarUrl').catch(() => null)]);
-    const udata = ud || {}; let sp = {}, spBn = null;
+    const udata = Object.assign({}, ud || {}, override || {}); let sp = {}, spBn = null;
     // Cosmetics must be readable to other users via publicProfiles. Do not
     // rely on the private users/<name>/equip node for rendering their profile.
     udata.equip = udata.equip || {};
@@ -18898,6 +18951,13 @@ auth.onAuthStateChanged(async user=>{
       sec.innerHTML = '<div class="qcp-lbl" style="color:var(--profile-accent,#22c55e)">Server Bio</div>' + esc(sp.bio);
       if (joinedEl) bodyEl.insertBefore(sec, joinedEl); else bodyEl.appendChild(sec);
     }
+    // Server roles held by this member
+    if (G.view === 'server' && G.srvId) {
+      const held = Object.values((((srvData.members || {})[u]) || {}).customRoles || []);
+      const roles = (srvData.customRoles || []).filter(r => held.includes(r.id));
+      const first = card.querySelector('.qcp-pills');
+      if (first) roles.forEach(r => { if (first.querySelector('[data-crole="' + CSS.escape(r.id) + '"]')) return; const col = /^#[0-9a-f]{6}$/i.test(r.color || '') ? r.color : '#22c55e'; const pill = document.createElement('span'); pill.className = 'role-pill'; pill.dataset.crole = r.id; pill.style.cssText = 'color:#fff;background:' + col + '33;border:1px solid ' + col; pill.textContent = r.name; first.appendChild(pill); });
+    }
     // Identity extras: badges. (Pronouns render ONCE in the card header —
     // this decorate-time copy used to duplicate them into a second section.)
     try {
@@ -18918,6 +18978,7 @@ auth.onAuthStateChanged(async user=>{
       }
     } catch (e) {}
   }
+  window.qcDecorateCard = decorate;
   const _showProfile = showProfile;
   showProfile = function (u) {
     _showProfile(u);
@@ -19638,6 +19699,8 @@ auth.onAuthStateChanged(async user=>{
   window.qcMedia = ME_MEDIA;
   window.qcLoadMyMedia = loadMyMedia;
   window.qcShowAdminPanel = showAdminPanel;
+  window.qcDecideCosmetic = decideCosmetic;
+  window.qcCosmeticPreview = previewFor;
   window.qcNpDef = npDef;
   window.qcNpStripHtml = npStripHtml;
   window.qcPaintDecoId = paintDecoId;
@@ -19734,22 +19797,35 @@ auth.onAuthStateChanged(async user=>{
   const DISC_CATS = ['Gaming', 'Music', 'Entertainment', 'Science & Tech', 'Education', 'Community'];
   async function buildServerDiscovery(p) {
     const srv = G.srvId, cur = (await get('discovery/' + srv)) || null;
+    const hidden = !!(await get('servers/' + srv + '/discoveryHidden'));
     p.innerHTML = `<div style="font-family:var(--grotesk);font-size:20px;font-weight:800;margin-bottom:6px">Discovery</div>
       <p class="sub" style="color:var(--muted);font-size:12px;margin-bottom:12px">List your server on the Discover page so people can find and apply to join it. Your current invite code is shared with the listing.</p>
-      <div class="perm-row"><div><div class="perm-lbl">List this server in Discovery</div><div class="perm-desc">Locked servers can't be listed.</div></div><label class="toggle"><input type="checkbox" id="qcDiscOn" ${cur ? 'checked' : ''}/><span class="toggle-slider"></span></label></div>
+      <div class="perm-row"><div><div class="perm-lbl">Show this server in Discovery</div><div class="perm-desc">On by default. Switch off to take it off the Discover page. Locked servers are never shown.</div></div><label class="toggle"><input type="checkbox" id="qcDiscOn" ${!hidden && !srvData.locked ? 'checked' : ''}/><span class="toggle-slider"></span></label></div>
       <label class="modal-label">Category</label><select class="modal-sel" id="qcDiscCat">${DISC_CATS.map(c => `<option ${cur && cur.category === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
       <label class="modal-label">Short description (shown on the card)</label><textarea class="modal-inp" id="qcDiscDesc" rows="3" maxlength="160" style="resize:vertical">${esc((cur && cur.description) || srvData.description || '')}</textarea>
       <button class="btn-sub" id="qcDiscSave" style="margin-top:12px;padding:9px 18px;font-size:12px">Save listing</button>`;
+    // the switch takes effect at once, without needing "Save listing"
+    const setShown = async on => {
+      await db.ref('servers/' + srv + '/discoveryHidden').set(on ? null : true);
+      if (!on) await db.ref('discovery/' + srv).remove();
+    };
+    $('qcDiscOn').onchange = async () => {
+      const on = $('qcDiscOn').checked;
+      if (on && srvData.locked) { $('qcDiscOn').checked = false; toast('Unlock the server first (Moderation tab)', 'error'); return; }
+      try { await setShown(on); toast(on ? 'Shown in Discovery' : 'Removed from Discovery', 'success'); }
+      catch (e) { $('qcDiscOn').checked = !on; toast('Could not change that: ' + (e.message || e.code), 'error'); }
+    };
     if ($('qcDiscSave')) $('qcDiscSave').onclick = async () => {
       const on = $('qcDiscOn').checked;
       try {
-        if (!on) { await db.ref('discovery/' + srv).remove(); toast('Removed from Discovery', 'info'); return; }
+        if (!on) { await setShown(false); toast('Removed from Discovery', 'info'); return; }
         if (srvData.locked) { toast('Unlock the server first (Moderation tab)', 'error'); return; }
         const desc = $('qcDiscDesc').value.trim().slice(0, 160);
         if (desc.length < 10) { toast('Write a short description (10+ characters)', 'error'); return; }
         if (_isBadName(desc) || _isBadName(srvData.name)) { toast('Name/description not allowed', 'error'); return; }
         const bn = await smallDataUrl(SB_CACHE[srv] || await get('serverMedia/' + srv + '/banner'), 420);
         const icon = srvData.iconUrl && srvData.iconUrl.length < 120000 ? srvData.iconUrl : '';
+        await setShown(true);
         await db.ref('discovery/' + srv).set({ srvId: srv, name: srvData.name, description: desc, category: $('qcDiscCat').value, inviteCode: srvData.inviteCode || '', iconUrl: icon, iconEmoji: srvData.iconEmoji || '', banner: bn, official: !!srvData.official, discoveryTags: Array.isArray(srvData.discoveryTags) ? srvData.discoveryTags.slice(0, 5) : [], memberCount: Object.keys(srvData.members || {}).length, owner: srvData.owner || me.username, ts: Date.now() });
         toast('Listed in Discovery', 'success');
       } catch (e) { toast('Failed: ' + (e.message || e.code), 'error'); }
@@ -19779,7 +19855,7 @@ auth.onAuthStateChanged(async user=>{
       const title = stabs.firstElementChild;
       const disc = document.createElement('button'); disc.className = 'stab'; disc.dataset.stab = 'ss-discovery'; disc.innerHTML = '<i class="fa-solid fa-compass" style="margin-right:8px;width:14px"></i>Discovery'; disc.onclick = () => activateTab('ss-discovery'); btns['ss-discovery'] = disc;
       // Appearance merged into Overview; Members tab removed (per owner request).
-      const groups = [['Server', ['ss-ov', 'ss-discovery']], ['Structure', ['ss-channels', 'ss-categories']], ['People', ['ss-roles', 'ss-applications', 'ss-access', 'ss-invites']], ['Moderation', ['ss-mod', 'ss-automod', 'ss-strikes', 'ss-bans', 'ss-audit']]];
+      const groups = [['Server', ['ss-ov', 'ss-discovery']], ['Structure', ['ss-channels', 'ss-categories']], ['People', ['ss-members', 'ss-roles', 'ss-applications', 'ss-access', 'ss-invites']], ['Moderation', ['ss-mod', 'ss-automod', 'ss-strikes', 'ss-bans', 'ss-audit']]];
       stabs.innerHTML = ''; stabs.appendChild(title);
       groups.forEach(([g, ids]) => { const h = document.createElement('div'); h.className = 'cl-grp'; h.textContent = g; stabs.appendChild(h); ids.forEach(id => { if (btns[id]) stabs.appendChild(btns[id]); }); });
       const sp = document.createElement('div'); sp.style.marginTop = 'auto'; stabs.appendChild(sp); if (btns['ss-danger']) stabs.appendChild(btns['ss-danger']);
@@ -19803,7 +19879,7 @@ auth.onAuthStateChanged(async user=>{
       <div class="cl-dcard-b"><h3>${esc(d.name)}${d.official ? `<span class="cl-off" title="Official server" style="display:inline-flex;align-items:center;margin-left:7px;color:#23a55a;font-size:13px;vertical-align:-1px;filter:drop-shadow(0 0 5px rgba(35,165,90,.55))"><i class="fa-solid fa-circle-check"></i></span>` : ''}</h3><p>${esc(d.description || '')}</p>
         ${tags.length ? `<div style="font-size:10px;color:#94a49a;font-family:var(--mono);letter-spacing:.4px;overflow-wrap:anywhere">${tags.map(t => esc(t)).join(' · ')}</div>` : ''}
         <div class="cl-dcard-f"><span><i class="fa-solid fa-user-group"></i> ${d.memberCount || 0} ${(d.memberCount || 0) === 1 ? 'member' : 'members'} · ${esc(d.category || 'Community')}</span>
-        <button class="btn-sub" data-join="${eattr(d.srvId)}" data-code="${eattr(d.inviteCode || '')}" style="padding:5px 12px;font-size:11px">${myServers.some(s => s.id === d.srvId) ? 'Open' : 'Join'}</button></div></div></div>`;
+        <button class="btn-ghost" data-report="${eattr(d.srvId)}" title="Report server" aria-label="Report server" style="padding:5px 9px;font-size:11px;margin-left:auto;margin-right:6px"><i class="fa-solid fa-flag"></i></button><button class="btn-sub" data-join="${eattr(d.srvId)}" data-code="${eattr(d.inviteCode || '')}" style="padding:5px 12px;font-size:11px">${myServers.some(s => s.id === d.srvId) ? 'Open' : 'Join'}</button></div></div></div>`;
   }
   function paintDisc() {
     const grid = $('qcDiscGrid'); if (!grid) return;
@@ -19817,6 +19893,7 @@ auth.onAuthStateChanged(async user=>{
       if (myServers.some(s => s.id === id)) { joinServer(id); return; }
       showJoinServer(); setTimeout(() => { const i = $('joinCodeInp'); if (i) i.value = b.dataset.code || ''; }, 60);
     });
+    grid.querySelectorAll('[data-report]').forEach(b => b.onclick = () => window.qcReportServer(b.dataset.report, (DISC.all.find(d => d.srvId === b.dataset.report) || {}).name));
     const ls = $('qcDiscList'); if (ls) ls.onclick = listMyServerPicker;
   }
   async function listMyServerPicker() {
@@ -19842,16 +19919,12 @@ auth.onAuthStateChanged(async user=>{
         <div class="cl-disc-body"><h2 id="qcDiscTitle">Communities</h2><div class="cl-disc-grid" id="qcDiscGrid"><div class="cl-empty">Loading…</div></div></div></div></div>`;
     document.querySelectorAll('.cl-disc-tab').forEach(t => t.onclick = () => { DISC.cat = t.dataset.c; document.querySelectorAll('.cl-disc-tab').forEach(x => x.classList.toggle('on', x === t)); paintDisc(); });
     $('qcDiscQ').oninput = e => { DISC.q = e.target.value; paintDisc(); };
-    // Every server is listed: curated discovery/ entries first (custom card),
-    // then an auto card for EVERY server in /servers without one.
+    // Every server is listed unless its owner switched it off (or locked it).
     const [cur, srvs] = await Promise.all([get('discovery'), get('servers')]);
-    const _listed = new Set();
-    const _arr = [];
-    Object.values(cur || {}).filter(d => d && d.name && d.srvId).forEach(d => { _arr.push(d); _listed.add(d.srvId); });
-    Object.entries(srvs || {}).forEach(([sid, sv]) => {
-      if (!sv || _listed.has(sid) || !sv.name) return;
-      _arr.push({ srvId: sid, name: sv.name, description: sv.description || sv.topic || '', category: sv.category || 'Community', inviteCode: sv.inviteCode || '', iconUrl: sv.iconUrl || '', iconEmoji: sv.iconEmoji || '', banner: sv.banner || '', memberCount: Object.keys(sv.members || {}).length, owner: sv.owner || '', ts: sv.createdAt || 0, autoListed: true });
-    });
+    const off = sid => !!srvs && (!srvs[sid] || !!srvs[sid].discoveryHidden || !!srvs[sid].locked);
+    const _arr = Object.values(cur || {}).filter(d => d && d.name && d.srvId && !off(d.srvId));
+    const _listed = new Set(_arr.map(d => d.srvId));
+    Object.entries(srvs || {}).forEach(([sid, sv]) => { if (!sv || !sv.name || _listed.has(sid) || off(sid)) return; _arr.push({ srvId: sid, name: sv.name, description: sv.description || sv.topic || '', category: sv.category || 'Community', inviteCode: sv.inviteCode || '', iconUrl: sv.iconUrl || '', iconEmoji: sv.iconEmoji || '', banner: sv.banner || '', memberCount: Object.keys(sv.members || {}).length, owner: sv.owner || '', ts: sv.createdAt || 0 }); });
     DISC.all = _arr;
     paintDisc();
     // Enrich cards with live server data (official flag, tags, icon, banner)
@@ -19862,7 +19935,8 @@ auth.onAuthStateChanged(async user=>{
         let sv = window._qcDiscSrvCache[d.srvId];
         if (sv === undefined) { sv = (await get('servers/' + d.srvId)) || null; window._qcDiscSrvCache[d.srvId] = sv; }
         if (!sv) return;
-        d.official = d.official || !!sv.official;
+        if (sv.discoveryHidden || sv.locked) { DISC.all = DISC.all.filter(x => x !== d); return; }
+        d.official = !!sv.official && (await window.qcOwnerIsStaff(sv.owner));
         if (Array.isArray(sv.discoveryTags) && sv.discoveryTags.length) d.discoveryTags = sv.discoveryTags;
         if (!d.iconUrl) d.iconUrl = sv.iconUrl || sv.serverIcon || sv.icon || '';
         if (!d.banner) d.banner = sv.bannerUrl || sv.banner || '';
@@ -20901,6 +20975,7 @@ auth.onAuthStateChanged(async user=>{
   /* Bug-report badge ladder: [fixedCountRequired, badgeId], ascending. */
   const QC_BUG_TIERS = [[1,'bughunter'],[5,'bugsprayer'],[10,'bugkiller'],[20,'bugexterminator'],[35,'bugapocalypse']];
   window.QC_BUG_TIERS = QC_BUG_TIERS;
+  QC_BADGES.founder = { name: 'Founder', emoji: '', color: '#fbbf24', desc: 'Creator of Clover', icon: '' };
   window.QC_BADGES = QC_BADGES;
   window.qcBadgePill = (id, rec) => {
     const b = QC_BADGES[id];
@@ -20917,6 +20992,7 @@ auth.onAuthStateChanged(async user=>{
   };
   window.qcGrantBadge = async (u, id, note) => {
     if (!u || !QC_BADGES[id]) return false;
+    if (id === 'founder' && String(u).toLowerCase() !== 'treehouse') return false;
     const cur = (await qget('userBadges/' + u)) || {};
     if (cur[id]) return false;
     await db.ref('userBadges/' + u + '/' + id).set({ at: Date.now(), by: me.username, note: note || '' });
@@ -20975,7 +21051,11 @@ auth.onAuthStateChanged(async user=>{
   /* ===================== SERVER TAGS ===================== */
   const _tagCache = {};
   async function getTags(srvId, force) {
-    if (force || !_tagCache[srvId]) _tagCache[srvId] = (await qget('servers/' + srvId + '/tags')) || {};
+    if (force || !_tagCache[srvId]) {
+      const got = (await qget('servers/' + srvId + '/tags')) || {};
+      if (Object.values(got).some(t => t && t.official) && !(await window.qcServerMayBeOfficial(srvId))) Object.values(got).forEach(t => { if (t) t.official = false; });
+      _tagCache[srvId] = got;
+    }
     return _tagCache[srvId];
   }
   window.qcTagResolve = async st => {
@@ -21300,16 +21380,20 @@ auth.onAuthStateChanged(async user=>{
       const grid = $('qcBadgeGrid');
       const renderUser = async () => {
         const u = ($('qcBadgeUser').value || '').trim();
-        const have = u ? (await qget('users/' + u + '/badges')) || {} : {};
+        const have = u ? (await qget('userBadges/' + u)) || {} : {};
         $('qcBadgeHave').innerHTML = u ? `<div class="sub" style="color:#88c4a0;font-size:11px;margin-bottom:6px">@${esc(u)} has:</div>` + (Object.keys(have).length ? `<div class="cl-badge-row">${Object.keys(have).map(id => `<span style="display:inline-flex;align-items:center">${window.qcBadgePill(id, have[id] || {})}<button class="btn-ghost" data-rvb="${eattr(id)}" style="padding:2px 7px;font-size:10px;color:#ed4245;margin-left:4px" title="Revoke">✕</button></span>`).join('')}</div>` : '<span style="font-size:11px;color:var(--muted)">No badges yet.</span>') : '<span style="font-size:11px;color:var(--muted)">Type a username above, then click a badge to grant it.</span>';
         $('qcBadgeHave').querySelectorAll('[data-rvb]').forEach(b => b.onclick = async () => { if (!(await uiConfirm('Revoke the ' + (QC_BADGES[b.dataset.rvb] || {}).name + ' badge from @' + u + '?', { title: 'Revoke Badge', okLabel: 'Revoke', danger: true }))) return; await window.qcRevokeBadge(u, b.dataset.rvb); toast('Revoked', 'success'); renderUser(); });
       };
       grid.innerHTML = Object.entries(QC_BADGES).map(([id, b]) => `<button type="button" class="cl-tile" data-gb="${eattr(id)}" style="cursor:pointer"><div style="font-size:22px;height:26px;display:flex;align-items:center;justify-content:center">${b.icon ? `<img src="${b.icon}" alt="" style="width:24px;height:24px;object-fit:contain"/>` : b.emoji}</div><span style="color:${b.color};font-weight:700">${esc(b.name)}</span><span style="font-size:9px">${esc(b.desc)}</span></button>`).join('');
       grid.querySelectorAll('[data-gb]').forEach(t => t.onclick = async () => {
-        const u = ($('qcBadgeUser').value || '').trim();
+        let u = ($('qcBadgeUser').value || '').trim();
         if (!u) { toast('Type a username first', 'error'); return; }
-        if (!(await qget('users/' + u))) { toast('User not found', 'error'); return; }
-        const ok = await window.qcGrantBadge(u, t.dataset.gb);
+        u = await window.qcFindUser(u);
+        if (!u) { toast('User not found', 'error'); return; }
+        $('qcBadgeUser').value = u;
+        let ok;
+        try { ok = await window.qcGrantBadge(u, t.dataset.gb); }
+        catch (e) { toast('Your database rules refused the badge: ' + (e.message || e.code), 'error'); return; }
         toast(ok ? 'Badge granted to @' + u : '@' + u + ' already has that badge', ok ? 'success' : 'info');
         renderUser();
       });
@@ -21465,7 +21549,7 @@ auth.onAuthStateChanged(async user=>{
              The old mini identity header (avatar + name + @handle) was removed:
              the card itself IS the identity, so the username showed twice. -->
         <div class="qcp-preview-label"><i class="fa-solid fa-id-card"></i>PROFILE PREVIEW</div>
-        <div class="qcp-card" id="qcLiveCard" style="width:100%;max-width:286px;--profile-cardbg:#052e16"></div>
+        <div id="qcLiveCard" class="cl-pvcard"></div>
         <div class="cl-side-card"><div class="cl-side-lbl">BADGES</div><div id="qSideBadges" style="font-size:10px;color:#8aa692">Loading…</div></div>
         <button type="button" class="cl-shoprow slim" id="qBugBtn"><span class="ic"><i class="fa-solid fa-bug"></i></span><span class="tt" style="flex:1">Report a Bug</span><span class="chev"><i class="fa-solid fa-chevron-right"></i></span></button>
       </div>
@@ -21491,7 +21575,6 @@ auth.onAuthStateChanged(async user=>{
             settingsBody.classList.add('cl-profile-layout-on');
           } else {
             settingsBody.classList.remove('cl-profile-layout-on');
-            settingsBody.querySelectorAll(':scope > .cl-prof-external').forEach(node => node.remove());
           }
         });
       }
@@ -21522,7 +21605,7 @@ auth.onAuthStateChanged(async user=>{
       const prEl = $('setPronouns'); if (!prEl) return;
       const pr = (prEl.value || '').trim().slice(0, 40);
       if (pr && _isBadName(pr)) { toast('Not allowed', 'error'); return; }
-      saveField({ pronouns: pr || null }, 'Pronouns saved').then(() => window.qcSyncProfileCard&&window.qcSyncProfileCard());
+      saveField({ pronouns: pr }, 'Pronouns saved').then(() => window.qcSyncProfileCard&&window.qcSyncProfileCard());
     });
     const uBtn = $('qUserSave'); if (uBtn) uBtn.onclick = () => window.qcChangeUsername($('qSetUser').value);
     bindProfileEvent('qAboutSave', 'onclick', () => {
@@ -21635,6 +21718,7 @@ auth.onAuthStateChanged(async user=>{
       const [srvId, tagId] = b.dataset.qtag.split('|');
       if (tagId === 'none') { await db.ref('users/' + me.username + '/serverTag').remove(); me.serverTag = null; }
       else { me.serverTag = { srvId, tagId }; await db.ref('users/' + me.username + '/serverTag').set(me.serverTag); }
+      TAGOF[me.username] = me.serverTag; paintTagEverywhere(me.username);
       toast('Server tag updated', 'success'); fillTags(); window.qcSyncProfileCard&&window.qcSyncProfileCard();
     });
   }
@@ -21663,7 +21747,7 @@ auth.onAuthStateChanged(async user=>{
       <p class="sub">Tags your members can wear next to their name everywhere in Clover (chat, member list, profile). ${canManage ? '' : 'Only the server owner can manage tags.'}</p>
       <div id="qcTagList" style="margin:8px 0"></div>
       ${canManage ? `<div class="cl-row" style="margin-bottom:8px"><input class="modal-inp" id="qcTagNew" maxlength="20" placeholder="Tag name, e.g. LFG Leader" style="flex:1;margin:0"/><button class="btn-ghost" id="qcTagEmoji" style="font-size:11.5px">🙂 Emoji</button><button class="btn-sub" id="qcTagAdd" style="font-size:11.5px">Add Tag</button></div>
-      <label style="display:flex;align-items:center;gap:8px;font-size:11.5px;color:#cdd8ce;margin-bottom:8px;cursor:pointer"><input type="checkbox" id="qcTagOfficial"/> Official <span class="cl-verified" title="Official">✓</span><span style="color:#8aa692;font-size:10px">— adds a green checkmark next to the tag in chat</span></label>
+      <label id="qcTagOfficialRow" style="display:none;align-items:center;gap:8px;font-size:11.5px;color:#cdd8ce;margin-bottom:8px;cursor:pointer"><input type="checkbox" id="qcTagOfficial"/> Official <span class="cl-verified" title="Official">✓</span><span style="color:#8aa692;font-size:10px">— adds a green checkmark next to the tag in chat</span></label>
       <div class="cl-colors" id="qcTagColors"></div>` : ''}`;
     ov.appendChild(sec);
     let newEmoji = '', newColor = '#22c55e';
@@ -21677,7 +21761,8 @@ auth.onAuthStateChanged(async user=>{
       }).join('') : '<span style="font-size:11px;color:#8aa692">No tags yet.</span>';
       listEl.querySelectorAll('[data-deltag]').forEach(b => b.onclick = async () => {
         if (!(await uiConfirm('Delete this tag? Members wearing it will show no tag.', { title: 'Delete Tag', okLabel: 'Delete', danger: true }))) return;
-        await db.ref('servers/' + G.srvId + '/tags/' + b.dataset.deltag).remove();
+        try { await db.ref('servers/' + G.srvId + '/tags/' + b.dataset.deltag).remove(); }
+        catch (e) { toast('Not deleted: ' + (e.message || e.code), 'error'); return; }
         renderList(); toast('Tag deleted', 'success');
       });
     };
@@ -21687,13 +21772,15 @@ auth.onAuthStateChanged(async user=>{
       colorsEl.innerHTML = ['#22c55e', '#4ade80', '#16a34a', '#fbbf24', '#23d160', '#ef4444', '#22c55e'].map((c, i) => `<div data-tc="${c}" style="background:${c};width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid ${i === 0 ? '#fff' : 'transparent'}"></div>`).join('');
       colorsEl.querySelectorAll('[data-tc]').forEach(d => d.onclick = () => { newColor = d.dataset.tc; colorsEl.querySelectorAll('[data-tc]').forEach(x => { x.style.borderColor = x === d ? '#fff' : 'transparent'; }); });
       sec.querySelector('#qcTagEmoji').onclick = async () => { const em = await pickEmoji(); if (em) newEmoji = em; };
+      window.qcIsStaffVerified().then(ok => { const r = sec.querySelector('#qcTagOfficialRow'); if (r && ok) r.style.display = 'flex'; });
       sec.querySelector('#qcTagAdd').onclick = async () => {
         const name = (sec.querySelector('#qcTagNew').value || '').trim().slice(0, 20);
         if (name.length < 1 || _isBadName(name)) { toast('Give the tag a clean name', 'error'); return; }
         const id = 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 4);
         const offEl = sec.querySelector('#qcTagOfficial');
-        const official = !!(offEl && offEl.checked);
-        await db.ref('servers/' + G.srvId + '/tags/' + id).set({ name, emoji: newEmoji, color: newColor, official, at: Date.now() });
+        const official = !!(offEl && offEl.checked) && (await window.qcIsStaffVerified());
+        try { await db.ref('servers/' + G.srvId + '/tags/' + id).set({ name, emoji: newEmoji, color: newColor, official, at: Date.now() }); }
+        catch (e) { toast('Tag not saved: ' + (e.message || e.code || 'database refused it'), 'error'); return; }
         if (offEl) offEl.checked = false;
         sec.querySelector('#qcTagNew').value = ''; newEmoji = '';
         renderList(); toast('Tag added — members can now wear it from My Profile → Server Tags', 'success');
@@ -22892,10 +22979,14 @@ select.qc6-in{cursor:pointer}
         try { await db.ref('servers/' + G.srvId).update({ discoveryTags: tags }); srvData.discoveryTags = tags; document.getElementById('qc12Msg').textContent = 'Saved ✓'; if (typeof buildSide === 'function') buildSide(); }
         catch (e) { document.getElementById('qc12Msg').textContent = 'Save failed: ' + (e.message || e.code); }
       };
-      document.getElementById('qc12Official').onclick = async () => {
+      const offBtn = document.getElementById('qc12Official'), offRow = offBtn.parentElement;
+      offRow.style.display = 'none';
+      window.qcIsStaffVerified().then(ok => { if (ok) offRow.style.display = 'flex'; });
+      offBtn.onclick = async () => {
         if (!isSrvOwner) { toast('Only the server owner can do that', 'error'); return; }
+        if (!(await window.qcIsStaffVerified())) { toast('Only Clover staff can mark a server Official', 'error'); return; }
         const next = !srvData.official;
-        try { await db.ref('servers/' + G.srvId).update({ official: next }); srvData.official = next; toast(next ? 'Server marked Official' : 'Checkmark removed', 'success'); const b = document.getElementById('qc12Official'); if (b) { b.textContent = next ? 'Verified ✓' : 'Mark Official'; b.style.background = next ? '#23a55a' : '#141f16'; } if (window.qcPaintOfficial) window.qcPaintOfficial(); }
+        try { await db.ref('servers/' + G.srvId).update({ official: next }); srvData.official = next; db.ref('discovery/' + G.srvId).once('value').then(x => { if (x.exists()) return db.ref('discovery/' + G.srvId + '/official').set(next); }).catch(() => {}); toast(next ? 'Server marked Official' : 'Checkmark removed', 'success'); const b = document.getElementById('qc12Official'); if (b) { b.textContent = next ? 'Verified ✓' : 'Mark Official'; b.style.background = next ? '#23a55a' : '#141f16'; } if (window.qcPaintOfficial) window.qcPaintOfficial(); }
         catch (e) { toast('Failed: ' + (e.message || e.code), 'error'); }
       };
     } catch (e) {}
@@ -22971,26 +23062,11 @@ select.qc6-in{cursor:pointer}
         .cl-prof-left{order:0!important;min-width:0!important}
         .cl-prof-side{order:1!important;align-items:center!important;position:sticky!important;top:8px!important;padding:70px 12px 10px!important}
         .cl-prof-side>*{width:100%;max-width:340px!important}
-        .cl-prof-side .qcp-card{max-width:340px!important;width:100%!important;border:1px solid rgba(34,197,94,.28);box-shadow:0 12px 32px rgba(0,0,0,.28)}
-        .cl-prof-side .qcp-banner{height:118px!important}
-        .cl-prof-side .qcp-card{overflow:hidden!important;border-radius:16px!important}
-        .cl-prof-side .qcp-body{padding:0 16px 16px!important}
-        .cl-prof-side .qcp-sec{margin-top:10px!important}
-        .cl-prof-side .qcp-pills{gap:6px!important}
-        .cl-prof-side .qcp-body{padding:0 16px 14px!important}
-        .cl-prof-side .qcp-avwrap{width:66px!important;height:66px!important;margin-top:-33px!important;margin-bottom:10px!important}
-        .cl-prof-side .qcp-av{width:66px!important;height:66px!important}
-        .cl-prof-side .qcp-name{font-size:19px!important}
-        .cl-prof-side .qcp-handle{font-size:10px!important}
-        .cl-prof-side .qcp-sec{font-size:12px!important;padding:9px 11px!important}
-        .cl-prof-side .qcp-status{font-size:11.5px!important;padding:8px 10px!important}
         @media (max-width:860px){.cl-prof-grid{grid-template-columns:1fr!important}.cl-prof-side{position:static!important;padding:70px 14px 8px!important;align-items:center!important}.cl-prof-side>*{max-width:430px!important;width:100%!important}.cl-prof-side .qcp-card{max-width:430px!important;width:100%!important}}
         /* ── Profile preview sidebar polish ── */
         .cl-prof-side .qcp-preview-label{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9px;letter-spacing:2.2px;color:#7ca88b;font-weight:800;padding:0 2px}
         .cl-prof-side .qcp-preview-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(34,197,94,.4),rgba(34,197,94,.06))}
         .cl-prof-side .qcp-preview-label i{color:#4ade80;font-size:10px;text-shadow:0 0 8px rgba(74,222,128,.7)}
-        .cl-prof-side .qcp-banner::after{content:'';position:absolute;inset:0;background:radial-gradient(130% 140% at 18% -12%,rgba(255,255,255,.26),transparent 52%),linear-gradient(180deg,transparent 52%,rgba(4,18,10,.6));pointer-events:none}
-        .cl-prof-side .qcp-card::before{content:'';position:absolute;inset:0;border-radius:16px;pointer-events:none;z-index:3;background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 26%)}
         .cl-prof-side .qcp-hint{border:1px dashed rgba(34,197,94,.32);border-radius:10px;padding:14px 12px;text-align:center;color:#7ca88b;font-size:11px;line-height:1.55;background:rgba(34,197,94,.045)}
         .cl-prof-side .qcp-hint i{color:#4ade80;font-size:14px;margin-bottom:6px;display:block;text-shadow:0 0 12px rgba(74,222,128,.7)}
         .cl-prof-side .qcp-hint b{color:#a7f3c9;font-weight:700}
@@ -23256,9 +23332,6 @@ select.qc6-in{cursor:pointer}
       }
       #modalBox .settings-body.cl-profile-layout-on .cl-prof-external>*{
         width:100%!important;max-width:292px!important;
-      }
-      #modalBox .settings-body.cl-profile-layout-on .cl-prof-external .qcp-card{
-        width:100%!important;max-width:292px!important;min-height:460px!important;
       }
       @media(max-width:1050px){
         #modalBox .settings-body.cl-profile-layout-on{
@@ -23527,7 +23600,7 @@ select.qc6-in{cursor:pointer}
         db.ref('publicProfiles/' + u + '/badgeOrder').once('value').catch(() => null),
         db.ref('publicProfiles/' + u + '/hiddenBadges').once('value').catch(() => null)
       ]);
-      d.badges = a.val() || {};
+      d.badges = window.qcCoreBadges(u, a && a.val());
       d.order = b && b.val ? b.val() : null;
       d.hidden = h && h.val ? h.val() : null;
     } catch (e) {}
@@ -23551,7 +23624,7 @@ select.qc6-in{cursor:pointer}
   window.qcBadgeIconsHtml = function (ids, max) {
     const BD = window.QC_BADGES || {};
     return ids.slice(0, max || 3).map(id => {
-      const b = BD[id]; if (!b) return '';
+      const b = BD[id]; if (!b || (!b.icon && !b.emoji)) return '';
       const art = b.icon ? `<img src="${b.icon}" alt="" title="${esc(b.name)}"/>` : `<span class="mb-emo" title="${esc(b.name)}">${b.emoji}</span>`;
       return `<span style="filter:drop-shadow(0 0 3px ${b.color}66)">${art}</span>`;
     }).join('');
@@ -23728,13 +23801,13 @@ select.qc6-in{cursor:pointer}
   /* ── 11. Staff panel + Staff category in settings ── */
   async function qcIsStaffVerified() {
     if (typeof me === 'undefined' || !me.username) return false;
-    if (typeof isPlatformOwner === 'function' && isPlatformOwner()) return true;
+    if (await window.qcCoreName()) return true;
     // Do not grant staff access from a display/username claim alone.
     // The Firebase Auth UID check above is the trusted owner identity.
     try {
       const snap = await db.ref('userBadges/' + me.username).once('value');
       const b = snap.val() || {};
-      return !!(b.staff || b.dev);
+      return !!b.staff;
     } catch (e) { return false; }
   }
   window.qcIsStaffVerified = qcIsStaffVerified;
@@ -24387,10 +24460,10 @@ select.qc6-in{cursor:pointer}
 
 <style id="clover-profile-theme-and-avatar-final-fix">
 /* Profile modal: make the avatar prominent, without changing tiny list avatars. */
-.modal-box.profile .qcp-avwrap{width:86px!important;height:86px!important;margin-top:-43px!important;margin-bottom:12px!important}
-.modal-box.profile .qcp-av{width:86px!important;height:86px!important}
-.modal-box.profile .qcp-av img,.modal-box.profile .qcp-av>div{width:86px!important;height:86px!important}
-.modal-box.profile .qcp-dot{width:16px!important;height:16px!important}
+:is(.modal-box.profile,.cl-pvcard) .qcp-avwrap{width:86px!important;height:86px!important;margin-top:-43px!important;margin-bottom:12px!important}
+:is(.modal-box.profile,.cl-pvcard) .qcp-av{width:86px!important;height:86px!important}
+:is(.modal-box.profile,.cl-pvcard) .qcp-av img,:is(.modal-box.profile,.cl-pvcard) .qcp-av>div{width:86px!important;height:86px!important}
+:is(.modal-box.profile,.cl-pvcard) .qcp-dot{width:16px!important;height:16px!important}
 /* Remove the thin dark seam at the banner/body boundary. */
 .qcp-card .qcp-banner{border:0!important;border-bottom:0!important;box-shadow:none!important;outline:0!important}
 .qcp-card .qcp-banner::before,.qcp-card .qcp-banner::after{content:none!important;display:none!important}
@@ -24424,8 +24497,8 @@ body[data-clover-theme="noir"] .pill,
 body[data-clover-theme="noir"] .status-dot,
 body[data-clover-theme="noir"] .unread-dot{background-color:#aaa!important;color:#000!important}
 @media(max-width:520px){
- .modal-box.profile .qcp-avwrap{width:76px!important;height:76px!important;margin-top:-38px!important}
- .modal-box.profile .qcp-av,.modal-box.profile .qcp-av img,.modal-box.profile .qcp-av>div{width:76px!important;height:76px!important}
+ :is(.modal-box.profile,.cl-pvcard) .qcp-avwrap{width:76px!important;height:76px!important;margin-top:-38px!important}
+ :is(.modal-box.profile,.cl-pvcard) .qcp-av,:is(.modal-box.profile,.cl-pvcard) .qcp-av img,:is(.modal-box.profile,.cl-pvcard) .qcp-av>div{width:76px!important;height:76px!important}
 }
 </style>
 <style id="clover-profile-layer-layout-repair">
@@ -24442,22 +24515,22 @@ body[data-clover-theme="noir"] .unread-dot{background-color:#aaa!important;color
 #modalBox .qcp-profile-effect{z-index:0!important;pointer-events:none!important}
 #modalBox .qcp-card .qcp-body,#modalBox .qcp-card .qcp-head,#modalBox .qcp-card .qcp-banner,#modalBox .qcp-card .qcp-avwrap{z-index:1;position:relative}
 #modalBox .qcp-card .qcp-avwrap{z-index:8!important}
-@media(max-width:520px){#modalBox.profile .qcp-card{width:100%!important;max-width:calc(100vw - 24px)!important}#modalBox.profile .qcp-body{padding-left:12px!important;padding-right:12px!important}#modalBox.profile .qcp-sec{min-width:0!important;overflow-wrap:anywhere!important}}
+@media(max-width:520px){:is(#modalBox.profile,#qcLiveCard) .qcp-card{width:100%!important;max-width:calc(100vw - 24px)!important}:is(#modalBox.profile,#qcLiveCard) .qcp-body{padding-left:12px!important;padding-right:12px!important}:is(#modalBox.profile,#qcLiveCard) .qcp-sec{min-width:0!important;overflow-wrap:anywhere!important}}
 </style>
 
 <style id="cl-profile-shell-theme-and-cosmetic-visibility">
 /* Keep the profile's outer footer/shell in sync with its chosen theme without
    recoloring unrelated app buttons. */
-#modalBox.profile .qcp-card, #modalBox.profile .qcp-card .qcp-body,
-#modalBox.profile .qcp-card .qcp-sec, #modalBox.profile .qcp-card .qcp-about,
-#modalBox.profile .qcp-card .qcp-bio { color:var(--profile-text,inherit)!important; }
-#modalBox.profile .qcp-card .qcp-lbl { color:var(--profile-muted,inherit)!important; }
-#modalBox.profile .qcp-card .qcp-avwrap { overflow:visible!important; contain:none!important; }
-#modalBox.profile .qcp-card .qcp-av { overflow:hidden!important; border-radius:50%!important; }
+:is(#modalBox.profile,#qcLiveCard) .qcp-card, :is(#modalBox.profile,#qcLiveCard) .qcp-card .qcp-body,
+:is(#modalBox.profile,#qcLiveCard) .qcp-card .qcp-sec, :is(#modalBox.profile,#qcLiveCard) .qcp-card .qcp-about,
+:is(#modalBox.profile,#qcLiveCard) .qcp-card .qcp-bio { color:var(--profile-text,inherit)!important; }
+:is(#modalBox.profile,#qcLiveCard) .qcp-card .qcp-lbl { color:var(--profile-muted,inherit)!important; }
+:is(#modalBox.profile,#qcLiveCard) .qcp-card .qcp-avwrap { overflow:visible!important; contain:none!important; }
+:is(#modalBox.profile,#qcLiveCard) .qcp-card .qcp-av { overflow:hidden!important; border-radius:50%!important; }
 
-#modalBox.profile .qcp-profile-effect { z-index:0!important; pointer-events:none!important; }
-#modalBox.profile .qcp-equipped-namebanner { display:flex!important; width:100%!important; max-width:100%!important; box-sizing:border-box!important; }
-@media(max-width:520px){#modalBox.profile .qcp-card{max-width:calc(100vw - 20px)!important}#modalBox.profile .qcp-card .qcp-banner{height:150px!important}#modalBox.profile .qcp-card .qcp-body{min-width:0!important}}
+:is(#modalBox.profile,#qcLiveCard) .qcp-profile-effect { z-index:0!important; pointer-events:none!important; }
+:is(#modalBox.profile,#qcLiveCard) .qcp-equipped-namebanner { display:flex!important; width:100%!important; max-width:100%!important; box-sizing:border-box!important; }
+@media(max-width:520px){:is(#modalBox.profile,#qcLiveCard) .qcp-card{max-width:calc(100vw - 20px)!important}:is(#modalBox.profile,#qcLiveCard) .qcp-card .qcp-banner{height:150px!important}:is(#modalBox.profile,#qcLiveCard) .qcp-card .qcp-body{min-width:0!important}}
 </style>
 <style id="clover-avatar-and-green-control-repair-20261220">
 /* Avatar decoration overlays: shared positioning contract for all rendered hosts. */
@@ -24527,40 +24600,40 @@ html body #modalBox.modal-box.profile{
   color:var(--profile-text,#fff);
 }
 html body #modalBox.profile.cl-prof-image::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.55);pointer-events:none;z-index:0;border-radius:inherit}
-html body #modalBox.profile .qcp-card{background:transparent!important;border:0!important;box-shadow:none!important;flex:1 1 auto;overflow:hidden;position:relative;z-index:1;color:var(--profile-text,#fff)}
+html body :is(#modalBox.profile,#qcLiveCard) .qcp-card{background:transparent!important;border:0!important;box-shadow:none!important;flex:1 1 auto;overflow:hidden;position:relative;z-index:1;color:var(--profile-text,#fff)}
 /* No dark seam under the banner: no borders, a 1px overlap, and the old
    "actions" row no longer occupies space between banner and body. */
-html body #modalBox.profile .qcp-banner{border:0!important;outline:0!important;box-shadow:none!important;margin:0 0 -1px!important;filter:none!important;transform:none!important;position:relative;z-index:0}
-html body #modalBox.profile .qcp-banner::before,html body #modalBox.profile .qcp-banner::after{content:none!important;display:none!important}
-html body #modalBox.profile .qcp-card>*{border-top:0!important;border-bottom:0!important}
-html body #modalBox.profile .qcp-body{position:relative;z-index:2;border:0!important;box-shadow:none!important;background:transparent!important;margin-top:0!important}
-html body #modalBox.profile #qcpActBar{position:absolute!important;top:10px;right:10px;left:auto;padding:0!important;z-index:6;height:auto;width:auto}
-html body #modalBox.profile #qcpMoreBtn{background:rgba(0,0,0,.5)!important;color:#fff!important;border:0!important;box-shadow:none!important;backdrop-filter:blur(4px)}
+html body :is(#modalBox.profile,#qcLiveCard) .qcp-banner{border:0!important;outline:0!important;box-shadow:none!important;margin:0 0 -1px!important;filter:none!important;transform:none!important;position:relative;z-index:0}
+html body :is(#modalBox.profile,#qcLiveCard) .qcp-banner::before,html body :is(#modalBox.profile,#qcLiveCard) .qcp-banner::after{content:none!important;display:none!important}
+html body :is(#modalBox.profile,#qcLiveCard) .qcp-card>*{border-top:0!important;border-bottom:0!important}
+html body :is(#modalBox.profile,#qcLiveCard) .qcp-body{position:relative;z-index:2;border:0!important;box-shadow:none!important;background:transparent!important;margin-top:0!important}
+html body :is(#modalBox.profile,#qcLiveCard) #qcpActBar{position:absolute!important;top:10px;right:10px;left:auto;padding:0!important;z-index:6;height:auto;width:auto}
+html body :is(#modalBox.profile,#qcLiveCard) #qcpMoreBtn{background:rgba(0,0,0,.5)!important;color:#fff!important;border:0!important;box-shadow:none!important;backdrop-filter:blur(4px)}
 /* Name banners never show on profile cards */
-html body #modalBox.profile .qcp-equipped-namebanner{display:none!important}
+html body :is(#modalBox.profile,#qcLiveCard) .qcp-equipped-namebanner{display:none!important}
 /* Effects: above the banner, below all text */
-html body #modalBox.profile .qcp-profile-effect,html body #modalBox.profile .cl-animhost{position:absolute!important;inset:0!important;z-index:1!important;pointer-events:none!important;overflow:hidden!important;border-radius:inherit}
+html body :is(#modalBox.profile,#qcLiveCard) .qcp-profile-effect,html body :is(#modalBox.profile,#qcLiveCard) .cl-animhost{position:absolute!important;inset:0!important;z-index:1!important;pointer-events:none!important;overflow:hidden!important;border-radius:inherit}
 /* Every piece of profile text + widget follows the theme (inline colours included) */
-html body #modalBox.profile .qcp-name,
-html body #modalBox.profile .qcp-handle,html body #modalBox.profile .qcp-handle *:not(.qcp-dotmini),
-html body #modalBox.profile .qcp-status,html body #modalBox.profile .qcp-sec,html body #modalBox.profile .qcp-sec *,
-html body #modalBox.profile .qcp-joined,html body #modalBox.profile .qcp-joined *,
-html body #modalBox.profile .role-pill,html body #modalBox.profile .cl-bpill,html body #modalBox.profile .qcp-sep{color:var(--profile-text,#fff)!important;text-shadow:none!important}
-html body #modalBox.profile .qcp-name{text-shadow:none!important}
-html body #modalBox.profile .qcp-lbl{color:var(--profile-muted,rgba(255,255,255,.72))!important}
-html body #modalBox.profile .qcp-sec,html body #modalBox.profile .qcp-status{background:var(--profile-tint,rgba(255,255,255,.08))!important;border-color:var(--profile-line,rgba(255,255,255,.28))!important}
-html body #modalBox.profile .qcp-status{border-left-color:var(--profile-text,#fff)!important}
-html body #modalBox.profile .role-pill,html body #modalBox.profile .cl-bpill{background:var(--profile-tint,rgba(255,255,255,.1))!important;border:1px solid var(--profile-line,rgba(255,255,255,.3))!important;box-shadow:none!important}
+html body :is(#modalBox.profile,#qcLiveCard) .qcp-name,
+html body :is(#modalBox.profile,#qcLiveCard) .qcp-handle,html body :is(#modalBox.profile,#qcLiveCard) .qcp-handle *:not(.qcp-dotmini),
+html body :is(#modalBox.profile,#qcLiveCard) .qcp-status,html body :is(#modalBox.profile,#qcLiveCard) .qcp-sec,html body :is(#modalBox.profile,#qcLiveCard) .qcp-sec *,
+html body :is(#modalBox.profile,#qcLiveCard) .qcp-joined,html body :is(#modalBox.profile,#qcLiveCard) .qcp-joined *,
+html body :is(#modalBox.profile,#qcLiveCard) .role-pill,html body :is(#modalBox.profile,#qcLiveCard) .cl-bpill,html body :is(#modalBox.profile,#qcLiveCard) .qcp-sep{color:var(--profile-text,#fff)!important;text-shadow:none!important}
+html body :is(#modalBox.profile,#qcLiveCard) .qcp-name{text-shadow:none!important}
+html body :is(#modalBox.profile,#qcLiveCard) .qcp-lbl{color:var(--profile-muted,rgba(255,255,255,.72))!important}
+html body :is(#modalBox.profile,#qcLiveCard) .qcp-sec,html body :is(#modalBox.profile,#qcLiveCard) .qcp-status{background:var(--profile-tint,rgba(255,255,255,.08))!important;border-color:var(--profile-line,rgba(255,255,255,.28))!important}
+html body :is(#modalBox.profile,#qcLiveCard) .qcp-status{border-left-color:var(--profile-text,#fff)!important}
+html body :is(#modalBox.profile,#qcLiveCard) .role-pill,html body :is(#modalBox.profile,#qcLiveCard) .cl-bpill{background:var(--profile-tint,rgba(255,255,255,.1))!important;border:1px solid var(--profile-line,rgba(255,255,255,.3))!important;box-shadow:none!important}
 /* Avatar ring + status dot use the surface colour, not a fixed dark green */
-html body #modalBox.profile .qcp-av{box-shadow:0 0 0 4px var(--profile-surface,#102018)!important}
-html body #modalBox.profile .qcp-dot{box-shadow:0 0 0 3px var(--profile-surface,#102018)!important;border:0!important}
+html body :is(#modalBox.profile,#qcLiveCard) .qcp-av{box-shadow:0 0 0 4px var(--profile-surface,#102018)!important}
+html body :is(#modalBox.profile,#qcLiveCard) .qcp-dot{box-shadow:0 0 0 3px var(--profile-surface,#102018)!important;border:0!important}
 /* Footer lives on the same surface; buttons are readable on any theme */
-html body #modalBox.profile .modal-footer{background:transparent!important;margin:0!important;padding:12px 16px 14px!important;border-top:1px solid var(--profile-line,rgba(255,255,255,.18))!important;position:relative;z-index:3;flex:none}
-html body #modalBox.profile .modal-footer button{background:transparent!important;color:var(--profile-text,#fff)!important;border:1px solid var(--profile-line,rgba(255,255,255,.3))!important;box-shadow:none!important;text-shadow:none!important}
-html body #modalBox.profile .modal-footer button:hover{background:var(--profile-tint,rgba(255,255,255,.1))!important}
-html body #modalBox.profile .modal-footer .btn-accent-solid{background:var(--cl-btn-primary)!important;color:var(--cl-btn-primary-text)!important;border-color:var(--cl-btn-primary-border)!important}
-html body #modalBox.profile .modal-footer .btn-accent-solid:hover{background:var(--cl-btn-primary-hover)!important}
-html body #modalBox.profile .modal-footer .btn-danger{background:var(--cl-btn-danger)!important;color:#fff!important;border-color:var(--cl-btn-danger)!important}
+html body :is(#modalBox.profile,#qcLiveCard) .modal-footer{background:transparent!important;margin:0!important;padding:12px 16px 14px!important;border-top:1px solid var(--profile-line,rgba(255,255,255,.18))!important;position:relative;z-index:3;flex:none}
+html body :is(#modalBox.profile,#qcLiveCard) .modal-footer button{background:transparent!important;color:var(--profile-text,#fff)!important;border:1px solid var(--profile-line,rgba(255,255,255,.3))!important;box-shadow:none!important;text-shadow:none!important}
+html body :is(#modalBox.profile,#qcLiveCard) .modal-footer button:hover{background:var(--profile-tint,rgba(255,255,255,.1))!important}
+html body :is(#modalBox.profile,#qcLiveCard) .modal-footer .btn-accent-solid{background:var(--cl-btn-primary)!important;color:var(--cl-btn-primary-text)!important;border-color:var(--cl-btn-primary-border)!important}
+html body :is(#modalBox.profile,#qcLiveCard) .modal-footer .btn-accent-solid:hover{background:var(--cl-btn-primary-hover)!important}
+html body :is(#modalBox.profile,#qcLiveCard) .modal-footer .btn-danger{background:var(--cl-btn-danger)!important;color:#fff!important;border-color:var(--cl-btn-danger)!important}
 
 /* ---- 3. Avatar decoration overlay: ONE contract everywhere ----------------
    Centred on the avatar, 120% of its size, never clipped, never clickable.
@@ -24579,10 +24652,10 @@ html body #modalBox .qcp-avwrap,html body .msg-av,html body .mem-av-inner,html b
 .cl-dring>.cl-neonring{display:block}
 .qcp-avwrap>.qcp-dot{z-index:31!important}
 /* The avatar (picture, initials or wrapper) always fills its circle. */
-html body #modalBox.profile .qcp-av>:not(style),html body #modalBox.profile .qcp-av>span[class^="av-dec-"]>*{width:100%!important;height:100%!important}
+html body :is(#modalBox.profile,#qcLiveCard) .qcp-av>:not(style),html body :is(#modalBox.profile,#qcLiveCard) .qcp-av>span[class^="av-dec-"]>*{width:100%!important;height:100%!important}
 /* Decorated avatars must not cut off the decoration (chat, member list, bottom bar). */
 :is(.msg-av,.mem-av,.mem-av-inner,#meAv,#dmMeAv):has(.cl-deco):not(#_a):not(#_b){overflow:visible!important;clip-path:none!important;contain:none!important}
-.cl-deco:not(#_a):not(#_b):not(#_c){overflow:visible!important;border-radius:0!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important}
+.cl-deco:not(#_a):not(#_b):not(#_c){position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;z-index:30!important;overflow:visible!important;border-radius:0!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important}
 /* Banners saved by the old cropper have a black row baked in along the bottom: trim it. */
 .qcp-banner:not(#_a):not(#_b):not(#_c){clip-path:inset(0 0 3px 0);margin-bottom:-3px!important}
 </style>
@@ -24622,7 +24695,7 @@ html body #modalBox.profile .qcp-av>:not(style),html body #modalBox.profile .qcp
   };
   window.clApplyProfileTheme=function(card,theme,bgUrl){
     if(!card)return;
-    var shell=card.closest('.modal-box.profile')||card.closest('#modalBox')||card.parentElement;
+    var shell=card.closest('[data-pvshell]')||card.closest('.modal-box.profile')||card.closest('#modalBox')||card.parentElement;
     var t=compute(theme,bgUrl);
     if(shell){
       shell.style.setProperty('background',t.surface);
@@ -24650,7 +24723,6 @@ html body #modalBox.profile .qcp-av>:not(style),html body #modalBox.profile .qcp
    ====================================================================== */
 (function () {
   'use strict';
-  const BADGE_KEEPERS = ['smokedcranberries', 'treehouse'];
   const DAY = 86400000;
   const ROLES_ = [
     { rank: 5, key: 'founder', name: 'Founder', col: '#fbbf24', max: Infinity, can: ['Full control of Clover', 'Gives any badge or role', 'Permanent bans and timeouts with no cap', 'Lockdown for any length', 'Protected from removal'] },
@@ -24670,20 +24742,23 @@ html body #modalBox.profile .qcp-av>:not(style),html body #modalBox.profile .qcp
   /* ---------- who am I ---------- */
   let myRank = 0, canBadges = false;
   async function rankOf(u) {
-    if (low(u) === low(OWNER)) return 5;
+    if (window.qcIsCoreName(u)) return 5;
     const [r, b] = await Promise.all([tryGet('staffRoster/' + u), tryGet('userBadges/' + u)]);
     if (r) return ({ head: 4, admin: 3, moderator: 2 })[r.role] || 1;
     return b && (b.staff || b.dev) ? 1 : 0;
   }
   async function loadAccess() {
-    myRank = isPlatformOwner() ? 5 : Math.min(4, await rankOf(me.username));
-    canBadges = isPlatformOwner();
-    if (!canBadges && me.uid && BADGE_KEEPERS.includes(low(me.username))) {
-      /* the username must really belong to the signed-in account */
-      canBadges = low(await tryGet('uidIndex/' + me.uid)) === low(me.username);
+    myRank = 0; canBadges = false;
+    const core = await window.qcCoreName();           // @Treehouse and @SmokedCranberries
+    if (!core) {
+      const badges = await tryGet('userBadges/' + me.username);
+      if (!(badges && badges.staff)) return false;    // no Staff badge, no dashboard
     }
-    return myRank > 0 || canBadges;
+    myRank = core ? 5 : Math.max(1, Math.min(4, await rankOf(me.username)));
+    canBadges = !!core;
+    return true;
   }
+  const roleName = (u, rank) => low(u) === 'smokedcranberries' ? 'Developer' : roleOf(rank).name;
   const logAction = (action, target, detail) => db.ref('modLog').push({ action, by: me.username, target: target || '', detail: detail || '', at: Date.now() });
   const tell = (u, text, kind) => db.ref('userNotices/' + u).push({ text, kind: kind || 'info', ts: Date.now() }).catch(() => {});
 
@@ -24766,12 +24841,74 @@ html body #modalBox.profile .qcp-av>:not(style),html body #modalBox.profile .qcp
     body.append(bar, list); paint();
   }
 
+  /* ---------- report pages (one per kind) ---------- */
+  function reportTab(id, label, ic, node, kind, sub, only) {
+    return { id, label, ic, min: 1, sub, async render(body, reload) {
+      const all = Object.entries((await get(node)) || {}).map(([k, r]) => ({ k, r: r || {} })).filter(x => !only || only(x.r)).sort((a, b) => (b.r.ts || 0) - (a.r.ts || 0));
+      filtered(body, ['Open', 'Resolved', 'Dismissed', 'All'], 'Open', all, x => ({ resolved: 'Resolved', dismissed: 'Dismissed' })[x.r.status] || 'Open', ({ k, r }) => {
+        const target = r.target || (kind === 'Image' ? r.by : '');
+        const subject = kind === 'Server' ? (r.serverName || r.srvId) : (target ? '@' + target : '');
+        const set = async status => { await db.ref(node + '/' + k).update({ status, handledBy: me.username, handledAt: Date.now() }); await logAction(status + ' a ' + low(kind) + ' report on', target, r.reason || ''); reload(); };
+        const acts = h('div', { class: 'sd-row' }, btn('Resolve', () => set('resolved'), 'on'), btn('Dismiss', () => set('dismissed')),
+          target ? btn(kind === 'Server' ? 'View owner' : 'View profile', () => { close(); showProfile(target); }) : null, target ? btn(kind === 'Server' ? 'Owner account' : 'Open account', () => show('accounts', target)) : null);
+        if (kind === 'Message' && r.srvId && r.channel && r.msgKey && myRank >= 2) acts.append(btn('Delete message', async () => { if (!(await ask('Delete the reported message?', [], 'Delete'))) return; await db.ref(mpath(r.channel, r.srvId) + '/' + r.msgKey).remove(); await logAction('deleted a message by', target, String(r.text || '').slice(0, 200)); await set('resolved'); }, 'danger'));
+        if (kind === 'Server' && r.srvId && myRank >= 2) acts.append(btn('Remove from Discovery', async () => {
+          if (!(await ask('Remove ' + subject + ' from Discovery?', [], 'Remove'))) return;
+          await db.ref('servers/' + r.srvId + '/discoveryHidden').set(true); await db.ref('discovery/' + r.srvId).remove();
+          await logAction('removed a server from Discovery, owned by', target, subject); await set('resolved');
+        }, 'danger'));
+        return card(h('div', { class: 'sd-row between' }, h('strong', {}, kind + ' report' + (subject ? ' · ' + subject : '')), chip((r.status || 'open').toUpperCase())),
+          h('div', { class: 'sd-m' }, (kind === 'Image' ? 'Uploaded by @' : 'Reported by @') + (r.by || '?') + ' · ' + when(r.ts) + (r.ctx ? ' · ' + r.ctx : '')),
+          r.text ? h('blockquote', {}, r.text) : null, r.reason ? h('p', {}, r.reason) : null, acts);
+      });
+    } };
+  }
+
+  /* ---------- art review pages (nothing is public until approved here) ---------- */
+  function artTab(id, label, ic, type) {
+    return { id, label, ic, min: 1, sub: 'Member submissions. Nothing appears for other people until it is approved.', async render(body, reload) {
+      const all = Object.values((await get('cosmeticSubmissions')) || {}).filter(s => s && s.type === type).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      const names = { pending: 'Pending', approved: 'Approved', declined: 'Declined', removed: 'Removed' };
+      filtered(body, ['Pending', 'Approved', 'Declined', 'Removed', 'All'], 'Pending', all, s => names[s.status] || 'Pending', s => {
+        const pv = h('div', {}, h('div', { class: 'sd-m' }, 'Loading preview…'));
+        window.qcCosmeticPreview(s).then(el => pv.replaceChildren(el)).catch(() => pv.replaceChildren(empty('No preview')));
+        const decide = async (status, reason) => {
+          await window.qcDecideCosmetic(s, status, reason);
+          const now = await tryGet('cosmeticSubmissions/' + s.id + '/status');
+          if (now === status) await logAction(status + ' the ' + label.toLowerCase().replace(/s$/, '') + ' "' + s.name + '" by', s.by, reason);
+          reload();
+        };
+        const acts = h('div', { class: 'sd-row' });
+        if ((s.status || 'pending') === 'pending') acts.append(
+          btn('Approve and publish', async () => { const v = await ask('Publish "' + s.name + '" for everyone?', [{ key: 'n', label: 'Message to the creator (optional)' }], 'Approve'); if (v) await decide('approved', v.n); }, 'on'),
+          btn('Decline', async () => { const v = await ask('Decline "' + s.name + '"', [{ key: 'n', label: 'Reason (the creator will see it)' }], 'Decline'); if (v) await decide('declined', v.n || 'Did not meet the rules'); }, 'danger'));
+        else if (s.status === 'approved') acts.append(btn('Remove from library', async () => { if (await ask('Remove "' + s.name + '" for everyone?', [], 'Remove')) await decide('removed', 'Removed by staff'); }, 'danger'));
+        return card(h('div', { class: 'sd-row between' }, h('strong', {}, s.name || 'Untitled'), chip((s.status || 'pending').toUpperCase())),
+          h('div', { class: 'sd-m' }, 'By @' + s.by + ' · ' + when(s.ts) + (s.reviewedBy ? ' · reviewed by @' + s.reviewedBy : '')), pv, s.reason ? h('p', {}, s.reason) : null, acts);
+      });
+    } };
+  }
+
   /* ---------- tabs ---------- */
+  const GROUPS = [['General', ['overview']], ['Reports', ['rep-msg', 'rep-user', 'rep-server', 'rep-media', 'bugs']],
+    ['Art approval', ['art-deco', 'art-banner', 'art-effect']], ['Moderation', ['accounts', 'log', 'lockdown']],
+    ['Community', ['sugg', 'announce']], ['Team & access', ['roles', 'badges']]];
+  async function paintCounts() {
+    const [mr, ur, mf, bugs, subs, sugg] = await Promise.all([tryGet('messageReports'), tryGet('userReports'), tryGet('mediaFlags'), loadBugs(), tryGet('cosmeticSubmissions'), tryGet('suggestions')]);
+    const art = t => Object.values(subs || {}).filter(s => s && s.type === t && (s.status || 'pending') === 'pending').length;
+    const n = { 'rep-msg': openRows(mr).length, 'rep-user': openRows(ur).filter(([, r]) => r.kind !== 'server').length, 'rep-server': openRows(ur).filter(([, r]) => r.kind === 'server').length,
+      'rep-media': openRows(mf).length, bugs: bugs.filter(b => bugState(b.r) === 'New').length, 'art-deco': art('decoration'), 'art-banner': art('nameBanner'), 'art-effect': art('animation'),
+      sugg: Object.values(sugg || {}).filter(x => x && (x.status || 'pending') === 'pending').length };
+    if (root) root.querySelectorAll('.sd-nav button').forEach(b => { const old = b.querySelector('.sd-count'); if (old) old.remove(); if (n[b.dataset.t]) b.append(h('span', { class: 'sd-count' }, n[b.dataset.t])); });
+  }
   const TABS = [
+    artTab('art-deco', 'Avatar Decorations', 'fa-circle-notch', 'decoration'),
+    artTab('art-banner', 'Name Banners', 'fa-bars-staggered', 'nameBanner'),
+    artTab('art-effect', 'Profile Effects', 'fa-wand-magic-sparkles', 'animation'),
     { id: 'overview', label: 'Overview', ic: 'fa-table-cells-large', min: 1, sub: 'Clover at a glance. Counts update every time you open this page.', async render(body) {
       const [acc, roster, banned, servers, bugs, mr, ur] = await Promise.all([loadAccounts(), tryGet('staffRoster'), tryGet('bannedAccounts'), tryGet('servers'), loadBugs(), tryGet('messageReports'), tryGet('userReports')]);
       const stats = [[acc.length, 'Accounts'], [new Set([OWNER, ...Object.keys(roster || {})].map(low)).size, 'Staff'], [Object.values(banned || {}).filter(active).length, 'Banned'],
-        [Object.keys(servers || {}).length, 'Servers'], [bugs.length, 'Bug reports'], [bugs.filter(b => bugState(b.r) === 'New').length + openRows(mr).length + openRows(ur).length, 'New reports']];
+        [Object.keys(servers || {}).length, 'Servers'], [bugs.length, 'Bug reports'], [Object.values((await tryGet('cosmeticSubmissions')) || {}).filter(s => s && s.status === 'pending').length, 'Art to review'], [bugs.filter(b => bugState(b.r) === 'New').length + openRows(mr).length + openRows(ur).length, 'New reports']];
       body.append(h('div', { class: 'sd-stats' }, stats.map(([n, l]) => card(h('b', {}, n), h('span', {}, l)))));
     } },
     { id: 'lockdown', label: 'Lockdown', ic: 'fa-lock', min: 4, sub: 'Covers the screen for everyone except staff and says why. Nobody else can send messages until it ends.', async render(body, reload) {
@@ -24792,7 +24929,7 @@ html body #modalBox.profile .qcp-av>:not(style),html body #modalBox.profile .qcp
     { id: 'roles', label: 'Roles & mod power', ic: 'fa-shield-halved', min: 1, sub: 'What each role can do. Limits are the longest a role can time out or ban someone.', async render(body, reload) {
       const roster = (await tryGet('staffRoster')) || {};
       ROLES_.forEach(r => body.append(card(
-        h('div', { class: 'sd-row' }, h('strong', {}, r.name), chip('Rank ' + r.rank, r.col), r.rank === myRank ? chip('YOU', '#fff') : null),
+        h('div', { class: 'sd-row' }, h('strong', {}, r.name), chip('Rank ' + r.rank, r.col), r.rank === myRank && roleName(me.username, myRank) === r.name ? chip('YOU', '#fff') : null),
         h('ul', {}, r.can.map(c => h('li', {}, c))))));
       if (myRank < 5) return;
       body.append(h('h3', {}, 'Staff team'));
@@ -24809,15 +24946,15 @@ html body #modalBox.profile .qcp-av>:not(style),html body #modalBox.profile .qcp
       body.append(btn('Add or change a staff member', async () => {
         const v = await ask('Set a role', [{ key: 'u', label: 'Username (exact capitals)' }, { key: 'r', label: 'Role', type: 'select', options: ROLES_.filter(r => r.rank && r.rank < 5).map(r => [r.key, r.name]) }]);
         if (!v || !v.u) return;
-        if (/[.#$\[\]\/]/.test(v.u) || !(await tryGet('users/' + v.u + '/uid'))) return toast('No account with that username', 'error');
-        await setRole(v.u, v.r); reload();
+        const found = await window.qcFindUser(v.u); if (!found) return toast('No account with that username', 'error');
+        await setRole(found, v.r); reload();
       }, 'on'));
       Object.entries(roster).forEach(([u, r]) => body.append(card(h('div', { class: 'sd-row between' }, h('span', {}, '@' + u + ' · ' + (r.role || 'staff')),
         btn('Remove', async () => { if (await ask('Remove @' + u + ' from staff?', [])) { await setRole(u, 'member'); reload(); } }, 'danger')))));
     } },
     { id: 'accounts', label: 'Accounts', ic: 'fa-users', min: 1, sub: 'Warn, time out, ban or leave a note. Every action lands in the moderation log.', async render(body, reload, query) {
       const [acc, roster, banned, timeouts, badges] = await Promise.all([loadAccounts(), tryGet('staffRoster'), tryGet('bannedAccounts'), tryGet('platformTimeouts'), tryGet('userBadges')]);
-      const rankLocal = u => { if (low(u) === low(OWNER)) return 5; const r = (roster || {})[u]; if (r) return ({ head: 4, admin: 3, moderator: 2 })[r.role] || 1; const b = (badges || {})[u]; return b && (b.staff || b.dev) ? 1 : 0; };
+      const rankLocal = u => { if (window.qcIsCoreName(u)) return 5; const r = (roster || {})[u]; if (r) return ({ head: 4, admin: 3, moderator: 2 })[r.role] || 1; const b = (badges || {})[u]; return b && (b.staff || b.dev) ? 1 : 0; };
       const search = h('input', { class: 'sd-in', placeholder: 'Search by name, username or user ID' }); search.value = query || '';
       const list = h('div', {});
       const paint = () => {
@@ -24847,27 +24984,17 @@ html body #modalBox.profile .qcp-av>:not(style),html body #modalBox.profile .qcp
           if (rank === 5) acts.append(chip('PROTECTED'));
           return card(h('div', { class: 'sd-row between' },
             h('div', {}, h('strong', {}, d.displayName || u), h('div', { class: 'sd-m' }, '@' + u + (d.createdAt ? ' · joined ' + new Date(d.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''))),
-            h('div', { class: 'sd-row' }, active(ban) ? chip('Banned', '#ff6b7a') : null, active(to) ? chip('Timed out', '#fbbf24') : null, chip(roleOf(rank).name, roleOf(rank).col))), acts);
+            h('div', { class: 'sd-row' }, active(ban) ? chip('Banned', '#ff6b7a') : null, active(to) ? chip('Timed out', '#fbbf24') : null, chip(roleName(u, rank), roleOf(rank).col))), acts);
         }) : [empty('No accounts match.')]));
         if (hits.length > 50) list.append(empty('Showing 50 of ' + hits.length + '. Search to narrow it down.'));
       };
       let t; search.oninput = () => { clearTimeout(t); t = setTimeout(paint, 200); };
       body.append(search, list); paint();
     } },
-    { id: 'reports', label: 'Reports', ic: 'fa-flag', min: 1, sub: 'Message reports, profile reports and automatically flagged images.', async render(body, reload) {
-      const nodes = [['messageReports', 'Message'], ['userReports', 'Profile'], ['mediaFlags', 'Image']];
-      const data = await Promise.all(nodes.map(([n]) => tryGet(n)));
-      const all = nodes.flatMap(([node, kind], i) => Object.entries(data[i] || {}).map(([k, r]) => ({ node, kind, k, r: r || {} }))).sort((a, b) => (b.r.ts || 0) - (a.r.ts || 0));
-      filtered(body, ['Open', 'Resolved', 'Dismissed', 'All'], 'Open', all, x => ({ resolved: 'Resolved', dismissed: 'Dismissed' })[x.r.status] || 'Open', ({ node, kind, k, r }) => {
-        const target = r.target || (kind === 'Image' ? r.by : '');
-        const set = async status => { await db.ref(node + '/' + k).update({ status, handledBy: me.username, handledAt: Date.now() }); await logAction(status + ' a ' + low(kind) + ' report on', target, r.reason || ''); reload(); };
-        const acts = h('div', { class: 'sd-row' }, btn('Resolve', () => set('resolved'), 'on'), btn('Dismiss', () => set('dismissed')), target ? btn('View profile', () => { close(); showProfile(target); }) : null, target ? btn('Open account', () => show('accounts', target)) : null);
-        if (kind === 'Message' && r.srvId && r.channel && r.msgKey && myRank >= 2) acts.append(btn('Delete message', async () => { if (!(await ask('Delete the reported message?', [], 'Delete'))) return; await db.ref(mpath(r.channel, r.srvId) + '/' + r.msgKey).remove(); await logAction('deleted a message by', target, String(r.text || '').slice(0, 200)); await set('resolved'); }, 'danger'));
-        return card(h('div', { class: 'sd-row between' }, h('strong', {}, kind + ' report' + (target ? ' · @' + target : '')), chip((r.status || 'open').toUpperCase())),
-          h('div', { class: 'sd-m' }, (kind === 'Image' ? 'Uploaded by @' : 'Reported by @') + (r.by || '?') + ' · ' + when(r.ts) + (r.ctx ? ' · ' + r.ctx : '')),
-          r.text ? h('blockquote', {}, r.text) : null, r.reason ? h('p', {}, r.reason) : null, acts);
-      });
-    } },
+    reportTab('rep-msg', 'Message reports', 'fa-comment-dots', 'messageReports', 'Message', 'Messages members have flagged.'),
+    reportTab('rep-user', 'Profile reports', 'fa-user-slash', 'userReports', 'Profile', 'Accounts members have flagged.', r => r.kind !== 'server'),
+    reportTab('rep-server', 'Server reports', 'fa-server', 'userReports', 'Server', 'Servers members have flagged.', r => r.kind === 'server'),
+    reportTab('rep-media', 'Flagged images', 'fa-image', 'mediaFlags', 'Image', 'Uploads the automatic filter flagged for a human to check.'),
     { id: 'bugs', label: 'Bug reports', ic: 'fa-bug', min: 1, sub: 'Everything members sent from the bug form. Move it along and leave a note the reporter can read.', async render(body, reload) {
       const bugs = await loadBugs();
       filtered(body, ['All', 'New', 'Checking', 'Fixed', 'Not a bug'], 'All', bugs, x => bugState(x.r), ({ r, path }) => {
@@ -24904,14 +25031,15 @@ html body #modalBox.profile .qcp-av>:not(style),html body #modalBox.profile .qcp
       body.append(text, h('div', { class: 'sd-row' }, btn('Post announcement', async () => { const t = text.value.trim(); if (!t) return toast('Write something first', 'error'); await db.ref('config/announcement').set({ text: t, by: me.username, at: Date.now() }); await logAction('posted an announcement', '', t); reload(); }, 'on'),
         a ? btn('Remove', async () => { await db.ref('config/announcement').remove(); await logAction('removed the announcement'); reload(); }, 'danger') : null));
     } },
-    { id: 'badges', label: 'Badges', ic: 'fa-award', badges: true, sub: 'Give or remove badges. Only @Smokedcranberries and @Treehouse can open this.', async render(body) {
+    { id: 'badges', label: 'Badges', ic: 'fa-award', badges: true, sub: 'Give or remove badges. Only @SmokedCranberries and @Treehouse can open this.', async render(body) {
       const catalogue = window.QC_BADGES || {};
       const user = h('input', { class: 'sd-in', placeholder: 'Username (exact capitals)' }), out = h('div', {});
       const load = async () => {
-        const u = user.value.trim().replace(/^@/, '');
-        if (!u || /[.#$\[\]\/]/.test(u) || !(await tryGet('users/' + u + '/uid'))) return toast('No account with that username', 'error');
+        let u = user.value.trim().replace(/^@/, '');
+        const found = await window.qcFindUser(u); if (!found) return toast('No account with that username', 'error');
+        u = found; user.value = found;
         const have = (await tryGet('userBadges/' + u)) || {};
-        out.replaceChildren(h('h3', {}, '@' + u), h('div', { class: 'sd-badges' }, Object.entries(catalogue).map(([id, b]) => btn(
+        out.replaceChildren(h('h3', {}, '@' + u), h('div', { class: 'sd-badges' }, Object.entries(catalogue).filter(([id]) => id !== 'founder').map(([id, b]) => btn(
           [b.icon ? h('img', { src: b.icon, alt: '' }) : h('span', {}, b.emoji), h('span', {}, b.name), h('small', {}, have[id] ? 'Remove' : 'Give')],
           async () => {
             if (have[id]) { if (!(await ask('Remove ' + b.name + ' from @' + u + '?', [], 'Remove'))) return; await window.qcRevokeBadge(u, id); await logAction('removed the ' + b.name + ' badge from', u); }
@@ -24942,7 +25070,7 @@ html body #modalBox.profile .qcp-av>:not(style),html body #modalBox.profile .qcp
     main.replaceChildren(h('h2', {}, t.label), h('p', { class: 'sd-m' }, t.sub), empty('Loading…'));
     try { await t.render(body, a => show(id, a), arg); }
     catch (e) { body.replaceChildren(empty('Could not load: ' + (e.message || e.code || e) + '. Your database rules may be blocking this.')); }
-    if (mine === seq && root) main.lastChild.replaceWith(body);
+    if (mine === seq && root) { main.lastChild.replaceWith(body); paintCounts(); }
   }
   async function open(start) {
     if (!(await loadAccess())) return toast('This page is for Clover staff', 'error');
@@ -24954,12 +25082,13 @@ html body #modalBox.profile .qcp-av>:not(style),html body #modalBox.profile .qcp
         h('div', { class: 'sd-row between' }, btn([icon('fa-arrow-left'), ' Back to Clover'], close, 'link'),
           h('div', { class: 'sd-row' }, isPlatformOwner() && oldAdmin ? btn([icon('fa-palette'), ' Art & server tools'], () => { close(); oldAdmin(); }, 'link') : null,
             btn([icon('fa-gear'), ' Settings'], () => { close(); doSettings(); }, 'link'))),
-        h('h1', {}, 'Staff'), h('div', { class: 'sd-m' }, 'Signed in as ' + (me.displayName || me.username) + ' · ' + (myRank ? roleOf(myRank).name : 'Badge manager')),
+        h('h1', {}, 'Staff'), h('div', { class: 'sd-m' }, 'Signed in as ' + (me.displayName || me.username) + ' · ' + roleName(me.username, myRank) + (canBadges ? ' · full access' : '')),
         h('div', { class: 'sd-grid' },
-          h('nav', { class: 'sd-nav sd-card' }, tabs.map(t => h('button', { type: 'button', 'data-t': t.id, onclick: () => show(t.id) }, icon(t.ic), t.label))),
+          h('nav', { class: 'sd-nav sd-card' }, GROUPS.flatMap(([title, ids]) => { const mine = ids.map(id => tabs.find(t => t.id === id)).filter(Boolean); return mine.length ? [h('div', { class: 'sd-group' }, title), ...mine.map(t => h('button', { type: 'button', 'data-t': t.id, onclick: () => show(t.id) }, icon(t.ic), t.label))] : []; })),
           h('section', { class: 'sd-main sd-card' }))));
     document.body.append(root);
-    show(typeof start === 'string' ? start : tabs[0].id);
+    show(typeof start === 'string' ? start : 'overview');
+    paintCounts();
   }
   const oldAdmin = window.qcShowAdminPanel;
   window.qcStaffPanel = () => open();
@@ -25020,6 +25149,8 @@ html body #modalBox.profile .qcp-av>:not(style),html body #modalBox.profile .qcp
 #sdRoot .sd-nav{padding:6px;display:flex;flex-direction:column;gap:2px}
 #sdRoot .sd-nav button{display:flex;gap:10px;align-items:center;background:none;border:0;border-radius:8px;color:#8fb59c;padding:10px;font:inherit;cursor:pointer;text-align:left;white-space:nowrap}
 #sdRoot .sd-nav button i{width:16px;text-align:center}
+#sdRoot .sd-group{font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#5f7d6a;padding:12px 10px 4px;white-space:nowrap}
+#sdRoot .sd-count{margin-left:auto;background:#ed4245;color:#fff;border-radius:999px;font-size:10px;font-weight:700;padding:1px 7px}
 #sdRoot .sd-nav button:hover{color:#fff}#sdRoot .sd-nav button.on{background:rgba(34,197,94,.16);color:#fff;font-weight:700}
 #sdRoot .sd-m,#sdLock .sd-m{color:#7ca88b;font-size:12px;margin-bottom:6px}
 #sdRoot .sd-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}#sdRoot .between{justify-content:space-between}
@@ -25043,8 +25174,331 @@ html body #modalBox.profile .qcp-av>:not(style),html body #modalBox.profile .qcp
 #sdRoot .sd-dlg{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px;z-index:2}#sdRoot .sd-dlg>.sd-card{width:min(420px,100%);padding:18px}
 #sdLock{position:fixed;inset:0;z-index:100001;background:rgba(3,10,6,.97);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}#sdLock>div{max-width:420px;padding:28px}#sdLock i{font-size:34px;color:#22c55e}
 #sdNews{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:8000;width:min(640px,calc(100vw - 20px));box-sizing:border-box;display:flex;gap:10px;align-items:center;background:#0d2014;border:1px solid #22c55e;border-radius:12px;color:#fff;padding:10px 14px;font-size:13px}#sdNews span{flex:1;overflow-wrap:anywhere}
-@media(max-width:700px){#sdRoot .sd-grid{grid-template-columns:minmax(0,1fr)}#sdRoot .sd-nav{flex-direction:row;overflow-x:auto}#sdRoot .sd-stats{grid-template-columns:repeat(2,1fr)}#sdRoot ul{columns:1}}
+@media(max-width:700px){#sdRoot .sd-grid{grid-template-columns:minmax(0,1fr)}#sdRoot .sd-nav{flex-direction:row;overflow-x:auto;align-items:center}#sdRoot .sd-stats{grid-template-columns:repeat(2,1fr)}#sdRoot ul{columns:1}}
 `));
+})();
+</script>
+<script id="clover-v8-fixes">
+/* Clover v8: join verification, Official badge gating, live profile preview */
+(function () {
+  'use strict';
+  const read = async p => { try { return (await db.ref(p).once('value')).val(); } catch (e) { return null; } };
+
+  /* ---------- Verification levels ---------- */
+  async function verifyError(level) {
+    if (!level || level === 'none' || isPlatformOwner()) return '';
+    if (level === 'low') {
+      const email = String((await read('users/' + me.username + '/email')) || '').trim().toLowerCase();
+      const real = email && email !== String(uToEmail(me.username)).toLowerCase();
+      const u = auth.currentUser;
+      const google = u && (u.providerData || []).some(p => p.providerId === 'google.com');
+      return real || google ? '' : 'This server needs an email on your account (Verification: Low)';
+    }
+    const need = level === 'high' ? 86400000 : 300000;
+    const created = Number(await read('users/' + me.username + '/createdAt')) || 0;
+    if (created && Date.now() - created >= need) return '';
+    return level === 'high' ? 'Your account must be at least 24 hours old for this server' : 'Your account must be at least 5 minutes old for this server';
+  }
+  window.qcVerifyJoin = (srvId, data) => verifyError(data && data.verificationLevel);
+  // Existing members are checked when they send; owners and anyone holding a role are exempt.
+  window.qcVerifySend = async () => {
+    if (!srvData || !G.srvId) return '';
+    const m = (srvData.members || {})[me.username] || {};
+    const custom = m.customRoles && Object.keys(m.customRoles).length;
+    if (srvData.owner === me.username || ['owner', 'admin', 'moderator'].includes(m.role) || custom) return '';
+    return verifyError(srvData.verificationLevel);
+  };
+
+  /* ---------- Official checkmarks need a Staff-badged server owner ---------- */
+  const staffCache = {};
+  window.qcOwnerIsStaff = async owner => {
+    if (!owner) return false;
+    if (window.qcIsCoreName(owner)) return true;
+    const hit = staffCache[owner];
+    if (hit && Date.now() - hit.at < 60000) return hit.ok;
+    const b = (await read('userBadges/' + owner)) || {};
+    const ok = !!(b.staff || b.dev);
+    staffCache[owner] = { ok, at: Date.now() };
+    return ok;
+  };
+  window.qcServerMayBeOfficial = async srvId => srvId === QS_ID || window.qcOwnerIsStaff(await read('servers/' + srvId + '/owner'));
+  window.qcPaintOfficial = async function () {
+    const el = document.getElementById('srvHdCheck');
+    if (!el) return;
+    const id = G.srvId;
+    const ok = !!(srvData && srvData.official) && (await window.qcServerMayBeOfficial(id));
+    if (G.srvId === id) el.style.display = ok ? '' : 'none';
+  };
+
+  /* ---------- Profile preview: the same card everyone else sees ---------- */
+  let seq = 0, timer = null;
+  function typed() {
+    const out = {};
+    [['setDN', 'displayName'], ['setCustomStatus', 'customStatus'], ['setAbout', 'aboutMe'], ['setPronouns', 'pronouns']].forEach(([id, key]) => {
+      const el = document.getElementById(id);
+      if (el) out[key] = el.value.trim();
+    });
+    return out;
+  }
+  function fit() {
+    const host = document.getElementById('qcLiveCard');
+    const card = host && host.firstElementChild;
+    if (!card || !host.parentElement) return;
+    const room = Math.min(host.parentElement.clientWidth - 28, 420);
+    if (room > 0) card.style.zoom = Math.min(1, room / 420);
+  }
+  function render() {
+    const host = document.getElementById('qcLiveCard');
+    if (!host || !me || !me.username) return;
+    const my = ++seq, data = typed();
+    window.qcRenderProfileCard(me.username, {
+      data,
+      render: opts => {
+        if (my !== seq || !host.isConnected) return;
+        const shell = document.createElement('div');
+        shell.setAttribute('data-pvshell', '');
+        shell.className = 'cl-pvshell';
+        shell.style.cssText = opts.boxStyle || '';
+        shell.innerHTML = opts.html;
+        // build off-screen, then swap, so typing does not make the card flash
+        shell.classList.add('cl-pv-loading');
+        host.appendChild(shell);
+        const card = shell.querySelector('.qcp-card');
+        const swap = () => {
+          if (my !== seq) { shell.remove(); return; }
+          [...host.children].forEach(c => { if (c !== shell) c.remove(); });
+          shell.classList.remove('cl-pv-loading');
+          fit();
+        };
+        fit();
+        Promise.resolve(window.qcDecorateCard(card, me.username, data)).then(swap, swap);
+      }
+    });
+  }
+  window.qcSyncProfileCard = function () {
+    clearTimeout(timer);
+    timer = setTimeout(render, 150);
+  };
+  window.addEventListener('resize', fit);
+  // cosmetics picked on other screens reach publicProfiles through a listener: redraw then too
+  let watched = '';
+  setInterval(() => {
+    if (!document.getElementById('qcLiveCard') || typeof me === 'undefined' || !me.username || watched === me.username) return;
+    watched = me.username;
+    db.ref('publicProfiles/' + me.username).on('value', () => { if (document.getElementById('qcLiveCard')) window.qcSyncProfileCard(); });
+  }, 1000);
+
+  const css = document.createElement('style');
+  css.textContent = `
+    #qcLiveCard{width:100%;position:relative;display:flex;justify-content:center;flex:none}
+    #qcLiveCard>.cl-pvshell{width:420px;flex:none;border-radius:16px;overflow:hidden;position:relative;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+    #qcLiveCard>.cl-pv-loading{position:absolute!important;visibility:hidden;left:0;top:0;pointer-events:none}
+    #qcLiveCard .qcp-card{width:100%!important;max-width:100%!important}
+    #modalBox .settings-body.cl-profile-layout-on .cl-prof-external>#qcLiveCard{max-width:420px!important}`;
+  document.head.appendChild(css);
+  if (document.getElementById('qcLiveCard')) window.qcSyncProfileCard();
+})();
+
+</script>
+<script id="clover-v9-fixes">
+/* Clover v9: user lookup, member role menu, category + @everyone permissions, preloading */
+(function () {
+  'use strict';
+  const read = async p => { try { return (await db.ref(p).once('value')).val(); } catch (e) { return null; } };
+  const low = s => String(s || '').toLowerCase();
+
+  /* users/<name> is private to its owner, so look accounts up in the public records */
+  window.qcFindUser = async name => {
+    const n = String(name || '').trim().replace(/^@/, '');
+    if (!n || /[.#$\[\]\/]/.test(n)) return '';
+    if (await read('publicProfiles/' + n)) return n;
+    for (const path of ['publicProfiles', 'uidIndex']) {
+      const all = (await read(path)) || {};
+      const hit = (path === 'uidIndex' ? Object.values(all) : Object.keys(all)).find(u => low(u) === low(n));
+      if (hit) return hit;
+    }
+    return (await read('usernames/' + low(n))) ? n : '';
+  };
+
+  /* right-click / long-press a name in the member list */
+  document.addEventListener('contextmenu', e => {
+    const row = e.target.closest && e.target.closest('#members .mem-row[data-memname]');
+    if (!row || G.view !== 'server') return;
+    e.preventDefault(); e.stopPropagation();
+    const u = row.dataset.memname;
+    showMemberCtx(e, u);
+  }, true);
+  const _ctx = showMemberCtx;
+  showMemberCtx = function (e, u) {
+    const _items = showCtxItems;
+    showCtxItems = (x, y, items) => {
+      if (hasPerm('manageRoles') || hasPerm('manageServer')) items.splice(1, 0, { label: 'Add / Edit Roles', icon: 'fa-tags', fn: () => showMemberRolePicker(u) });
+      _items(x, y, items);
+    };
+    try { _ctx(e, u); } finally { showCtxItems = _items; }
+  };
+
+  /* apply permission changes to the channel that is open */
+  window.qcRefreshComposer = () => {
+    if (G.view !== 'server' || !G.channel) return;
+    const ch = (srvData.channels || []).find(c => c.id === G.channel);
+    if (!ch) return;
+    if (!chViewAllowed(ch) && !hasPerm('manageChannels')) {
+      const next = srvData.channels.find(c => c.type === 'text' && chViewAllowed(c));
+      if (next) joinCh(next.id);
+      else { _detachChListeners(); G.channel = ''; const f = document.getElementById('msgs'); if (f) f.innerHTML = ''; }
+      return;
+    }
+    const inp = document.getElementById('msgInput');
+    if (!inp || ['reaction-roles', 'role-suggest'].includes(ch.type)) return;
+    const p = canPostInCh(ch);
+    inp.disabled = !p.ok;
+    if (!p.ok) inp.placeholder = p.reason || 'You can\'t send messages here';
+    else if (/permission|can post|can't/i.test(inp.placeholder)) inp.placeholder = 'Message #' + ch.name;
+  };
+
+  /* ---------- category permissions ---------- */
+  window.qcCategoryPerms = catId => {
+    if (!hasPerm('manageChannels')) { toast('No permission', 'error'); return; }
+    const cat = (srvData.categories || []).find(c => c.id === catId); if (!cat) return;
+    const ow = cat.permOverwrites || {};
+    const targets = [['role:member', '@everyone'], ['role:moderator', 'Moderator'], ['role:officer', 'Officer']]
+      .concat((srvData.customRoles || []).map(r => ['role:' + r.id, r.name]))
+      .concat(Object.keys(ow).filter(k => k.startsWith('user:')).map(k => [k, '@' + k.slice(5)]));
+    const sel = (k, a) => {
+      const v = ow[k] && ow[k][a];
+      return `<label style="flex:1;min-width:80px;font-size:10px;color:var(--muted)">${{ view: 'View', send: 'Send', react: 'React' }[a]}
+        <select class="modal-sel" data-k="${eattr(k)}" data-a="${a}" style="margin:2px 0 0;padding:4px;font-size:11px">
+        <option value="">Default</option><option value="1" ${v === true ? 'selected' : ''}>Allow</option><option value="0" ${v === false ? 'selected' : ''}>Deny</option></select></label>`;
+    };
+    openModal({ wide: true, html: `<div class="modal-title">Permissions for ${esc(cat.name)}</div>
+      <div class="modal-sub">Applies to every channel in this category. A channel's own setting overrides it.</div>
+      <div style="max-height:55vh;overflow-y:auto">${targets.map(([k, label]) => `<div style="border:1px solid rgba(34,197,94,.15);border-radius:8px;padding:8px 10px;margin-bottom:6px">
+        <div style="font-size:12px;font-weight:700;margin-bottom:4px">${esc(label)}</div><div style="display:flex;gap:8px;flex-wrap:wrap">${['view', 'send', 'react'].map(a => sel(k, a)).join('')}</div></div>`).join('')}</div>`,
+      footer: [{ label: 'Save', cls: 'btn-sub', fn: async () => {
+        const out = {};
+        document.querySelectorAll('#modalBox [data-k]').forEach(s => { if (s.value) (out[s.dataset.k] = out[s.dataset.k] || {})[s.dataset.a] = s.value === '1'; });
+        try {
+          await db.ref('servers/' + G.srvId + '/categories/' + catId + '/permOverwrites').set(out);
+          cat.permOverwrites = out; buildSide(); window.qcRefreshComposer(); toast('Category permissions saved', 'success'); closeModal();
+        } catch (e) { toast('Save failed: ' + (e.message || e.code), 'error'); }
+      } }, { label: 'Cancel', cls: 'btn-ghost', fn: closeModal }] });
+  };
+
+  /* ---------- buttons in Server Settings ---------- */
+  const addShields = () => {
+    const add = (sel, attr, open) => document.querySelectorAll(sel).forEach(b => {
+      if (b.dataset.shield) return; b.dataset.shield = '1';
+      const x = document.createElement('button');
+      x.type = 'button'; x.className = 'btn-ghost'; x.title = 'Permissions'; x.style.cssText = 'padding:4px 10px;font-size:11px';
+      x.innerHTML = '<i class="fa-solid fa-shield-halved"></i> Permissions';
+      x.onclick = () => open(b.dataset[attr]);
+      b.parentNode.insertBefore(x, b);
+    });
+    add('#ssCatList [data-rencat]', 'rencat', id => window.qcCategoryPerms(id));
+    add('#ssChList [data-editch]', 'editch', id => editChannel(id, 'perms'));
+  };
+  function everyoneCard() {
+    const panel = document.getElementById('ss-roles');
+    if (!panel || document.getElementById('qcEveryone')) return;
+    const can = hasPerm('manageRoles') || hasPerm('manageServer');
+    const rows = [['viewChannels', 'View Channels'], ['sendMessages', 'Send Messages'], ['addReactions', 'Add Reactions'], ['attachFiles', 'Attach Files']];
+    const box = document.createElement('div'); box.id = 'qcEveryone';
+    box.style.cssText = 'border:1px solid rgba(34,197,94,.2);border-radius:10px;padding:12px;margin-bottom:12px';
+    box.innerHTML = '<div style="font-weight:800;margin-bottom:4px">@everyone permissions</div><div style="font-size:11px;color:var(--muted);margin-bottom:8px">What members can do by default. Categories, channels and roles can allow it again.</div>' +
+      rows.map(([k, l]) => `<div class="perm-row" style="margin:0 0 6px"><span class="perm-lbl">${l}</span><label class="toggle"><input type="checkbox" data-every="${k}" ${(srvData.everyonePerms || {})[k] === false ? '' : 'checked'} ${can ? '' : 'disabled'}/><span class="toggle-slider"></span></label></div>`).join('');
+    panel.insertBefore(box, document.getElementById('ssRolesList'));
+    box.querySelectorAll('[data-every]').forEach(c => c.onchange = async () => {
+      try {
+        await db.ref('servers/' + G.srvId + '/everyonePerms/' + c.dataset.every).set(c.checked);
+        srvData.everyonePerms = Object.assign({}, srvData.everyonePerms, { [c.dataset.every]: c.checked });
+        buildSide(); window.qcRefreshComposer(); toast('Saved', 'success');
+      } catch (e) { c.checked = !c.checked; toast('Save failed: ' + (e.message || e.code), 'error'); }
+    });
+  }
+  const _sss = showServerSettings;
+  showServerSettings = function () {
+    _sss.apply(this, arguments);
+    everyoneCard(); addShields();
+    const box = document.getElementById('modalBox');
+    const mo = new MutationObserver(() => { if (!document.getElementById('ss-ov')) return mo.disconnect(); addShields(); });
+    mo.observe(box, { childList: true, subtree: true });
+  };
+
+})();
+
+</script>
+<script id="clover-core-accounts">
+/* @Treehouse (creator) and @SmokedCranberries. These are app-side checks; the
+   Firebase database rules are what actually protect the data. */
+(function () {
+  'use strict';
+  const CORE = { treehouse: ['founder', 'staff', 'dev'], smokedcranberries: ['dev', 'staff'] };
+  const low = s => String(s || '').toLowerCase();
+  const read = async p => { try { return (await db.ref(p).once('value')).val(); } catch (e) { return null; } };
+  window.qcIsCoreName = u => Object.prototype.hasOwnProperty.call(CORE, low(u));
+
+  /* Which core account is signed in ('' if neither). A matching display name is
+     not enough: the sign-in itself, or all three account records, must agree. */
+  window.qcCoreName = async () => {
+    if (typeof me === 'undefined' || !me.username) return '';
+    if (typeof isPlatformOwner === 'function' && isPlatformOwner()) return 'treehouse';
+    const name = low(me.username);
+    if (!window.qcIsCoreName(name)) return '';
+    const user = typeof auth !== 'undefined' && auth.currentUser;
+    if (user && low(user.email) === uToEmail(name)) return name;
+    if (!me.uid) return '';
+    const [index, byUid] = await Promise.all([read('usernames/' + name), read('uidIndex/' + me.uid)]);
+    return index === me.username && byUid === me.username ? name : '';
+  };
+
+  window.qcCoreBadges = (u, have) => {
+    const own = Object.assign({}, have || {});
+    if (low(u) !== 'treehouse') delete own.founder;
+    const out = {};
+    (CORE[low(u)] || []).forEach(id => { out[id] = own[id] || { note: '' }; });
+    return Object.assign(out, own);
+  };
+
+  window.qcReportServer = async (srvId, name) => {
+    if (!srvId) return;
+    const owner = (await read('servers/' + srvId + '/owner')) || '';
+    if (owner && owner === me.username) return toast("You can't report your own server", 'info');
+    openModal({
+      html: '<div class="modal-title">Report Server</div><div class="modal-sub" id="qcSrvRepName"></div><label class="modal-label">Reason</label><textarea class="modal-inp" id="qcSrvRepReason" rows="4" maxlength="600" placeholder="What is wrong with this server?"></textarea>',
+      footer: [{ label: 'Send Report', cls: 'btn-sub', fn: async () => {
+        const reason = (document.getElementById('qcSrvRepReason').value || '').trim();
+        if (reason.length < 8) return toast('Please describe the issue a little more', 'error');
+        const id = 'sr' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+        try {
+          await db.ref('userReports/' + id).set({ id, kind: 'server', by: me.username, target: owner, srvId, serverName: String(name || srvId), reason, ts: Date.now(), status: 'open' });
+          try { window.qcNotifyStaff('New server report: ' + (name || srvId) + ', ' + reason.slice(0, 120), 'info'); } catch (e) {}
+          toast('Report sent to staff', 'success'); closeModal();
+        } catch (e) { toast('Could not send report: ' + (e.message || e.code), 'error'); }
+      } }, { label: 'Cancel', cls: 'btn-ghost', fn: closeModal }]
+    });
+    document.getElementById('qcSrvRepName').textContent = name || srvId;
+  };
+
+  /* Store the badges (and art-publishing rights) once a core account signs in.
+     The creator's session also sets up the developer account. */
+  let tries = 0;
+  const boot = setInterval(async () => {
+    if (++tries > 60) return clearInterval(boot);
+    if (typeof me === 'undefined' || !me.username || !window.qcGrantBadge) return;
+    clearInterval(boot);
+    const who = await window.qcCoreName();
+    if (!who) return;
+    const give = async u => {
+      for (const id of CORE[low(u)]) { try { await window.qcGrantBadge(u, id, ''); } catch (e) {} }
+      for (const path of ['platformAdmins/' + u, 'staffMembers/' + u]) { try { await db.ref(path).set(true); } catch (e) {} }
+    };
+    await give(me.username);
+    if (who === 'treehouse' && window.qcFindUser) {
+      const dev = await window.qcFindUser('smokedcranberries');
+      if (dev && low(dev) === 'smokedcranberries') await give(dev);
+    }
+  }, 1000);
 })();
 </script>
 </body>
