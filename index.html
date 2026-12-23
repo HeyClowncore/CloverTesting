@@ -10,12 +10,13 @@
     -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover" />
-    <meta name="referrer" content="no-referrer" />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta http-equiv="X-XSS-Protection" content="1; mode=block" />
     <title>Clover</title>
-    <!-- Content-Security-Policy: locks script/style/font/frame origins down to
-         exactly what the app uses, blocks object/embed, and forces HTTPS.
+    <!-- Content-Security-Policy: defense-in-depth only. The host must also send
+         response headers (frame-ancestors, HSTS, X-Frame-Options, etc.). This
+         inline single-file app still requires unsafe-inline; migrate to nonce/SRI
+         and exact Firebase origins for a stronger policy. Blocks object/embed and forces HTTPS.
          'unsafe-inline' script-src is required because the whole app ships as
          one inline bundle; swapping to a nonce/SRI build later tightens this.
          firebaseio.com / firebasedatabase.app are in script-src because the
@@ -23,7 +24,9 @@
          .lp scripts from the database host — blocking them kills the DB
          connection for anyone whose network blocks WebSockets. -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdnjs.cloudflare.com https://*.firebaseio.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.googleapis.com https://www.gstatic.com https://*.cloudfunctions.net; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="referrer" content="no-referrer" />
+    <!-- Meta policy is best-effort; production response headers must be set by the host. -->
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()" />
     <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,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" />
     <link rel="apple-touch-icon" href="data:image/png;base64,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" />
     <link rel="preconnect" href="https://www.gstatic.com" />
@@ -6231,6 +6234,7 @@ function _fetchDeco(u){
   }catch(e){}
 }
 const avHtml=(u,url,sz=36)=>{
+if((u==='CloverOfficial'||u==='Clover')&&window.QC_CLOVER_LOGO)url=window.QC_CLOVER_LOGO;
   if(u&&u!==me.username&&!_decFetched[u])_fetchDeco(u); // lazy per-user fetch
   const col=avatarColor(u);
   const dec=(u&&_avDecCache[u])?_avDecCache[u]:(u===me.username?(me.avatarDecoration||'none'):'none');
@@ -6479,9 +6483,9 @@ async function doAuth(){
       // Fresh registration → drop straight into CloverServer after boot.
       try{localStorage.setItem('qc_enterQS','1');}catch(e){}
       try{localStorage.setItem('qc_session',JSON.stringify({uid:cred.user.uid,username:u}));}catch(e){}
-      // Remember the credentials on this device so the next launch signs in
-      // automatically (see the auto-login hook after onAuthStateChanged).
-      try{localStorage.setItem('qc_autologin',JSON.stringify({email:authEmail,pass:p}));}catch(e){}
+      // Firebase Auth LOCAL persistence remembers the authenticated session.
+      // Never persist raw passwords in localStorage (XSS can read it).
+      try{localStorage.removeItem('qc_autologin');}catch(e){}
     }else{
       // Login flow — resilient to DB wipes:
       //   • Resolve the account: owner email → email index → username index.
@@ -6561,9 +6565,9 @@ async function doAuth(){
       }
       me.username=realU;
       try{localStorage.setItem('qc_session',JSON.stringify({uid:cred.user.uid,username:realU}));}catch(e){}
-      // Remember the credentials on this device so the next launch signs in
-      // automatically (see the auto-login hook after onAuthStateChanged).
-      try{localStorage.setItem('qc_autologin',JSON.stringify({email:_okEmail||uToEmail(realU),pass:p}));}catch(e){}
+      // Firebase Auth LOCAL persistence remembers the authenticated session.
+      // Never persist raw passwords in localStorage (XSS can read it).
+      try{localStorage.removeItem('qc_autologin');}catch(e){}
       try{db.ref('uidIndex/'+cred.user.uid).set(realU);}catch(e){}
     }
     try{window._flushBugQueue&&window._flushBugQueue();}catch(e){}
@@ -7071,7 +7075,7 @@ async function ensureQS(){
       const updates={};
       allRules.forEach(child=>{
         const v=child.val()||{};
-        if(v.uid==='system'||v.username==='Clover'){updates[child.key]=null;}
+        if(v.uid==='system'||v.username==='CloverOfficial'){updates[child.key]=null;}
       });
       if(Object.keys(updates).length){await db.ref(mpath('rules',QS_ID)).update(updates);}
       const now=Date.now();
@@ -7088,7 +7092,7 @@ async function ensureQS(){
       const updates={};
       allAnn.forEach(child=>{
         const v=child.val()||{};
-        if(v.uid==='system'||v.username==='Clover'){updates[child.key]=null;}
+        if(v.uid==='system'||v.username==='CloverOfficial'){updates[child.key]=null;}
       });
       if(Object.keys(updates).length){await db.ref(mpath('announcements',QS_ID)).update(updates);}
       const now=Date.now();
@@ -7610,6 +7614,8 @@ function _dmCanonId(dm){
   if(dm.isGroup)return null;
   const other=_dmParts(dm).find(p=>p!==me.username);
   if(!other)return null;
+if(me.username==='CloverOfficial')return 'clover__'+other;
+if(other==='CloverOfficial')return 'clover__'+me.username;
   return 'dm-'+[me.username,other].slice().sort((a,b)=>a.toLowerCase().localeCompare(b.toLowerCase())).join('-');
 }
 function _dmKey(dm){
@@ -8568,7 +8574,7 @@ function renderDmList(){
           await db.ref('userDms/'+me.username+'/'+dm.id).remove().catch(()=>{});
           toast('Left group','info');
         }});
-        items.push({label:dm.isGroup?'Hide':'Close DM',icon:'fa-xmark',danger:true,fn:async()=>{
+        if(dm.isGroup||otherUser!=='CloverOfficial')items.push({label:dm.isGroup?'Hide':'Close DM',icon:'fa-xmark',danger:true,fn:async()=>{
           // Remove only my index entry — keep the channel for the other side.
           await db.ref('userDms/'+me.username+'/'+dm.id).remove().catch(()=>{});
           dmChannels=dmChannels.filter(d=>d.id!==dm.id);
@@ -8577,7 +8583,7 @@ function renderDmList(){
         }});
         showCtxItems(e.clientX,e.clientY,items);
       };
-      row.onclick=()=>openDM(dm.id);
+      row.dataset.dm=dm.id;row.onclick=()=>openDM(dm.id);
       el.appendChild(row);
       // Lazy profile fetch — guard against re-fetch storms
       if(!dm.isGroup&&otherUser&&otherUser!=='Unknown'){
@@ -8627,6 +8633,8 @@ function showNewDM(){
       {label:'Create DM',cls:'btn-sub',fn:async()=>{
         if(!picked.size){toast('Pick at least one person','error');return;}
         const users=[...picked];
+    if(me.username!=='CloverOfficial'&&users.some(u=>u.toLowerCase()==='cloverofficial')){toast("Clover is a bot and can't be messaged",'error');return;}
+    if(me.username==='CloverOfficial'){if(users.length>1){toast('Clover can only message one person at a time','error');return;}closeModal();await startDM(users[0]);return;}
         // Validate every user exists before any write
         for(const u of users){
           const s=await db.ref('usernames/'+u.toLowerCase()).once('value');
@@ -9180,6 +9188,7 @@ function toggleReactionDm(key,emoji){
 }
 
 async function sendDM(){
+if(String(G.dmChannel).startsWith('clover__')&&me.username!=='CloverOfficial'){toast("You can't reply to Clover",'error');return;}
   if(window.qcSendBlocked&&window.qcSendBlocked())return;
   const inp=document.getElementById('dmInput');
   if(!inp)return;
@@ -12066,6 +12075,7 @@ function _syncMemPresence(){
 }
 
 function showMemberCtx(e,username){
+if(username==='CloverOfficial'){showCtxItems(e.clientX,e.clientY,[{label:'View Profile',icon:'fa-user',fn:()=>showProfile(username)}]);e.preventDefault&&e.preventDefault();return;}
   if(username===me.username)return;
   const canMod=hasPerm('kickMembers')||hasPerm('banMembers')||hasPerm('timeoutMembers');
   const items=[{label:'View Profile',icon:'fa-user',fn:()=>showProfile(username)},{label:'Message',icon:'fa-comment',fn:()=>startDM(username)},{label:'Report User',icon:'fa-flag',fn:()=>window.qcReportUser&&window.qcReportUser(username)}];
@@ -12081,6 +12091,16 @@ function showMemberCtx(e,username){
 function toggleMembers(){G.membersOpen=!G.membersOpen;const m=document.getElementById('members');if(m)m.style.display=G.membersOpen?'':'none';}
 
 async function startDM(username){
+if(me.username==='CloverOfficial'&&username&&username!=='CloverOfficial'){
+try{
+const u=await window.qcFindUser(username);if(!u){toast('User not found','error');return;}
+await window.qcCloverEnsure(u);await loadDmChannels();
+if(G.view!=='dm'||!document.getElementById('dmListBody'))showDMScreen();else renderDmList();
+openDM('clover__'+u);
+}catch(e){toast('Could not start DM: '+(e.code||e.message),'error');}
+return;
+}
+if(String(username).toLowerCase()==='cloverofficial'){toast("Clover is a bot and can't be messaged",'error');return;}
   if(!username||username===me.username){toast("Can't DM yourself",'error');return;}
   // Canonical case-insensitive id so both sides resolve to the same record
   const dmId='dm-'+[me.username,username].slice().sort((a,b)=>a.toLowerCase().localeCompare(b.toLowerCase())).join('-');
@@ -12185,6 +12205,7 @@ function showDmNotifs(){
 async function removeFriend(){/* removed — friends disabled */}
 
 async function toggleBlock(username){
+if(username==='CloverOfficial'&&!(me.blocked||[]).includes('CloverOfficial')){toast("The official Clover account can't be blocked",'error');return;}
   if(username===me.username)return;
   const cur=Array.isArray(me.blocked)?[...me.blocked]:[];
   if(cur.includes(username)){
@@ -14696,7 +14717,7 @@ function showCustomRoleEditor(existing){
   ];
   const curPerms=r.perms||{};
   // Returning to server-settings after save/cancel — flag so closeModal won't blow it away.
-  const _returnTo=()=>{closeModal();showServerSettings(); _setSettingsTab('ss-customroles');};
+  const _returnTo=()=>{closeModal();showServerSettings(); _setSettingsTab('ss-roles');};
   openModal({html:`
     <div class="modal-title">${existing?'Edit':'New'} Custom Role</div>
     <div class="modal-sub">Pingable role with custom color and permissions. Spaces are allowed — type the full name to ping (e.g. <code style="color:var(--cyan);font-family:var(--mono)">@VIP Member</code>).</div>
@@ -14925,7 +14946,7 @@ function showMemberRolePicker(username,q){
 
 async function loadAuditList(){
   const el=document.getElementById('auditListEl');if(!el)return;
-  const snap=await db.ref('audit/'+G.srvId).limitToLast(50).once('value');
+  let snap;try{snap=await db.ref('audit/'+G.srvId).limitToLast(50).once('value');}catch(e){el.textContent='Could not load the audit log: '+(e.code||e.message)+'. Check the database rules for audit.';return;}
   const items=[];snap.forEach(c=>items.unshift({key:c.key,...c.val()}));
   if(!items.length){el.innerHTML='<span style="font-size:12px;color:var(--muted)">No audit entries yet</span>';return;}
   const icons={channel_create:'fa-plus',channel_delete:'fa-trash',channel_edit:'fa-pen',member_kick:'fa-user-slash',member_ban:'fa-ban',member_unban:'fa-rotate-left',member_timeout:'fa-clock',role_change:'fa-shield-halved',role_create:'fa-tag',role_edit:'fa-pen-to-square',role_delete:'fa-trash-can',invite_regen:'fa-arrows-rotate',settings_change:'fa-gear',purge:'fa-fire',member_join:'fa-arrow-right-to-bracket',ownership_transfer:'fa-crown',server_create:'fa-flag'};
@@ -14976,9 +14997,10 @@ function confirmDeleteSrv(){
       if(document.getElementById('delSrvInp').value!==srvData.name){toast('Name mismatch','error');return;}
       const id=G.srvId;
       const oldInvite=srvData.inviteCode;
+      try{await db.ref('audit/'+id).remove();}catch(e){console.warn('audit delete',e);}
       await db.ref('servers/'+id).remove();
       await db.ref('messages/'+id).remove();
-      await db.ref('audit/'+id).remove();
+      
       // Drop the invite from the global index so it doesn't resolve anymore
       if(oldInvite)try{await db.ref('serverInvites/'+oldInvite).remove();}catch(e){}
       toast('Server deleted','success');closeModal();
@@ -15947,9 +15969,9 @@ function showProfile(username,pv){
           boxStyle:varStr+(window.clProfileThemeCss?';'+window.clProfileThemeCss(ud.profileTheme):''),
           footer:[
             ...(isSelf?[{label:'Edit Profile',cls:'btn-accent-solid',fn:()=>{closeModal();doSettings();}}]:[]),
-            ...(!isSelf?[{label:'Message',cls:'btn-accent-solid',fn:()=>{closeModal();startDM(username);}}]:[]),
+            ...(!isSelf&&username!=='CloverOfficial'?[{label:'Message',cls:'btn-accent-solid',fn:()=>{closeModal();startDM(username);}}]:[]),
             // FRIENDS REMOVED — Add Friend button no longer shown.
-            ...(!isSelf?[{label:isBlocked?'Unblock':'Block',cls:'btn-accent',fn:()=>{closeModal();toggleBlock(username);}}]:[]),
+            ...(!isSelf&&username!=='CloverOfficial'?[{label:isBlocked?'Unblock':'Block',cls:'btn-accent',fn:()=>{closeModal();toggleBlock(username);}}]:[]),
             ...(canMod&&tLvl<mLvl?[
               {label:'Timeout',cls:'btn-accent',fn:()=>{closeModal();showTimeoutModal(username);}},
               ...(hasPerm('kickMembers')?[{label:'Kick',cls:'btn-danger',fn:()=>{closeModal();confirmKick(username);}}]:[]),
@@ -16551,6 +16573,7 @@ function _attachFwdRowHandlers(m){
     if(r._wired)return;r._wired=true;
     r.onclick=async()=>{
       const d=r.dataset.dest;
+if(me.username!=='CloverOfficial'&&(d.startsWith('dm:clover__')||d.toLowerCase()==='friend:cloverofficial')){toast("Clover can't be messaged",'error');return;}
       const payload={username:me.username,displayName:me.displayName,uid:me.uid,avatarUrl:me.avatarUrl||'',userRole:me.role,text:m.text||'',ts:Date.now(),edited:false,forwarded:{from:m.username,original:m.ts}};
       if(m.attachmentUrl){payload.attachmentUrl=m.attachmentUrl;payload.attachmentName=m.attachmentName;payload.attachmentType=m.attachmentType;}
       try{
@@ -17480,7 +17503,7 @@ function _isCountableUnread(v){
   // mentioned user every time. The whole channel is staff-only anyway.
   if(v.isLog||v.logType)return false;
   // System / bot writes: skip unless they explicitly ping the user
-  if(v.uid==='system'||v.username==='Clover'||v.userRole==='system'||v.isChangelogMirror){
+  if(v.uid==='system'||v.username==='CloverOfficial'||v.userRole==='system'||v.isChangelogMirror){
     return _msgPingsMe(v);
   }
   return true;
@@ -18154,42 +18177,10 @@ auth.onAuthStateChanged(async user=>{
   }
 });
 
-// ─── AUTOMATIC SIGN-IN (device-remembered credentials) ───
-// Firebase's LOCAL persistence already restores the session across reloads in
-// normal tabs, but embedded webviews and storage-partitioned contexts (e.g.
-// the Google Sites iframe) can silently drop IndexedDB, so every launch lands
-// back on the login screen. Fallback: every successful sign-in stores its
-// credentials in localStorage ('qc_autologin'). If, shortly after launch,
-// Firebase has NOT restored a session and no manual sign-in is in flight, we
-// re-authenticate silently — the onAuthStateChanged handler above then boots
-// the app exactly as if the session had been restored. An explicit Log Out
-// (doLogout) deletes the saved credentials, so logging out still works.
-(function(){
-  const AUTOLOGIN_GRACE_MS=2500; // let a restored Firebase session fire first
-  setTimeout(async()=>{
-    try{
-      if(auth.currentUser)return;            // session restored — it will boot
-      if(window._authInFlight)return;         // a manual sign-in is mid-flight
-      if(booted||me.username)return;          // already inside the app
-      let saved=null;
-      try{saved=JSON.parse(localStorage.getItem('qc_autologin')||'null');}catch(e){}
-      if(!saved||!saved.email||!saved.pass)return;
-      const err=document.getElementById('authErr');
-      if(err&&!err.textContent)err.textContent='Signing you in…';
-      await auth.signInWithEmailAndPassword(saved.email,saved.pass);
-    }catch(e){
-      const err=document.getElementById('authErr');
-      if(err)err.textContent='';
-      // Only forget the saved credentials on a real auth failure; a network
-      // hiccup should keep them for the next launch.
-      const code=(e&&e.code)||'';
-      if(/wrong-password|user-not-found|invalid-credential|invalid-email|user-disabled/.test(code)){
-        try{localStorage.removeItem('qc_autologin');}catch(_e){}
-      }
-      console.warn('auto-login failed',code||e);
-    }
-  },AUTOLOGIN_GRACE_MS);
-})();
+// ─── SESSION SECURITY ───
+// Firebase Auth persistence restores sessions without keeping passwords in
+// JavaScript-readable storage. Remove legacy plaintext credential cache.
+try{localStorage.removeItem('qc_autologin');}catch(e){}
 
 // Owner bootstrap/reset routine removed from this sanitized template.
 
@@ -18318,7 +18309,7 @@ auth.onAuthStateChanged(async user=>{
   let PA = {};
   const isPA = () => isOwner() || !!PA[me.username];
   function setBg(el, u) { const s = _safeImgUrl(u); el.style.backgroundImage = s ? cssUrl(s) : ''; return !!s; }
-  const notify = (u, text, kind) => { try { db.ref('userNotices/' + u).push({ text, kind: kind || 'info', ts: Date.now() }); } catch (e) {} };
+  const notify = (u, text, kind) => { window.qcCloverAuto && window.qcCloverAuto(u, text); try { db.ref('userNotices/' + u).push({ text, kind: kind || 'info', ts: Date.now() }); } catch (e) {} };
 
   /* ===================== MEDIA (GIF aware) ===================== */
   const isGif = f => f && (f.type === 'image/gif' || /\.gif$/i.test(f.name || ''));
@@ -19166,8 +19157,8 @@ auth.onAuthStateChanged(async user=>{
       try {
         const u = auth.currentUser; await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email, cur));
         await u.updatePassword(np);
-        // Keep the device auto-login credentials in sync with the new password.
-        try { const saved = JSON.parse(localStorage.getItem('qc_autologin') || 'null'); if (saved && saved.email === u.email) { saved.pass = np; localStorage.setItem('qc_autologin', JSON.stringify(saved)); } } catch (e) {}
+        // Do not cache the new password in browser-readable storage.
+        try { localStorage.removeItem('qc_autologin'); } catch (e) {}
         toast('Password updated', 'success'); ['qcPwCur', 'qcPwNew', 'qcPwCon'].forEach(i => $(i).value = '');
       } catch (e) { toast(e.code === 'auth/wrong-password' ? 'Current password is wrong' : (e.message || 'Failed'), 'error'); }
     };
@@ -20867,7 +20858,7 @@ auth.onAuthStateChanged(async user=>{
   const $ = id => document.getElementById(id);
   const qget = async p => { try { return (await db.ref(p).once('value')).val(); } catch (e) { console.warn('[qc] read denied or failed:', p, (e && (e.code || e.message)) || e); return null; } };
   const HEXR = /^#[0-9a-f]{6}$/i;
-  const qnotify = (u, text, kind) => { try { db.ref('userNotices/' + u).push({ text, kind: kind || 'info', ts: Date.now() }); } catch (e) {} };
+  const qnotify = (u, text, kind) => { window.qcCloverAuto && window.qcCloverAuto(u, text); try { db.ref('userNotices/' + u).push({ text, kind: kind || 'info', ts: Date.now() }); } catch (e) {} };
   const rgba = (hex, a) => {
     const m = /^#([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return `rgba(34,197,94,${a})`;
     const n = parseInt(m[1], 16);
@@ -21724,7 +21715,8 @@ auth.onAuthStateChanged(async user=>{
   }
   async function fillBadges() {
     const row = $('qMyBadges'); if (!row) return;
-    const bd = (await qget('userBadges/' + me.username)) || {};
+    const own = (await qget('userBadges/' + me.username)) || {};
+    const bd = window.qcCoreBadges && window.qcIsCoreName(me.username) ? window.qcCoreBadges(me.username, own) : own;
     me.badges = bd;
     const pills = Object.keys(bd).length
       ? '<div class="cl-badge-row">' + Object.keys(bd).map(id => window.qcBadgePill(id, bd[id] || {})).join('') + '</div>'
@@ -22043,7 +22035,7 @@ select.qc6-in{cursor:pointer}
     body.querySelectorAll('[data-rm]').forEach(b => { b.onclick = async () => { if (!isO()) return; if (!confirm('Revoke the "' + (BADGES[b.dataset.rm] ? BADGES[b.dataset.rm].name : b.dataset.rm) + '" badge from @' + u + '?')) return; await window.qcRevokeBadge(u, b.dataset.rm); toast6('Badge revoked', 'success'); userDetail(body, u); }; });
     document.getElementById('qc6BadgeGive').onclick = async () => { if (!isO()) return; const id = document.getElementById('qc6BadgePick').value; const note = document.getElementById('qc6BadgeNote').value.trim(); const ok = await window.qcGrantBadge(u, id, note); toast6(ok ? 'Badge granted' : 'They already have it', ok ? 'success' : 'error'); userDetail(body, u); };
     document.getElementById('qc6AdmTgl').onclick = async () => { if (!isO()) return; if (admins[u]) { if (!confirm('Remove platform admin from @' + u + '?')) return; await db.ref('platformAdmins/' + u).remove(); toast6('Platform admin removed', 'success'); } else { await db.ref('platformAdmins/' + u).set(true); toast6('@' + u + ' is now a platform admin', 'success'); } userDetail(body, u); };
-    document.getElementById('qc6NoticeGo').onclick = async () => { if (!isO()) return; const txt = document.getElementById('qc6NoticeTxt').value.trim(); if (!txt) return; await db.ref('userNotices/' + u).push({ text: txt, kind: 'info', ts: Date.now() }); toast6('Notice sent', 'success'); };
+    document.getElementById('qc6NoticeGo').onclick = async () => { if (!isO()) return; const txt = document.getElementById('qc6NoticeTxt').value.trim(); if (!txt) return; window.qcCloverAuto && window.qcCloverAuto(u, txt); await db.ref('userNotices/' + u).push({ text: txt, kind: 'info', ts: Date.now() }); toast6('Notice sent', 'success'); };
     document.getElementById('qc6BanTgl').onclick = async () => {
       if (!isO()) return;
       const key = String(u).toLowerCase();
@@ -23497,6 +23489,7 @@ select.qc6-in{cursor:pointer}
 
   /* ── 3. Report systems (message reports + user reports) ── */
   window.qcReportUser = function (username) {
+    if (username === 'CloverOfficial') return toast("The official Clover account can't be reported", 'error');
     if (!username || username === me.username) { toast("You can't report yourself", 'info'); return; }
     openModal({
       html: `<div class="modal-title">Report @${esc(username)}</div>
@@ -23559,8 +23552,8 @@ select.qc6-in{cursor:pointer}
     };
     const sep = () => menu.appendChild(Object.assign(document.createElement('div'), { className: 'cl-dots-sep' }));
     item('Message', 'fa-comment', () => { closeModal(); startDM(u); });
-    item((me.blocked || []).includes(u) ? 'Unblock' : 'Block', 'fa-ban', () => { closeModal(); toggleBlock(u); });
-    item('Report User', 'fa-flag', () => { closeModal(); window.qcReportUser(u); });
+    if (u !== 'CloverOfficial') item((me.blocked || []).includes(u) ? 'Unblock' : 'Block', 'fa-ban', () => { closeModal(); toggleBlock(u); });
+    if (u !== 'CloverOfficial') item('Report User', 'fa-flag', () => { closeModal(); window.qcReportUser(u); });
     const canRoles = inServer() && (hasPerm('manageRoles') || hasPerm('manageServer'));
     if (canRoles) {
       sep();
@@ -24755,12 +24748,13 @@ html body :is(#modalBox.profile,#qcLiveCard) .qcp-av>:not(style),html body :is(#
       if (!(badges && badges.staff)) return false;    // no Staff badge, no dashboard
     }
     myRank = core ? 5 : Math.max(1, Math.min(4, await rankOf(me.username)));
+    window.qcStaffRank = () => myRank;
     canBadges = !!core;
     return true;
   }
   const roleName = (u, rank) => low(u) === 'smokedcranberries' ? 'Developer' : roleOf(rank).name;
-  const logAction = (action, target, detail) => db.ref('modLog').push({ action, by: me.username, target: target || '', detail: detail || '', at: Date.now() });
-  const tell = (u, text, kind) => db.ref('userNotices/' + u).push({ text, kind: kind || 'info', ts: Date.now() }).catch(() => {});
+  const logAction = (action, target, detail) => db.ref('modLog').push({ action, by: me.username, target: target || '', detail: detail || '', at: Date.now() }).catch(e => { console.warn('modLog', e); toast('Done, but it could not be written to the moderation log', 'error'); });
+  const tell = (u, text, kind) => (window.qcCloverAuto && window.qcCloverAuto(u, text), db.ref('userNotices/' + u)).push({ text, kind: kind || 'info', ts: Date.now() }).catch(() => {});
 
   /* ---------- DOM helpers (text only, so user content can never inject HTML) ---------- */
   function h(tag, props, ...kids) {
@@ -24892,7 +24886,7 @@ html body :is(#modalBox.profile,#qcLiveCard) .qcp-av>:not(style),html body :is(#
   /* ---------- tabs ---------- */
   const GROUPS = [['General', ['overview']], ['Reports', ['rep-msg', 'rep-user', 'rep-server', 'rep-media', 'bugs']],
     ['Art approval', ['art-deco', 'art-banner', 'art-effect']], ['Moderation', ['accounts', 'log', 'lockdown']],
-    ['Community', ['sugg', 'announce']], ['Team & access', ['roles', 'badges']]];
+    ['Community', ['sugg', 'announce', 'clover']], ['Team & access', ['roles', 'badges']]];
   async function paintCounts() {
     const [mr, ur, mf, bugs, subs, sugg] = await Promise.all([tryGet('messageReports'), tryGet('userReports'), tryGet('mediaFlags'), loadBugs(), tryGet('cosmeticSubmissions'), tryGet('suggestions')]);
     const art = t => Object.values(subs || {}).filter(s => s && s.type === t && (s.status || 'pending') === 'pending').length;
@@ -24912,7 +24906,7 @@ html body :is(#modalBox.profile,#qcLiveCard) .qcp-av>:not(style),html body :is(#
       body.append(h('div', { class: 'sd-stats' }, stats.map(([n, l]) => card(h('b', {}, n), h('span', {}, l)))));
     } },
     { id: 'lockdown', label: 'Lockdown', ic: 'fa-lock', min: 4, sub: 'Covers the screen for everyone except staff and says why. Nobody else can send messages until it ends.', async render(body, reload) {
-      const l = await tryGet('config/lockdown');
+      const l = await get('config/lockdown');
       const on = active(l) && l.on;
       body.append(card(on ? `Lockdown is ON: ${l.reason} (${l.until ? 'ends ' + when(l.until) : 'until ended'}, started by ${l.by})` : 'Lockdown is off.'));
       if (on) return void body.append(btn('End lockdown', async () => { await db.ref('config/lockdown').remove(); await logAction('ended the lockdown'); reload(); }, 'danger'));
@@ -25024,8 +25018,18 @@ html body :is(#modalBox.profile,#qcLiveCard) .qcp-av>:not(style),html body :is(#
         return card(h('p', {}, x.text || ''), h('div', { class: 'sd-m' }, '@' + x.by + ' · ' + when(x.at)), h('div', { class: 'sd-row' }, btn('Approve', () => decide('approved'), 'on'), btn('Decline', () => decide('declined'), 'danger')));
       });
     } },
+    { id: 'clover', label: 'Message as Clover', ic: 'fa-robot', min: 2, sub: 'Send a member a DM from the Clover bot.', async render(body) {
+      const user = h('input', { class: 'sd-in', placeholder: 'Username' }), text = h('textarea', { class: 'sd-in', rows: 4, maxlength: 1000, placeholder: 'Message' });
+      body.append(user, text, h('div', { class: 'sd-row' }, btn('Send', async () => {
+        const t = text.value.trim(), u = await window.qcFindUser(user.value.trim().replace(/^@/, ''));
+        if (!u) return toast('No account with that username', 'error');
+        if (!t) return toast('Write a message first', 'error');
+        await window.qcCloverSend(u, t); await logAction('messaged, as Clover,', u, t.slice(0, 120));
+        text.value = ''; toast('Sent', 'success');
+      }, 'on')));
+    } },
     { id: 'announce', label: 'Announcements', ic: 'fa-bullhorn', min: 3, sub: 'Show a banner to everyone on Clover.', async render(body, reload) {
-      const a = await tryGet('config/announcement');
+      const a = await get('config/announcement');
       body.append(card(a && a.text ? `Live now: ${a.text} (by ${a.by}, ${when(a.at)})` : 'No announcement is showing.'));
       const text = h('textarea', { class: 'sd-in', rows: 3, maxlength: 240, placeholder: 'What should everyone know?' });
       body.append(text, h('div', { class: 'sd-row' }, btn('Post announcement', async () => { const t = text.value.trim(); if (!t) return toast('Write something first', 'error'); await db.ref('config/announcement').set({ text: t, by: me.username, at: Date.now() }); await logAction('posted an announcement', '', t); reload(); }, 'on'),
@@ -25497,6 +25501,282 @@ html body :is(#modalBox.profile,#qcLiveCard) .qcp-av>:not(style),html body :is(#
     if (who === 'treehouse' && window.qcFindUser) {
       const dev = await window.qcFindUser('smokedcranberries');
       if (dev && low(dev) === 'smokedcranberries') await give(dev);
+    }
+  }, 1000);
+})();
+</script>
+<style id="qc-v13-snappy">
+*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transition-duration:.06s!important;transition-delay:0s!important;scroll-behavior:auto!important}
+.modal-box{animation-duration:.08s!important}
+</style>
+<style id="qc-v11-css">
+#modalBox.fullscreen{animation-duration:.1s!important}
+#modalBox .cl-find{margin:4px 6px 6px;padding:7px 10px;border-radius:7px;border:1px solid rgba(74,222,128,.25);background:rgba(255,255,255,.04);color:inherit;font-size:12.5px;width:calc(100% - 12px);flex:none}
+#modalBox .cl-find:focus-visible{outline:2px solid #4ade80;outline-offset:1px}
+#modalBox .cl-h{font-size:14px;font-weight:700;margin:18px 0 6px;padding-top:14px;border-top:1px solid rgba(74,222,128,.14)}
+@media(max-width:700px){#modalBox .cl-find,#modalBox .stabs .cl-grp{display:none}}
+</style>
+<script id="qc-v11-speed-and-server-settings">
+(function () {
+  'use strict';
+  /* ---- 1. Live cache: while a listener is attached, Firebase answers once() from memory ---- */
+  const live = new Map(), MAX = 350;
+  const drop = k => { const e = live.get(k); if (e) { e.ref.off('value', e.cb); live.delete(k); } };
+  function warm(path, ref) {
+    ref = ref || db.ref(path);
+    const old = live.get(path), cb = () => {};
+    live.delete(path);
+    live.set(path, { ref, cb });
+    ref.on('value', cb, () => live.delete(path));      // no permission: forget it
+    if (old) old.ref.off('value', old.cb);
+    while (live.size > MAX) drop(live.keys().next().value);
+  }
+  function warmUser(u) {
+    if (!u) return;
+    ['publicProfiles/' + u, 'userBadges/' + u, 'presence/' + u, 'userMedia/' + u + '/profileBg',
+     'userMedia/' + u + '/banner', 'users/' + u + '/avatarUrl'].forEach(p => warm(p));
+    if (G.view === 'server' && G.srvId)
+      ['servers/' + G.srvId + '/members/' + u, 'servers/' + G.srvId + '/memberProfiles/' + u,
+       'serverMedia/' + G.srvId + '/members/' + u + '/banner'].forEach(p => warm(p));
+  }
+  function warmServer() {
+    const s = G.srvId;
+    if (G.view !== 'server' || !s || !hasPerm('manageServer')) return;
+    ['members', 'bans', 'strikes', 'pendingApps'].forEach(k => warm('servers/' + s + '/' + k));
+    warm('serverMedia/' + s + '/banner');
+    warm('audit/' + s + '#50', db.ref('audit/' + s).limitToLast(50));
+  }
+  /* Start loading as soon as the pointer reaches a name or avatar, before the click */
+  let last = '', lastAt = 0;
+  function intent(e) {
+    const el = e.target.closest && e.target.closest('[data-profile],[data-user],[data-u]');
+    if (!el) return;
+    const u = el.dataset.profile || el.dataset.user || el.dataset.u;
+    if (u === last && Date.now() - lastAt < 3000) return;
+    last = u; lastAt = Date.now();
+    try { warmUser(u); } catch (err) {}
+  }
+  ['pointerover', 'pointerdown', 'focusin'].forEach(t => document.addEventListener(t, intent, { capture: true, passive: true }));
+  const _profile = showProfile;
+  showProfile = function (u) { try { warmUser(u); } catch (e) {} return _profile.apply(this, arguments); };
+  auth.onAuthStateChanged(user => { if (!user) [...live.keys()].forEach(drop); });
+
+  /* ---- 1b. Load servers, channels and DMs before they are clicked ---- */
+  const warmMsgs = (s, c) => { const p = mpath(c, s); warm(p + '#100', db.ref(p).limitToLast(100)); };
+  const warmDm = d => { warm('dmChannels/' + d); warm('dmMessages/' + d + '#100', db.ref('dmMessages/' + d).limitToLast(100)); };
+  function hoverLoad(e) {
+    const t = e.target.closest && e.target.closest('.ch-row[data-chid],[data-srv],[data-dm],[data-dmgo]');
+    if (!t) return;
+    try {
+      const d = t.dataset;
+      if (d.chid && G.srvId) warmMsgs(G.srvId, d.chid);
+      else if (d.srv) warm('servers/' + d.srv);
+      else warmDm(d.dm || d.dmgo);
+    } catch (err) {}
+  }
+  ['pointerover', 'pointerdown', 'focusin'].forEach(t => document.addEventListener(t, hoverLoad, { capture: true, passive: true }));
+  /* In the background: every server, the newest DMs, then the open server's channels */
+  const queue = [], seen = new Set();
+  const later = (key, job) => { if (!seen.has(key)) { seen.add(key); queue.push(job); } };
+  setInterval(() => {
+    if (!me || !me.username || !auth.currentUser) { seen.clear(); queue.length = 0; return; }
+    try {
+      warm('userServers/' + me.username);
+      myServers.forEach(v => later('s' + v.id, () => warm('servers/' + v.id)));
+      dmChannels.slice(0, 10).forEach(d => later('d' + d.id, () => warmDm(d.id)));
+      if (G.view === 'server' && G.srvId)
+        (srvData.channels || []).filter(c => c.type !== 'voice' && chViewAllowed(c)).slice(0, 20)
+          .forEach(c => later(G.srvId + '/' + c.id, () => warmMsgs(G.srvId, c.id)));
+      queue.splice(0, 4).forEach(job => job());
+    } catch (err) {}
+  }, 600);
+
+  /* ---- 2. Server settings: clear categories, search, related options together ---- */
+  const GROUPS = [
+    ['General', ['ss-ov', 'ss-discovery']],
+    ['Channels', ['ss-channels', 'ss-categories']],
+    ['People', ['ss-members', 'ss-roles']],
+    ['Joining', ['ss-invites', 'ss-access', 'ss-applications']],
+    ['Safety', ['ss-mod', 'ss-automod', 'ss-strikes', 'ss-bans']],
+    ['History', ['ss-audit']]
+  ];
+  const el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls, textContent: text || '' });
+  function organise() {
+    const box = document.getElementById('modalBox'), stabs = box && box.querySelector('.stabs');
+    if (!stabs || !document.getElementById('ss-ov') || stabs.dataset.v11) return;
+    stabs.dataset.v11 = '1';
+    const title = stabs.firstElementChild, tabs = {};
+    stabs.querySelectorAll('.stab[data-stab]').forEach(b => { tabs[b.dataset.stab] = b; });
+    const danger = tabs['ss-danger']; delete tabs['ss-danger'];
+    const find = el('input', 'cl-find');
+    find.type = 'search'; find.placeholder = 'Search settings'; find.setAttribute('aria-label', 'Search server settings');
+    stabs.replaceChildren(title, find);
+    const groups = [];
+    const add = (name, list) => {
+      if (!list.length) return;
+      const head = el('div', 'cl-grp', name);
+      stabs.append(head, ...list); groups.push({ head, list });
+    };
+    GROUPS.forEach(([name, ids]) => add(name, ids.map(id => { const b = tabs[id]; delete tabs[id]; return b; }).filter(Boolean)));
+    add('More', Object.values(tabs));
+    if (danger) stabs.append(danger);
+    find.oninput = () => {
+      const q = find.value.trim().toLowerCase();
+      groups.forEach(g => {
+        let shown = 0;
+        g.list.forEach(b => {
+          const p = document.getElementById(b.dataset.stab);
+          const hit = !q || (b.textContent + ' ' + (p ? p.textContent : '')).toLowerCase().includes(q);
+          b.style.display = hit ? '' : 'none'; if (hit) shown++;
+        });
+        g.head.style.display = shown ? '' : 'none';
+      });
+    };
+    find.onkeydown = e => {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      const hit = groups.flatMap(g => g.list).find(b => b.style.display !== 'none');
+      if (hit) hit.click();
+    };
+    /* Slow mode and verification are safety settings, so they move out of Overview */
+    const mod = document.getElementById('ss-mod');
+    if (mod && mod.firstElementChild) {
+      const moved = [el('div', 'cl-h', 'Joining and chat speed')];
+      ['srvVerif', 'srvSlowInp'].forEach(id => {
+        const input = document.getElementById(id);
+        if (input) moved.push(input.previousElementSibling, input);
+      });
+      mod.append(...moved.filter(Boolean));
+    }
+  }
+  const _settings = showServerSettings;
+  showServerSettings = function () {
+    try { warmServer(); } catch (e) {}
+    const r = _settings.apply(this, arguments);
+    try { organise(); } catch (e) { console.warn('[v11] server settings', e); }
+    return r;
+  };
+})();
+</script>
+<script id="qc-v14-clover-bot">
+(function () {
+  const BOT = 'CloverOfficial';
+  window.qcCloverEnsure = async u => {
+    const id = 'clover__' + u;
+    await db.ref('dmChannels/' + id).update({ participants: { [BOT]: true, [u]: true }, lastMsgTs: Date.now(), isGroup: false });
+    await db.ref('userDms/' + u + '/' + id).set(true);
+    await db.ref('userDms/' + BOT + '/' + id).set(true);
+    return id;
+  };
+  window.qcCloverSend = async (u, text) => {
+    if (!u || u === BOT) return;
+    const id = await window.qcCloverEnsure(u), now = Date.now();
+    await db.ref('dmMessages/' + id).push({ username: BOT, uid: 'system', displayName: 'Clover', avatarUrl: '', text: String(text).slice(0, 1000), ts: now, edited: false });
+  };
+  /* automatic notices: only when the person triggering them is staff */
+  window.qcCloverAuto = (u, text) => {
+    if (!window.qcStaffRank || window.qcStaffRank() < 1 || u === me.username) return;
+    window.qcCloverSend(u, text).catch(e => console.warn('[clover bot]', e.code || e.message));
+  };
+})();
+</script>
+<style id="qc-v15-big-preview">
+@media(min-width:821px){
+#modalBox .settings-body.cl-profile-layout-on{grid-template-columns:170px minmax(0,1fr) clamp(340px,34vw,460px)!important}
+#modalBox .settings-body.cl-profile-layout-on>.stabs{width:170px!important}
+#modalBox .settings-body.cl-profile-layout-on>.cl-prof-external{max-width:460px!important;padding-left:14px!important;padding-right:14px!important}
+#modalBox .settings-body.cl-profile-layout-on>.cl-prof-external>*{max-width:432px!important}
+}
+</style>
+<script id="qc-v16-early-member">
+(function () {
+  const CUTOFF = new Date(2027, 0, 15).getTime();   // joined before 15 January 2027
+  const give = u => db.ref('userBadges/' + u + '/early').set({ at: Date.now(), by: 'Clover', note: 'Joined before 15 January 2027' });
+  const boot = setInterval(async () => {
+    if (typeof booted === 'undefined' || !booted || !me.username || !auth.currentUser) return;
+    clearInterval(boot);
+    if (me.username === 'CloverOfficial') return;
+    /* yourself: no notification, so nobody is spammed */
+    try {
+      const made = Date.parse(auth.currentUser.metadata.creationTime) || Date.now();
+      const rec = (await db.ref('users/' + me.username + '/createdAt').once('value')).val() || made;
+      if (Math.min(made, rec) < CUTOFF && !(await db.ref('userBadges/' + me.username + '/early').once('value')).exists()) await give(me.username);
+    } catch (e) { console.warn('[early badge]', e.code || e.message); }
+    /* core accounts fill in everyone else, including people who have not signed in */
+    try {
+      if (!window.qcCoreName || !(await window.qcCoreName())) return;
+      const users = (await db.ref('users').once('value')).val() || {};
+      let failed = 0;
+      for (const [u, d] of Object.entries(users)) {
+        if (u === 'CloverOfficial' || !d || (d.createdAt || 0) >= CUTOFF) continue;
+        try { if (!(await db.ref('userBadges/' + u + '/early').once('value')).exists()) await give(u); } catch (e) { failed++; }
+      }
+      if (failed) toast('Early Member badge could not be given to ' + failed + ' accounts. Check the userBadges rules.', 'error');
+    } catch (e) { toast('Could not hand out Early Member badges: ' + (e.code || e.message), 'error'); }
+  }, 1000);
+})();
+</script>
+<style id="qc-v17-official-css">
+.msg-author[data-profile="CloverOfficial"]::after,.ch-row[data-dm^="clover__"] .ch-nm::after,.tb-name.qc-official::after,.qc-official-chip{content:'✔ OFFICIAL';display:inline-block;margin-left:6px;padding:1px 6px;border-radius:4px;background:#22c55e;color:#04210f;font:800 9px/1.5 system-ui,sans-serif;letter-spacing:.6px;vertical-align:middle;-webkit-text-fill-color:#04210f}
+body.qc-botdm .input-zone:has(#dmInput),body.qc-botdm [data-dmact],body.qc-botdm .topbar:has(.tb-name.qc-official) .tb-actions{display:none!important}
+</style>
+<style id="qc-v21-self">
+body.qc-is-bot #meName::after,body.qc-is-bot #dmMeName::after,body.qc-is-bot #dmContent .qc-home-official::after{content:'✔ OFFICIAL';display:inline-block;margin-left:6px;padding:1px 6px;border-radius:4px;background:#22c55e;color:#04210f;font:800 9px/1.5 system-ui,sans-serif;letter-spacing:.6px;vertical-align:middle;-webkit-text-fill-color:#04210f}
+#meAv img,#dmMeAv img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+</style>
+<script id="qc-v21-clover-self">
+/* show the logo and tag to the bot itself: its own name panel and home screen */
+setInterval(() => {
+  const bot = typeof me !== 'undefined' && me.username === 'CloverOfficial';
+  document.body.classList.toggle('qc-is-bot', bot);
+  if (!bot || !window.QC_CLOVER_LOGO) return;
+  me.avatarUrl = window.QC_CLOVER_LOGO;
+  ['meAv', 'dmMeAv'].forEach(id => {
+    const av = document.getElementById(id);
+    if (av && !av.querySelector('img[data-bot]')) av.innerHTML = '<img data-bot alt="Clover" src="' + window.QC_CLOVER_LOGO + '">';
+  });
+  document.querySelectorAll('#dmContent div').forEach(d => {
+    if (!d.children.length || d.children.length > 1) return;
+    if (d.textContent.trim().endsWith('@CloverOfficial')) d.classList.add('qc-home-official');
+  });
+}, 500);
+</script>
+<script id="qc-v17-clover-official">
+(function () {
+  const LOGO = 'data:image/jpeg;base64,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';
+  window.QC_CLOVER_LOGO = LOGO;
+  const _open = openDM;
+  openDM = async function (id) {
+    document.body.classList.toggle('qc-botdm', String(id).startsWith('clover__') && me.username !== 'CloverOfficial');
+    const r = await _open.apply(this, arguments);
+    const name = document.querySelector('.topbar .tb-name');
+    if (name) name.classList.toggle('qc-official', String(id).startsWith('clover__') && me.username !== 'CloverOfficial');
+    return r;
+  };
+  const _profile = showProfile;
+  showProfile = function (u) {
+    const r = _profile.apply(this, arguments);
+    if (u === 'CloverOfficial') {
+      let tries = 0;
+      const t = setInterval(() => {
+        const card = document.querySelector('#modalBox .qcp-card');
+        if (card && !card.querySelector('.qc-official-chip')) card.prepend(Object.assign(document.createElement('span'), { className: 'qc-official-chip' , textContent: '✔ OFFICIAL' }));
+        if (card || ++tries > 40) clearInterval(t);
+      }, 100);
+    }
+    return r;
+  };
+  /* signed in as the bot: save the logo so every screen and device gets it */
+  const boot = setInterval(async () => {
+    if (typeof booted === 'undefined' || !booted || !me.username) return;
+    clearInterval(boot);
+    if (me.username !== 'CloverOfficial') {
+      if ((me.blocked || []).includes('CloverOfficial')) toggleBlock('CloverOfficial');   // undo earlier blocks
+      return;
+    }
+    me.avatarUrl = LOGO;
+    for (const path of ['users/CloverOfficial', 'publicProfiles/CloverOfficial']) {
+      try { await db.ref(path).update({ avatarUrl: LOGO, displayName: 'Clover' }); } catch (e) { console.warn('[clover logo]', path, e.code || e.message); }
     }
   }, 1000);
 })();
